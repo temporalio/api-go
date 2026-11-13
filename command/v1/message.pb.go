@@ -41,7 +41,7 @@ type ScheduleActivityTaskCommandAttributes struct {
 	// Indicates how long the caller is willing to wait for activity completion. The "schedule" time
 	// is when the activity is initially scheduled, not when the most recent retry is scheduled.
 	// Limits how long retries will be attempted. Either this or `start_to_close_timeout` must be
-	// specified, unless `async_handoff_options` provides both phase timeouts. Without handoff
+	// specified, unless `handoff_options` provides both phase timeouts. Without handoff
 	// options, defaults to the workflow execution timeout when not specified.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
@@ -52,7 +52,7 @@ type ScheduleActivityTaskCommandAttributes struct {
 	// be set: it's useful in specific scenarios like worker-specific task queues. This timeout is
 	// always non retryable, as all a retry would achieve is to put it back into the same queue.
 	// Defaults to `schedule_to_close_timeout` or workflow execution timeout if that is not
-	// specified. With `async_handoff_options` set, defaults to a positive
+	// specified. With `handoff_options` set, defaults to a positive
 	// `schedule_to_close_timeout`, otherwise remains disabled. More info:
 	// https://docs.temporal.io/docs/content/what-is-a-schedule-to-start-timeout/
 	//
@@ -61,19 +61,19 @@ type ScheduleActivityTaskCommandAttributes struct {
 	ScheduleToStartTimeout *durationpb.Duration `protobuf:"bytes,8,opt,name=schedule_to_start_timeout,json=scheduleToStartTimeout,proto3" json:"schedule_to_start_timeout,omitempty"`
 	// Maximum time an activity is allowed to execute after being picked up by a worker. This
 	// timeout is always retryable. Either this or `schedule_to_close_timeout` must be specified,
-	// unless `async_handoff_options` provides both phase timeouts. With handoff options set,
+	// unless `handoff_options` provides both phase timeouts. With handoff options set,
 	// see `ActivityOptions.start_to_close_timeout` for timing.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
 	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	StartToCloseTimeout *durationpb.Duration `protobuf:"bytes,9,opt,name=start_to_close_timeout,json=startToCloseTimeout,proto3" json:"start_to_close_timeout,omitempty"`
-	// Maximum permitted time between successful worker heartbeats. With `async_handoff_options`
-	// set, applies after handoff; before handoff, use `AsyncHandoffOptions.heartbeat_timeout`.
+	// Maximum permitted time between successful worker heartbeats. With `handoff_options`
+	// set, applies after handoff; before handoff, use `HandoffOptions.heartbeat_timeout`.
 	HeartbeatTimeout *durationpb.Duration `protobuf:"bytes,10,opt,name=heartbeat_timeout,json=heartbeatTimeout,proto3" json:"heartbeat_timeout,omitempty"`
 	// Activities are provided by a default retry policy which is controlled through the service's
 	// dynamic configuration. Retries will be attempted until `schedule_to_close_timeout` has
 	// elapsed. To disable retries under this policy, set retry_policy.maximum_attempts to 1.
-	// With `async_handoff_options` set, see `ActivityOptions.retry_policy` for applicability.
+	// With `handoff_options` set, see `ActivityOptions.retry_policy` for applicability.
 	RetryPolicy *v1.RetryPolicy `protobuf:"bytes,11,opt,name=retry_policy,json=retryPolicy,proto3" json:"retry_policy,omitempty"`
 	// Request to start the activity directly bypassing matching service and worker polling
 	// The slot for executing the activity should be reserved when setting this field to true.
