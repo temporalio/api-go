@@ -59,8 +59,6 @@ func walkExtension(ctx context.Context, root string, extension string, exclusion
 	return filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
 		select {
 		case <-ctx.Done():
-			// Exit early. This error will be ignored because the errgroup will cancel the context only after
-			// setting the true error
 			return ctx.Err()
 		default:
 		}
