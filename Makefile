@@ -188,6 +188,14 @@ gen-proto-desc:
 		--output-descriptor=$(PROTO_OUT)/descriptor_set.pb
 
 ##### Plugins & tools #####
+.PHONY: api-next-tools
+api-next-tools:
+	go install google.golang.org/protobuf/cmd/protoc-gen-go
+	go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.6.2
+	go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@v2.30.0
+	# goimports needs the newer Go that build/go.mod requires; the stable tree uses the older one.
+	GOTOOLCHAIN=go$$(awk '$$1=="go"{print $$2; exit}' build/go.mod) go install "golang.org/x/tools/cmd/goimports@$$(awk '$$1=="golang.org/x/tools"{print $$2; exit}' build/go.mod)"
+
 grpc-install: nexus-rpc-gen-install
 	@printf $(COLOR) "Install/update grpc and plugins..."
 	@go -C build install google.golang.org/protobuf/cmd/protoc-gen-go
