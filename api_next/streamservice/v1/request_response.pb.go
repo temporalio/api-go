@@ -268,8 +268,7 @@ type ReadRecordsRequest struct {
 	// past the newest one fails with `OFFSET_TOO_HIGH`. To read only new Records, a caller gets
 	// `last_offset` from a describe and reads after it.
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "after" marks an exclusive read boundary. --)
+	//     aip.dev/not-precedent: "after" marks an exclusive read boundary. --)
 	AfterOffset []byte `protobuf:"bytes,2,opt,name=after_offset,json=afterOffset,proto3" json:"after_offset,omitempty"`
 	// The maximum number of Records in one page. Zero uses the Store default.
 	MaxRecords int32 `protobuf:"varint,3,opt,name=max_records,json=maxRecords,proto3" json:"max_records,omitempty"`
