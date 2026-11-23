@@ -92,6 +92,7 @@ go-grpc: clean .go-helpers-installed $(PROTO_OUT)
 	cp -rf $(PROTO_OUT)/temporal/api/* $(PROTO_OUT) && rm -rf $(PROTO_OUT)/temporal
 
 API_NEXT_OUT := api_next
+DRAFT_MANIFEST := $(PROTO_ROOT)/temporal/api/draft-manifest.json
 
 API_NEXT_SNAPSHOT_EXCLUDES := --exclude=.git --exclude=$(API_NEXT_OUT) --exclude=proto \
 	--exclude=.gobincache --exclude=.go-helpers-installed --exclude=descriptor_set.pb \
@@ -114,7 +115,7 @@ api-next: .go-helpers-installed mockgen-install
 		--output=$(API_NEXT_OUT) \
 		-p go-grpc_out=paths=source_relative:$(API_NEXT_OUT) \
 		-p grpc-gateway_out=allow_patch_feature=false,paths=source_relative:$(API_NEXT_OUT) \
-		-p go-helpers_out=paths=source_relative,draft_omission=true:$(API_NEXT_OUT)
+		-p go-helpers_out=paths=source_relative,draft_omission=true,draft_manifest=$(DRAFT_MANIFEST):$(API_NEXT_OUT)
 	cp -rf $(API_NEXT_OUT)/temporal/api_next/* $(API_NEXT_OUT) && rm -rf $(API_NEXT_OUT)/temporal
 
 	go run ./cmd/protogen \
@@ -230,7 +231,7 @@ helper-test-protos:
 		--output=cmd/protoc-gen-go-helpers/testprotos/draft \
 		--no-rewrite-enum-const \
 		--no-rewrite-enum-string \
-		-p go-helpers_out=paths=source_relative,draft_omission=true:cmd/protoc-gen-go-helpers/testprotos/draft
+		-p go-helpers_out=paths=source_relative,draft_omission=true,draft_manifest=cmd/protoc-gen-go-helpers/testprotos/draft/draft-manifest.json:cmd/protoc-gen-go-helpers/testprotos/draft
 
 # We need to ensure protos are up to date to test our UTF-8 post-processing
 test: copy-helpers
