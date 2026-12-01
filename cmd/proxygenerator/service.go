@@ -68,13 +68,7 @@ func generateService(cfg config) error {
 		return fmt.Errorf("unable to load workflowservice: %v", pkg.Errors)
 	}
 
-	qual := func(other *types.Package) string {
-		if other == pkg.Types {
-			return "workflowservice"
-		}
-		// imports.Process below adds the matching import for the package name.
-		return other.Name()
-	}
+	qual := (*types.Package).Name
 	scope := pkg.Types.Scope()
 	service := scope.Lookup("UnimplementedWorkflowServiceServer")
 	if _, ok := service.(*types.TypeName); ok {
