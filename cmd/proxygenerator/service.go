@@ -3,7 +3,6 @@ package main
 import (
 	"bytes"
 	"fmt"
-	"go/format"
 	"go/types"
 	"log"
 	"os"
@@ -11,6 +10,7 @@ import (
 
 	"golang.org/x/tools/go/packages"
 	"golang.org/x/tools/go/types/typeutil"
+	"golang.org/x/tools/imports"
 
 	_ "go.temporal.io/api/workflowservice/v1"
 )
@@ -68,12 +68,7 @@ func generateService(cfg config) error {
 		return fmt.Errorf("unable to load workflowservice: %v", pkg.Errors)
 	}
 
-	qual := func(other *types.Package) string {
-		if other == pkg.Types {
-			return "workflowservice"
-		}
-		return other.Path()
-	}
+	qual := (*types.Package).Name
 	scope := pkg.Types.Scope()
 	service := scope.Lookup("UnimplementedWorkflowServiceServer")
 	if _, ok := service.(*types.TypeName); ok {
@@ -110,10 +105,10 @@ func generateService(cfg config) error {
 		}
 	}
 
-	src, err := format.Source(buf.Bytes())
+	src, err := imports.Process(serviceFile, buf.Bytes(), nil)
 	if err != nil {
 		log.Println(buf.String())
-		return fmt.Errorf("failed to format generated workflowservice: %w", err)
+		return fmt.Errorf("failed to process imports for generated workflowservice: %w", err)
 	}
 
 	if cfg.verifyOnly {
