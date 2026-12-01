@@ -1998,8 +1998,11 @@ type RespondWorkflowTaskCompletedRequest struct {
 	// `page_number` tells the server how many intermediate pages (0..page_number-1) preceded it.
 	// May only be used when the namespace capability workflow_task_completion_pagination is true.
 	IntermediatePage bool `protobuf:"varint,22,opt,name=intermediate_page,json=intermediatePage,proto3" json:"intermediate_page,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// Experimental. True if this Workflow Task completion is a heartbeat triggered by a
+	// Workflow Heartbeat Notification, rather than the SDK's normal heartbeat timer.
+	NotificationTriggeredHeartbeat bool `protobuf:"varint,23,opt,name=notification_triggered_heartbeat,json=notificationTriggeredHeartbeat,proto3" json:"notification_triggered_heartbeat,omitempty"`
+	unknownFields                  protoimpl.UnknownFields
+	sizeCache                      protoimpl.SizeCache
 }
 
 func (x *RespondWorkflowTaskCompletedRequest) Reset() {
@@ -2185,6 +2188,13 @@ func (x *RespondWorkflowTaskCompletedRequest) GetPageNumber() int32 {
 func (x *RespondWorkflowTaskCompletedRequest) GetIntermediatePage() bool {
 	if x != nil {
 		return x.IntermediatePage
+	}
+	return false
+}
+
+func (x *RespondWorkflowTaskCompletedRequest) GetNotificationTriggeredHeartbeat() bool {
+	if x != nil {
+		return x.NotificationTriggeredHeartbeat
 	}
 	return false
 }
@@ -21171,7 +21181,7 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x12poller_groups_info\x18\x13 \x01(\v2+.temporal.api.taskqueue.v1.PollerGroupsInfoR\x10pollerGroupsInfo\x1a`\n" +
 	"\fQueriesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12:\n" +
-	"\x05value\x18\x02 \x01(\v2$.temporal.api.query.v1.WorkflowQueryR\x05value:\x028\x01\"\xd0\r\n" +
+	"\x05value\x18\x02 \x01(\v2$.temporal.api.query.v1.WorkflowQueryR\x05value:\x028\x01\"\x9a\x0e\n" +
 	"#RespondWorkflowTaskCompletedRequest\x12\x1d\n" +
 	"\n" +
 	"task_token\x18\x01 \x01(\fR\ttaskToken\x12<\n" +
@@ -21200,7 +21210,8 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x19worker_control_task_queue\x18\x14 \x01(\tR\x16workerControlTaskQueue\x12\x1f\n" +
 	"\vpage_number\x18\x15 \x01(\x05R\n" +
 	"pageNumber\x12+\n" +
-	"\x11intermediate_page\x18\x16 \x01(\bR\x10intermediatePage\x1ak\n" +
+	"\x11intermediate_page\x18\x16 \x01(\bR\x10intermediatePage\x12H\n" +
+	" notification_triggered_heartbeat\x18\x17 \x01(\bR\x1enotificationTriggeredHeartbeat\x1ak\n" +
 	"\x11QueryResultsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12@\n" +
 	"\x05value\x18\x02 \x01(\v2*.temporal.api.query.v1.WorkflowQueryResultR\x05value:\x028\x01\x1ao\n" +
