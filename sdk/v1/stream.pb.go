@@ -266,8 +266,7 @@ type ReadRecordsRequest struct {
 	// Required.
 	Ref *StreamRef `protobuf:"bytes,1,opt,name=ref,proto3" json:"ref,omitempty"`
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "after" marks an exclusive read boundary. --)
+	//     aip.dev/not-precedent: "after" marks an exclusive read boundary. --)
 	AfterOffset []byte `protobuf:"bytes,2,opt,name=after_offset,json=afterOffset,proto3" json:"after_offset,omitempty"`
 	// Zero uses the configured default.
 	MaxRecords int32 `protobuf:"varint,3,opt,name=max_records,json=maxRecords,proto3" json:"max_records,omitempty"`
