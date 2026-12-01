@@ -1418,9 +1418,12 @@ func (x *TimestampedCompatibleBuildIdRedirectRule) GetCreateTime() *timestamppb.
 }
 
 type PollerGroupInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Weight        float32                `protobuf:"fixed32,2,opt,name=weight,proto3" json:"weight,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Weight for the worker to use to allocate polls. If using poller groups,
+	// the worker should keep at least one pending poll per advertised poller group
+	// (even if a poller's weight is 0), then allocate remaining pollers based upon weight.
+	Weight        float32 `protobuf:"fixed32,2,opt,name=weight,proto3" json:"weight,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
