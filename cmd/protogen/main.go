@@ -68,15 +68,18 @@ func walkExtension(ctx context.Context, root string, extension string, exclusion
 			return err
 		}
 
-		relPath, relErr := filepath.Rel(root, path)
+		relPath, err := filepath.Rel(root, path)
+		if err != nil {
+			return err
+		}
 		for _, exclusion := range exclusions {
-			exact := path == exclusion || relErr == nil && relPath == exclusion
+			exact := path == exclusion || relPath == exclusion
 			if exact && !d.IsDir() {
 				return fmt.Errorf("--exclude %q must name a directory", exclusion)
 			}
 
 			prefix := exclusion + string(filepath.Separator)
-			if exact || strings.HasPrefix(path, prefix) || relErr == nil && strings.HasPrefix(relPath, prefix) {
+			if exact || strings.HasPrefix(path, prefix) || strings.HasPrefix(relPath, prefix) {
 				if d.IsDir() {
 					return fs.SkipDir
 				}
