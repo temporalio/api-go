@@ -75,11 +75,15 @@ HELPER_FILES = $(shell find ./cmd/protoc-gen-go-helpers)
 
 go-grpc: clean .go-helpers-installed $(PROTO_OUT)
 	printf $(COLOR) "Compile for go-gRPC..."
+	# Post-processing walks every .pb.go under $(PROTO_OUT). Exclude the
+	# separately generated api_next module and the helper test fixtures.
 	go run ./cmd/protogen \
 		--root=$(PROTO_ROOT)/temporal/api \
 		-I=$(PROTO_ROOT) \
 		--output=$(PROTO_OUT) \
 		--exclude=internal \
+		--exclude=$(API_NEXT_OUT) \
+		--exclude=cmd/protoc-gen-go-helpers/testprotos \
 		-p go-grpc_out=$(PROTO_PATHS) \
 		-p grpc-gateway_out=allow_patch_feature=false,$(PROTO_PATHS) \
 		-p go-helpers_out=$(PROTO_PATHS)
@@ -231,6 +235,7 @@ helper-test-protos:
 # We need to ensure protos are up to date to test our UTF-8 post-processing
 test: copy-helpers
 	go test -race -tags protolegacy ./...
+	go -C cmd/proxygenerator test ./...
 
 ##### Check #####
 
