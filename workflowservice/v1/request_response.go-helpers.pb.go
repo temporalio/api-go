@@ -9106,3 +9106,77 @@ func (this *PollWorkflowExecutionTimeSkippingResponse) Equal(that interface{}) b
 
 	return proto.Equal(this, that1)
 }
+
+// Marshal an object of type WorkflowTaskCommandOrEvent to the protobuf v3 wire format
+func (val *WorkflowTaskCommandOrEvent) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type WorkflowTaskCommandOrEvent from the protobuf v3 wire format
+func (val *WorkflowTaskCommandOrEvent) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *WorkflowTaskCommandOrEvent) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two WorkflowTaskCommandOrEvent values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *WorkflowTaskCommandOrEvent) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *WorkflowTaskCommandOrEvent
+	switch t := that.(type) {
+	case *WorkflowTaskCommandOrEvent:
+		that1 = t
+	case WorkflowTaskCommandOrEvent:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type PendingActivityHandoff to the protobuf v3 wire format
+func (val *PendingActivityHandoff) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type PendingActivityHandoff from the protobuf v3 wire format
+func (val *PendingActivityHandoff) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *PendingActivityHandoff) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two PendingActivityHandoff values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *PendingActivityHandoff) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *PendingActivityHandoff
+	switch t := that.(type) {
+	case *PendingActivityHandoff:
+		that1 = t
+	case PendingActivityHandoff:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}

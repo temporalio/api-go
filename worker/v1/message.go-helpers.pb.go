@@ -559,3 +559,77 @@ func (this *CancelActivityResult) Equal(that interface{}) bool {
 
 	return proto.Equal(this, that1)
 }
+
+// Marshal an object of type WorkflowTaskNotification to the protobuf v3 wire format
+func (val *WorkflowTaskNotification) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type WorkflowTaskNotification from the protobuf v3 wire format
+func (val *WorkflowTaskNotification) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *WorkflowTaskNotification) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two WorkflowTaskNotification values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *WorkflowTaskNotification) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *WorkflowTaskNotification
+	switch t := that.(type) {
+	case *WorkflowTaskNotification:
+		that1 = t
+	case WorkflowTaskNotification:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type WorkflowTaskNotificationResult to the protobuf v3 wire format
+func (val *WorkflowTaskNotificationResult) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type WorkflowTaskNotificationResult from the protobuf v3 wire format
+func (val *WorkflowTaskNotificationResult) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *WorkflowTaskNotificationResult) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two WorkflowTaskNotificationResult values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *WorkflowTaskNotificationResult) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *WorkflowTaskNotificationResult
+	switch t := that.(type) {
+	case *WorkflowTaskNotificationResult:
+		that1 = t
+	case WorkflowTaskNotificationResult:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}

@@ -7,13 +7,12 @@
 package enums
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	"strconv"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -22,6 +21,70 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+// The history ordering and Workflow Task completion protocol selected by the
+// worker on its first successful Workflow Task completion. The server retains
+// the choice for later tasks in the execution and across ContinueAsNew.
+type WorkflowHistoryFormat int32
+
+const (
+	// Existing histories and completions without this field use LEGACY.
+	WORKFLOW_HISTORY_FORMAT_UNSPECIFIED WorkflowHistoryFormat = 0
+	WORKFLOW_HISTORY_FORMAT_LEGACY      WorkflowHistoryFormat = 1
+	// Workflow Tasks complete with an ordered commands_and_events stream.
+	WORKFLOW_HISTORY_FORMAT_COMMANDS_AND_EVENTS WorkflowHistoryFormat = 2
+)
+
+// Enum value maps for WorkflowHistoryFormat.
+var (
+	WorkflowHistoryFormat_name = map[int32]string{
+		0: "WORKFLOW_HISTORY_FORMAT_UNSPECIFIED",
+		1: "WORKFLOW_HISTORY_FORMAT_LEGACY",
+		2: "WORKFLOW_HISTORY_FORMAT_COMMANDS_AND_EVENTS",
+	}
+	WorkflowHistoryFormat_value = map[string]int32{
+		"WORKFLOW_HISTORY_FORMAT_UNSPECIFIED":         0,
+		"WORKFLOW_HISTORY_FORMAT_LEGACY":              1,
+		"WORKFLOW_HISTORY_FORMAT_COMMANDS_AND_EVENTS": 2,
+	}
+)
+
+func (x WorkflowHistoryFormat) Enum() *WorkflowHistoryFormat {
+	p := new(WorkflowHistoryFormat)
+	*p = x
+	return p
+}
+
+func (x WorkflowHistoryFormat) String() string {
+	switch x {
+	case WORKFLOW_HISTORY_FORMAT_UNSPECIFIED:
+		return "Unspecified"
+	case WORKFLOW_HISTORY_FORMAT_LEGACY:
+		return "Legacy"
+	case WORKFLOW_HISTORY_FORMAT_COMMANDS_AND_EVENTS:
+		return "CommandsAndEvents"
+	default:
+		return strconv.Itoa(int(x))
+	}
+
+}
+
+func (WorkflowHistoryFormat) Descriptor() protoreflect.EnumDescriptor {
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[0].Descriptor()
+}
+
+func (WorkflowHistoryFormat) Type() protoreflect.EnumType {
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[0]
+}
+
+func (x WorkflowHistoryFormat) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use WorkflowHistoryFormat.Descriptor instead.
+func (WorkflowHistoryFormat) EnumDescriptor() ([]byte, []int) {
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{0}
+}
 
 // Defines whether to allow re-using a workflow id from a previously *closed* workflow.
 // If the request is denied, the server returns a `WorkflowExecutionAlreadyStartedFailure` error.
@@ -93,11 +156,11 @@ func (x WorkflowIdReusePolicy) String() string {
 }
 
 func (WorkflowIdReusePolicy) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[0].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[1].Descriptor()
 }
 
 func (WorkflowIdReusePolicy) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[0]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[1]
 }
 
 func (x WorkflowIdReusePolicy) Number() protoreflect.EnumNumber {
@@ -106,7 +169,7 @@ func (x WorkflowIdReusePolicy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WorkflowIdReusePolicy.Descriptor instead.
 func (WorkflowIdReusePolicy) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{0}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{1}
 }
 
 // Defines what to do when trying to start a workflow with the same workflow id as a *running* workflow.
@@ -164,11 +227,11 @@ func (x WorkflowIdConflictPolicy) String() string {
 }
 
 func (WorkflowIdConflictPolicy) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[1].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[2].Descriptor()
 }
 
 func (WorkflowIdConflictPolicy) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[1]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[2]
 }
 
 func (x WorkflowIdConflictPolicy) Number() protoreflect.EnumNumber {
@@ -177,7 +240,7 @@ func (x WorkflowIdConflictPolicy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WorkflowIdConflictPolicy.Descriptor instead.
 func (WorkflowIdConflictPolicy) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{1}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{2}
 }
 
 // Defines how child workflows will react to their parent completing
@@ -232,11 +295,11 @@ func (x ParentClosePolicy) String() string {
 }
 
 func (ParentClosePolicy) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[2].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[3].Descriptor()
 }
 
 func (ParentClosePolicy) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[2]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[3]
 }
 
 func (x ParentClosePolicy) Number() protoreflect.EnumNumber {
@@ -245,7 +308,7 @@ func (x ParentClosePolicy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ParentClosePolicy.Descriptor instead.
 func (ParentClosePolicy) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{2}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{3}
 }
 
 type ContinueAsNewInitiator int32
@@ -299,11 +362,11 @@ func (x ContinueAsNewInitiator) String() string {
 }
 
 func (ContinueAsNewInitiator) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[3].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[4].Descriptor()
 }
 
 func (ContinueAsNewInitiator) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[3]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[4]
 }
 
 func (x ContinueAsNewInitiator) Number() protoreflect.EnumNumber {
@@ -312,7 +375,7 @@ func (x ContinueAsNewInitiator) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ContinueAsNewInitiator.Descriptor instead.
 func (ContinueAsNewInitiator) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{3}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{4}
 }
 
 // (-- api-linter: core::0216::synonyms=disabled
@@ -395,11 +458,11 @@ func (x WorkflowExecutionStatus) String() string {
 }
 
 func (WorkflowExecutionStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[4].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[5].Descriptor()
 }
 
 func (WorkflowExecutionStatus) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[4]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[5]
 }
 
 func (x WorkflowExecutionStatus) Number() protoreflect.EnumNumber {
@@ -407,7 +470,7 @@ func (x WorkflowExecutionStatus) Number() protoreflect.EnumNumber {
 }
 
 func (WorkflowExecutionStatus) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{4}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{5}
 }
 
 type PendingActivityState int32
@@ -470,11 +533,11 @@ func (x PendingActivityState) String() string {
 }
 
 func (PendingActivityState) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[5].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[6].Descriptor()
 }
 
 func (PendingActivityState) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[5]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[6]
 }
 
 func (x PendingActivityState) Number() protoreflect.EnumNumber {
@@ -483,7 +546,7 @@ func (x PendingActivityState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PendingActivityState.Descriptor instead.
 func (PendingActivityState) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{5}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{6}
 }
 
 type PendingWorkflowTaskState int32
@@ -529,11 +592,11 @@ func (x PendingWorkflowTaskState) String() string {
 }
 
 func (PendingWorkflowTaskState) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[6].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[7].Descriptor()
 }
 
 func (PendingWorkflowTaskState) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[6]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[7]
 }
 
 func (x PendingWorkflowTaskState) Number() protoreflect.EnumNumber {
@@ -542,7 +605,7 @@ func (x PendingWorkflowTaskState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PendingWorkflowTaskState.Descriptor instead.
 func (PendingWorkflowTaskState) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{6}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{7}
 }
 
 type HistoryEventFilterType int32
@@ -588,11 +651,11 @@ func (x HistoryEventFilterType) String() string {
 }
 
 func (HistoryEventFilterType) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[7].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[8].Descriptor()
 }
 
 func (HistoryEventFilterType) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[7]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[8]
 }
 
 func (x HistoryEventFilterType) Number() protoreflect.EnumNumber {
@@ -601,7 +664,7 @@ func (x HistoryEventFilterType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use HistoryEventFilterType.Descriptor instead.
 func (HistoryEventFilterType) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{7}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{8}
 }
 
 type RetryState int32
@@ -674,11 +737,11 @@ func (x RetryState) String() string {
 }
 
 func (RetryState) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[8].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[9].Descriptor()
 }
 
 func (RetryState) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[8]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[9]
 }
 
 func (x RetryState) Number() protoreflect.EnumNumber {
@@ -686,7 +749,7 @@ func (x RetryState) Number() protoreflect.EnumNumber {
 }
 
 func (RetryState) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{8}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{9}
 }
 
 type TimeoutType int32
@@ -742,11 +805,11 @@ func (x TimeoutType) String() string {
 }
 
 func (TimeoutType) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[9].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[10].Descriptor()
 }
 
 func (TimeoutType) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[9]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[10]
 }
 
 func (x TimeoutType) Number() protoreflect.EnumNumber {
@@ -755,7 +818,7 @@ func (x TimeoutType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TimeoutType.Descriptor instead.
 func (TimeoutType) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{9}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{10}
 }
 
 // Versioning Behavior specifies if and how a workflow execution moves between Worker Deployment
@@ -845,11 +908,11 @@ func (x VersioningBehavior) String() string {
 }
 
 func (VersioningBehavior) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[10].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[11].Descriptor()
 }
 
 func (VersioningBehavior) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[10]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[11]
 }
 
 func (x VersioningBehavior) Number() protoreflect.EnumNumber {
@@ -858,7 +921,7 @@ func (x VersioningBehavior) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VersioningBehavior.Descriptor instead.
 func (VersioningBehavior) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{10}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{11}
 }
 
 // Experimental. Defines the versioning behavior to be used by the first task of a new workflow run in a continue-as-new chain.
@@ -927,11 +990,11 @@ func (x ContinueAsNewVersioningBehavior) String() string {
 }
 
 func (ContinueAsNewVersioningBehavior) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[11].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[12].Descriptor()
 }
 
 func (ContinueAsNewVersioningBehavior) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[11]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[12]
 }
 
 func (x ContinueAsNewVersioningBehavior) Number() protoreflect.EnumNumber {
@@ -940,7 +1003,7 @@ func (x ContinueAsNewVersioningBehavior) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ContinueAsNewVersioningBehavior.Descriptor instead.
 func (ContinueAsNewVersioningBehavior) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{11}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{12}
 }
 
 // SuggestContinueAsNewReason specifies why SuggestContinueAsNew is true.
@@ -995,11 +1058,11 @@ func (x SuggestContinueAsNewReason) String() string {
 }
 
 func (SuggestContinueAsNewReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_workflow_proto_enumTypes[12].Descriptor()
+	return file_temporal_api_enums_v1_workflow_proto_enumTypes[13].Descriptor()
 }
 
 func (SuggestContinueAsNewReason) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[12]
+	return &file_temporal_api_enums_v1_workflow_proto_enumTypes[13]
 }
 
 func (x SuggestContinueAsNewReason) Number() protoreflect.EnumNumber {
@@ -1008,14 +1071,18 @@ func (x SuggestContinueAsNewReason) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SuggestContinueAsNewReason.Descriptor instead.
 func (SuggestContinueAsNewReason) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{12}
+	return file_temporal_api_enums_v1_workflow_proto_rawDescGZIP(), []int{13}
 }
 
 var File_temporal_api_enums_v1_workflow_proto protoreflect.FileDescriptor
 
 const file_temporal_api_enums_v1_workflow_proto_rawDesc = "" +
 	"\n" +
-	"$temporal/api/enums/v1/workflow.proto\x12\x15temporal.api.enums.v1*\x8f\x02\n" +
+	"$temporal/api/enums/v1/workflow.proto\x12\x15temporal.api.enums.v1*\x95\x01\n" +
+	"\x15WorkflowHistoryFormat\x12'\n" +
+	"#WORKFLOW_HISTORY_FORMAT_UNSPECIFIED\x10\x00\x12\"\n" +
+	"\x1eWORKFLOW_HISTORY_FORMAT_LEGACY\x10\x01\x12/\n" +
+	"+WORKFLOW_HISTORY_FORMAT_COMMANDS_AND_EVENTS\x10\x02*\x8f\x02\n" +
 	"\x15WorkflowIdReusePolicy\x12(\n" +
 	"$WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED\x10\x00\x12,\n" +
 	"(WORKFLOW_ID_REUSE_POLICY_ALLOW_DUPLICATE\x10\x01\x128\n" +
@@ -1105,21 +1172,22 @@ func file_temporal_api_enums_v1_workflow_proto_rawDescGZIP() []byte {
 	return file_temporal_api_enums_v1_workflow_proto_rawDescData
 }
 
-var file_temporal_api_enums_v1_workflow_proto_enumTypes = make([]protoimpl.EnumInfo, 13)
+var file_temporal_api_enums_v1_workflow_proto_enumTypes = make([]protoimpl.EnumInfo, 14)
 var file_temporal_api_enums_v1_workflow_proto_goTypes = []any{
-	(WorkflowIdReusePolicy)(0),           // 0: temporal.api.enums.v1.WorkflowIdReusePolicy
-	(WorkflowIdConflictPolicy)(0),        // 1: temporal.api.enums.v1.WorkflowIdConflictPolicy
-	(ParentClosePolicy)(0),               // 2: temporal.api.enums.v1.ParentClosePolicy
-	(ContinueAsNewInitiator)(0),          // 3: temporal.api.enums.v1.ContinueAsNewInitiator
-	(WorkflowExecutionStatus)(0),         // 4: temporal.api.enums.v1.WorkflowExecutionStatus
-	(PendingActivityState)(0),            // 5: temporal.api.enums.v1.PendingActivityState
-	(PendingWorkflowTaskState)(0),        // 6: temporal.api.enums.v1.PendingWorkflowTaskState
-	(HistoryEventFilterType)(0),          // 7: temporal.api.enums.v1.HistoryEventFilterType
-	(RetryState)(0),                      // 8: temporal.api.enums.v1.RetryState
-	(TimeoutType)(0),                     // 9: temporal.api.enums.v1.TimeoutType
-	(VersioningBehavior)(0),              // 10: temporal.api.enums.v1.VersioningBehavior
-	(ContinueAsNewVersioningBehavior)(0), // 11: temporal.api.enums.v1.ContinueAsNewVersioningBehavior
-	(SuggestContinueAsNewReason)(0),      // 12: temporal.api.enums.v1.SuggestContinueAsNewReason
+	(WorkflowHistoryFormat)(0),           // 0: temporal.api.enums.v1.WorkflowHistoryFormat
+	(WorkflowIdReusePolicy)(0),           // 1: temporal.api.enums.v1.WorkflowIdReusePolicy
+	(WorkflowIdConflictPolicy)(0),        // 2: temporal.api.enums.v1.WorkflowIdConflictPolicy
+	(ParentClosePolicy)(0),               // 3: temporal.api.enums.v1.ParentClosePolicy
+	(ContinueAsNewInitiator)(0),          // 4: temporal.api.enums.v1.ContinueAsNewInitiator
+	(WorkflowExecutionStatus)(0),         // 5: temporal.api.enums.v1.WorkflowExecutionStatus
+	(PendingActivityState)(0),            // 6: temporal.api.enums.v1.PendingActivityState
+	(PendingWorkflowTaskState)(0),        // 7: temporal.api.enums.v1.PendingWorkflowTaskState
+	(HistoryEventFilterType)(0),          // 8: temporal.api.enums.v1.HistoryEventFilterType
+	(RetryState)(0),                      // 9: temporal.api.enums.v1.RetryState
+	(TimeoutType)(0),                     // 10: temporal.api.enums.v1.TimeoutType
+	(VersioningBehavior)(0),              // 11: temporal.api.enums.v1.VersioningBehavior
+	(ContinueAsNewVersioningBehavior)(0), // 12: temporal.api.enums.v1.ContinueAsNewVersioningBehavior
+	(SuggestContinueAsNewReason)(0),      // 13: temporal.api.enums.v1.SuggestContinueAsNewReason
 }
 var file_temporal_api_enums_v1_workflow_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -1139,7 +1207,7 @@ func file_temporal_api_enums_v1_workflow_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_temporal_api_enums_v1_workflow_proto_rawDesc), len(file_temporal_api_enums_v1_workflow_proto_rawDesc)),
-			NumEnums:      13,
+			NumEnums:      14,
 			NumMessages:   0,
 			NumExtensions: 0,
 			NumServices:   0,

@@ -6,6 +6,25 @@ import (
 )
 
 var (
+	WorkflowHistoryFormat_shorthandValue = map[string]int32{
+		"Unspecified":       0,
+		"Legacy":            1,
+		"CommandsAndEvents": 2,
+	}
+)
+
+// WorkflowHistoryFormatFromString parses a WorkflowHistoryFormat value from  either the protojson
+// canonical SCREAMING_CASE enum or the traditional temporal PascalCase enum to WorkflowHistoryFormat
+func WorkflowHistoryFormatFromString(s string) (WorkflowHistoryFormat, error) {
+	if v, ok := WorkflowHistoryFormat_value[s]; ok {
+		return WorkflowHistoryFormat(v), nil
+	} else if v, ok := WorkflowHistoryFormat_shorthandValue[s]; ok {
+		return WorkflowHistoryFormat(v), nil
+	}
+	return WorkflowHistoryFormat(0), fmt.Errorf("%s is not a valid WorkflowHistoryFormat", s)
+}
+
+var (
 	WorkflowIdReusePolicy_shorthandValue = map[string]int32{
 		"Unspecified":              0,
 		"AllowDuplicate":           1,
