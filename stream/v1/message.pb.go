@@ -300,14 +300,17 @@ type LocalActivityProducer struct {
 	WorkflowId string `protobuf:"bytes,2,opt,name=workflow_id,json=workflowId,proto3" json:"workflow_id,omitempty"`
 	// Required.
 	RunId string `protobuf:"bytes,3,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
-	// Retries retain the original scheduling task's id, including after a Workflow timer.
-	// Zero identifies a Local Activity first scheduled in the run's first Workflow Task.
-	WorkflowTaskId int64 `protobuf:"varint,4,opt,name=workflow_task_id,json=workflowTaskId,proto3" json:"workflow_task_id,omitempty"`
-	// Required. The SDK keeps this id across retries so they share one Producer.
-	// The id must distinguish Local Activities first scheduled in the same Workflow Task.
+	// Required. The Activity id of the first schedule. It is part of the Producer identity,
+	// so the SDK keeps it across retries.
 	ActivityId string `protobuf:"bytes,5,opt,name=activity_id,json=activityId,proto3" json:"activity_id,omitempty"`
 	// Required.
-	Attempt       *LocalActivityAttempt `protobuf:"bytes,6,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	Attempt *LocalActivityAttempt `protobuf:"bytes,6,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	// The sequence number of the command that first scheduled the Local Activity. It identifies
+	// the Local Activity in its Workflow run. Retries retain it, including after a Workflow timer.
+	//
+	// (-- api-linter: core::0141::forbidden-types=disabled
+	//     aip.dev/not-precedent: Sequence numbers are never negative. --)
+	Seq           uint32 `protobuf:"varint,7,opt,name=seq,proto3" json:"seq,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -363,13 +366,6 @@ func (x *LocalActivityProducer) GetRunId() string {
 	return ""
 }
 
-func (x *LocalActivityProducer) GetWorkflowTaskId() int64 {
-	if x != nil {
-		return x.WorkflowTaskId
-	}
-	return 0
-}
-
 func (x *LocalActivityProducer) GetActivityId() string {
 	if x != nil {
 		return x.ActivityId
@@ -382,6 +378,13 @@ func (x *LocalActivityProducer) GetAttempt() *LocalActivityAttempt {
 		return x.Attempt
 	}
 	return nil
+}
+
+func (x *LocalActivityProducer) GetSeq() uint32 {
+	if x != nil {
+		return x.Seq
+	}
+	return 0
 }
 
 // Experimental. Might change in the future.
@@ -609,7 +612,8 @@ func (x *ClientProducer) GetId() string {
 
 // Experimental. Might change in the future.
 // The kind and ids identify a Producer. The attempt does not.
-// With fencing enabled, a write fails with `FENCED` after a later attempt of that Producer writes.
+// A Store can reject an older attempt with `FENCED` after a later attempt of that Producer writes.
+// A remembered resend still returns its original offsets.
 // Records retain their Producer and attempt so that readers can apply their own retry policy.
 // Attempts of different Producers have no order. A reset run cannot fence its base run.
 type Producer struct {
@@ -923,16 +927,16 @@ const file_temporal_api_stream_v1_message_proto_rawDesc = "" +
 	"workflowId\x12\x15\n" +
 	"\x06run_id\x18\x03 \x01(\tR\x05runId\x12(\n" +
 	"\x10workflow_task_id\x18\x04 \x01(\x03R\x0eworkflowTaskId\x12E\n" +
-	"\aattempt\x18\x05 \x01(\v2+.temporal.api.stream.v1.WorkflowTaskAttemptR\aattempt\"\x80\x02\n" +
+	"\aattempt\x18\x05 \x01(\v2+.temporal.api.stream.v1.WorkflowTaskAttemptR\aattempt\"\xe8\x01\n" +
 	"\x15LocalActivityProducer\x12\x1c\n" +
 	"\tnamespace\x18\x01 \x01(\tR\tnamespace\x12\x1f\n" +
 	"\vworkflow_id\x18\x02 \x01(\tR\n" +
 	"workflowId\x12\x15\n" +
-	"\x06run_id\x18\x03 \x01(\tR\x05runId\x12(\n" +
-	"\x10workflow_task_id\x18\x04 \x01(\x03R\x0eworkflowTaskId\x12\x1f\n" +
+	"\x06run_id\x18\x03 \x01(\tR\x05runId\x12\x1f\n" +
 	"\vactivity_id\x18\x05 \x01(\tR\n" +
 	"activityId\x12F\n" +
-	"\aattempt\x18\x06 \x01(\v2,.temporal.api.stream.v1.LocalActivityAttemptR\aattempt\"\x82\x02\n" +
+	"\aattempt\x18\x06 \x01(\v2,.temporal.api.stream.v1.LocalActivityAttemptR\aattempt\x12\x10\n" +
+	"\x03seq\x18\a \x01(\rR\x03seq\"\x82\x02\n" +
 	"\x18WorkflowActivityProducer\x12\x1c\n" +
 	"\tnamespace\x18\x01 \x01(\tR\tnamespace\x12\x1f\n" +
 	"\vworkflow_id\x18\x02 \x01(\tR\n" +
