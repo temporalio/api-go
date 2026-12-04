@@ -1754,8 +1754,11 @@ type PollWorkflowTaskQueueResponse struct {
 	// If false or absent, the configured Workflow Task timeout and ordinary Workflow Task
 	// heartbeating apply.
 	WorkflowTaskLeaseEnabled bool `protobuf:"varint,21,opt,name=workflow_task_lease_enabled,json=workflowTaskLeaseEnabled,proto3" json:"workflow_task_lease_enabled,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
+	// Experimental. Do not start new speculative Activities or Timers on this task.
+	// This does not change the workflow history format or how recorded work is replayed.
+	SpeculativeExecutionDisabled bool `protobuf:"varint,22,opt,name=speculative_execution_disabled,json=speculativeExecutionDisabled,proto3" json:"speculative_execution_disabled,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
 }
 
 func (x *PollWorkflowTaskQueueResponse) Reset() {
@@ -1932,6 +1935,13 @@ func (x *PollWorkflowTaskQueueResponse) GetWorkflowHistoryFormat() v11.WorkflowH
 func (x *PollWorkflowTaskQueueResponse) GetWorkflowTaskLeaseEnabled() bool {
 	if x != nil {
 		return x.WorkflowTaskLeaseEnabled
+	}
+	return false
+}
+
+func (x *PollWorkflowTaskQueueResponse) GetSpeculativeExecutionDisabled() bool {
+	if x != nil {
+		return x.SpeculativeExecutionDisabled
 	}
 	return false
 }
@@ -21469,7 +21479,7 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x10poller_pool_info\x18\v \x01(\v2).temporal.api.taskqueue.v1.PollerPoolInfoR\x0epollerPoolInfo\x1a\xaa\x01\n" +
 	"\fCapabilities\x12W\n" +
 	"(supports_workflow_heartbeat_notification\x18\x01 \x01(\bR%supportsWorkflowHeartbeatNotification\x12A\n" +
-	"\x1dsupports_workflow_task_leases\x18\x02 \x01(\bR\x1asupportsWorkflowTaskLeasesJ\x04\b\a\x10\bR\x10worker_heartbeat\"\x93\f\n" +
+	"\x1dsupports_workflow_task_leases\x18\x02 \x01(\bR\x1asupportsWorkflowTaskLeasesJ\x04\b\a\x10\bR\x10worker_heartbeat\"\xd9\f\n" +
 	"\x1dPollWorkflowTaskQueueResponse\x12\x1d\n" +
 	"\n" +
 	"task_token\x18\x01 \x01(\fR\ttaskToken\x12X\n" +
@@ -21493,7 +21503,8 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x12poller_group_infos\x18\x12 \x03(\v2*.temporal.api.taskqueue.v1.PollerGroupInfoB\x02\x18\x01R\x10pollerGroupInfos\x12Y\n" +
 	"\x12poller_groups_info\x18\x13 \x01(\v2+.temporal.api.taskqueue.v1.PollerGroupsInfoR\x10pollerGroupsInfo\x12d\n" +
 	"\x17workflow_history_format\x18\x14 \x01(\x0e2,.temporal.api.enums.v1.WorkflowHistoryFormatR\x15workflowHistoryFormat\x12=\n" +
-	"\x1bworkflow_task_lease_enabled\x18\x15 \x01(\bR\x18workflowTaskLeaseEnabled\x1a`\n" +
+	"\x1bworkflow_task_lease_enabled\x18\x15 \x01(\bR\x18workflowTaskLeaseEnabled\x12D\n" +
+	"\x1especulative_execution_disabled\x18\x16 \x01(\bR\x1cspeculativeExecutionDisabled\x1a`\n" +
 	"\fQueriesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12:\n" +
 	"\x05value\x18\x02 \x01(\v2$.temporal.api.query.v1.WorkflowQueryR\x05value:\x028\x01\"\xf3\x10\n" +
