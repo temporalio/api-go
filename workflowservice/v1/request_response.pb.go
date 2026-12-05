@@ -2671,8 +2671,11 @@ type PollActivityTaskQueueResponse struct {
 	PollerGroupsInfo *v13.PollerGroupsInfo `protobuf:"bytes,22,opt,name=poller_groups_info,json=pollerGroupsInfo,proto3" json:"poller_groups_info,omitempty"`
 	// Serialization context propagated from the Nexus caller that started this activity.
 	PropagatedNexusSerializationContext *v19.PropagatedSerializationContext `protobuf:"bytes,23,opt,name=propagated_nexus_serialization_context,json=propagatedNexusSerializationContext,proto3" json:"propagated_nexus_serialization_context,omitempty"`
-	unknownFields                       protoimpl.UnknownFields
-	sizeCache                           protoimpl.SizeCache
+	// For a workflow activity, the id of its `ACTIVITY_TASK_SCHEDULED` event. Each attempt of the
+	// activity has the same value. Zero for a standalone activity, or if the server does not set it.
+	ScheduledEventId int64 `protobuf:"varint,24,opt,name=scheduled_event_id,json=scheduledEventId,proto3" json:"scheduled_event_id,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *PollActivityTaskQueueResponse) Reset() {
@@ -2865,6 +2868,13 @@ func (x *PollActivityTaskQueueResponse) GetPropagatedNexusSerializationContext()
 		return x.PropagatedNexusSerializationContext
 	}
 	return nil
+}
+
+func (x *PollActivityTaskQueueResponse) GetScheduledEventId() int64 {
+	if x != nil {
+		return x.ScheduledEventId
+	}
+	return 0
 }
 
 type RecordActivityTaskHeartbeatRequest struct {
@@ -21234,7 +21244,7 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x1bworker_version_capabilities\x18\x05 \x01(\v21.temporal.api.common.v1.WorkerVersionCapabilitiesB\x02\x18\x01R\x19workerVersionCapabilities\x12b\n" +
 	"\x12deployment_options\x18\x06 \x01(\v23.temporal.api.deployment.v1.WorkerDeploymentOptionsR\x11deploymentOptions\x12S\n" +
 	"\x10poller_pool_info\x18\v \x01(\v2).temporal.api.taskqueue.v1.PollerPoolInfoR\x0epollerPoolInfo\x12V\n" +
-	"\x0fsession_options\x18\r \x01(\v2-.temporal.api.session.v1.WorkerSessionOptionsR\x0esessionOptionsJ\x04\b\a\x10\bR\x10worker_heartbeat\"\x86\r\n" +
+	"\x0fsession_options\x18\r \x01(\v2-.temporal.api.session.v1.WorkerSessionOptionsR\x0esessionOptionsJ\x04\b\a\x10\bR\x10worker_heartbeat\"\xb4\r\n" +
 	"\x1dPollActivityTaskQueueResponse\x12\x1d\n" +
 	"\n" +
 	"task_token\x18\x01 \x01(\fR\ttaskToken\x12-\n" +
@@ -21261,7 +21271,8 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x0factivity_run_id\x18\x14 \x01(\tR\ractivityRunId\x12\\\n" +
 	"\x12poller_group_infos\x18\x15 \x03(\v2*.temporal.api.taskqueue.v1.PollerGroupInfoB\x02\x18\x01R\x10pollerGroupInfos\x12Y\n" +
 	"\x12poller_groups_info\x18\x16 \x01(\v2+.temporal.api.taskqueue.v1.PollerGroupsInfoR\x10pollerGroupsInfo\x12\x8a\x01\n" +
-	"&propagated_nexus_serialization_context\x18\x17 \x01(\v25.temporal.api.nexus.v1.PropagatedSerializationContextR#propagatedNexusSerializationContext\"\xda\x01\n" +
+	"&propagated_nexus_serialization_context\x18\x17 \x01(\v25.temporal.api.nexus.v1.PropagatedSerializationContextR#propagatedNexusSerializationContext\x12,\n" +
+	"\x12scheduled_event_id\x18\x18 \x01(\x03R\x10scheduledEventId\"\xda\x01\n" +
 	"\"RecordActivityTaskHeartbeatRequest\x12\x1d\n" +
 	"\n" +
 	"task_token\x18\x01 \x01(\fR\ttaskToken\x12:\n" +
