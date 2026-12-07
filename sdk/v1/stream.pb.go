@@ -89,8 +89,10 @@ func (x *StreamRef) GetStore() string {
 //	aip.dev/not-precedent: The request identifies a Stream by its ref. --)
 type CreateStreamRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. The Stream to create. Its `id` must not be empty.
-	StreamRef        *StreamRef                `protobuf:"bytes,1,opt,name=stream_ref,json=streamRef,proto3" json:"stream_ref,omitempty"`
+	// Required. The Stream to create. Its `id` must not be empty. Its name differs from the
+	// `stream_ref` of the response, so that generated code takes the created Stream from the
+	// response, with the Store that the SDK selected.
+	NewStreamRef     *StreamRef                `protobuf:"bytes,1,opt,name=new_stream_ref,json=newStreamRef,proto3" json:"new_stream_ref,omitempty"`
 	IdConflictPolicy v1.StreamIdConflictPolicy `protobuf:"varint,2,opt,name=id_conflict_policy,json=idConflictPolicy,proto3,enum=temporal.api.enums.v1.StreamIdConflictPolicy" json:"id_conflict_policy,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
@@ -126,9 +128,9 @@ func (*CreateStreamRequest) Descriptor() ([]byte, []int) {
 	return file_temporal_api_sdk_v1_stream_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *CreateStreamRequest) GetStreamRef() *StreamRef {
+func (x *CreateStreamRequest) GetNewStreamRef() *StreamRef {
 	if x != nil {
-		return x.StreamRef
+		return x.NewStreamRef
 	}
 	return nil
 }
@@ -145,7 +147,7 @@ func (x *CreateStreamRequest) GetIdConflictPolicy() v1.StreamIdConflictPolicy {
 type CreateStreamResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The SDK fills the Store name so that another caller can route the reference.
-	Ref *StreamRef `protobuf:"bytes,1,opt,name=ref,proto3" json:"ref,omitempty"`
+	StreamRef *StreamRef `protobuf:"bytes,1,opt,name=stream_ref,json=streamRef,proto3" json:"stream_ref,omitempty"`
 	// False when `USE_EXISTING` returned a Stream that already existed.
 	Created       bool `protobuf:"varint,2,opt,name=created,proto3" json:"created,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -182,9 +184,9 @@ func (*CreateStreamResponse) Descriptor() ([]byte, []int) {
 	return file_temporal_api_sdk_v1_stream_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *CreateStreamResponse) GetRef() *StreamRef {
+func (x *CreateStreamResponse) GetStreamRef() *StreamRef {
 	if x != nil {
-		return x.Ref
+		return x.StreamRef
 	}
 	return nil
 }
@@ -201,7 +203,7 @@ func (x *CreateStreamResponse) GetCreated() bool {
 type AppendRecordsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required.
-	Ref           *StreamRef          `protobuf:"bytes,1,opt,name=ref,proto3" json:"ref,omitempty"`
+	StreamRef     *StreamRef          `protobuf:"bytes,1,opt,name=stream_ref,json=streamRef,proto3" json:"stream_ref,omitempty"`
 	Producer      *v11.Producer       `protobuf:"bytes,2,opt,name=producer,proto3" json:"producer,omitempty"`
 	Records       []*v11.AppendRecord `protobuf:"bytes,3,rep,name=records,proto3" json:"records,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -238,9 +240,9 @@ func (*AppendRecordsRequest) Descriptor() ([]byte, []int) {
 	return file_temporal_api_sdk_v1_stream_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *AppendRecordsRequest) GetRef() *StreamRef {
+func (x *AppendRecordsRequest) GetStreamRef() *StreamRef {
 	if x != nil {
-		return x.Ref
+		return x.StreamRef
 	}
 	return nil
 }
@@ -264,7 +266,7 @@ func (x *AppendRecordsRequest) GetRecords() []*v11.AppendRecord {
 type ReadRecordsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required.
-	Ref *StreamRef `protobuf:"bytes,1,opt,name=ref,proto3" json:"ref,omitempty"`
+	StreamRef *StreamRef `protobuf:"bytes,1,opt,name=stream_ref,json=streamRef,proto3" json:"stream_ref,omitempty"`
 	// (-- api-linter: core::0140::prepositions=disabled
 	//     aip.dev/not-precedent: "after" marks an exclusive read boundary. --)
 	AfterOffset []byte `protobuf:"bytes,2,opt,name=after_offset,json=afterOffset,proto3" json:"after_offset,omitempty"`
@@ -307,9 +309,9 @@ func (*ReadRecordsRequest) Descriptor() ([]byte, []int) {
 	return file_temporal_api_sdk_v1_stream_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *ReadRecordsRequest) GetRef() *StreamRef {
+func (x *ReadRecordsRequest) GetStreamRef() *StreamRef {
 	if x != nil {
-		return x.Ref
+		return x.StreamRef
 	}
 	return nil
 }
@@ -347,7 +349,7 @@ func (x *ReadRecordsRequest) GetWait() *durationpb.Duration {
 type DescribeStreamRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required.
-	Ref           *StreamRef `protobuf:"bytes,1,opt,name=ref,proto3" json:"ref,omitempty"`
+	StreamRef     *StreamRef `protobuf:"bytes,1,opt,name=stream_ref,json=streamRef,proto3" json:"stream_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -382,9 +384,9 @@ func (*DescribeStreamRequest) Descriptor() ([]byte, []int) {
 	return file_temporal_api_sdk_v1_stream_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *DescribeStreamRequest) GetRef() *StreamRef {
+func (x *DescribeStreamRequest) GetStreamRef() *StreamRef {
 	if x != nil {
-		return x.Ref
+		return x.StreamRef
 	}
 	return nil
 }
@@ -396,27 +398,30 @@ const file_temporal_api_sdk_v1_stream_proto_rawDesc = "" +
 	" temporal/api/sdk/v1/stream.proto\x12\x13temporal.api.sdk.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\"temporal/api/enums/v1/stream.proto\x1a$temporal/api/stream/v1/message.proto\"1\n" +
 	"\tStreamRef\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
-	"\x05store\x18\x02 \x01(\tR\x05store\"\xb1\x01\n" +
-	"\x13CreateStreamRequest\x12=\n" +
+	"\x05store\x18\x02 \x01(\tR\x05store\"\xb8\x01\n" +
+	"\x13CreateStreamRequest\x12D\n" +
+	"\x0enew_stream_ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\fnewStreamRef\x12[\n" +
+	"\x12id_conflict_policy\x18\x02 \x01(\x0e2-.temporal.api.enums.v1.StreamIdConflictPolicyR\x10idConflictPolicy\"o\n" +
+	"\x14CreateStreamResponse\x12=\n" +
 	"\n" +
-	"stream_ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\tstreamRef\x12[\n" +
-	"\x12id_conflict_policy\x18\x02 \x01(\x0e2-.temporal.api.enums.v1.StreamIdConflictPolicyR\x10idConflictPolicy\"b\n" +
-	"\x14CreateStreamResponse\x120\n" +
-	"\x03ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\x03ref\x12\x18\n" +
-	"\acreated\x18\x02 \x01(\bR\acreated\"\xc6\x01\n" +
-	"\x14AppendRecordsRequest\x120\n" +
-	"\x03ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\x03ref\x12<\n" +
+	"stream_ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\tstreamRef\x12\x18\n" +
+	"\acreated\x18\x02 \x01(\bR\acreated\"\xd3\x01\n" +
+	"\x14AppendRecordsRequest\x12=\n" +
+	"\n" +
+	"stream_ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\tstreamRef\x12<\n" +
 	"\bproducer\x18\x02 \x01(\v2 .temporal.api.stream.v1.ProducerR\bproducer\x12>\n" +
-	"\arecords\x18\x03 \x03(\v2$.temporal.api.stream.v1.AppendRecordR\arecords\"\xd6\x01\n" +
-	"\x12ReadRecordsRequest\x120\n" +
-	"\x03ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\x03ref\x12!\n" +
+	"\arecords\x18\x03 \x03(\v2$.temporal.api.stream.v1.AppendRecordR\arecords\"\xe3\x01\n" +
+	"\x12ReadRecordsRequest\x12=\n" +
+	"\n" +
+	"stream_ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\tstreamRef\x12!\n" +
 	"\fafter_offset\x18\x02 \x01(\fR\vafterOffset\x12\x1f\n" +
 	"\vmax_records\x18\x03 \x01(\x05R\n" +
 	"maxRecords\x12\x1b\n" +
 	"\tmax_bytes\x18\x04 \x01(\x03R\bmaxBytes\x12-\n" +
-	"\x04wait\x18\x05 \x01(\v2\x19.google.protobuf.DurationR\x04wait\"I\n" +
-	"\x15DescribeStreamRequest\x120\n" +
-	"\x03ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\x03refBy\n" +
+	"\x04wait\x18\x05 \x01(\v2\x19.google.protobuf.DurationR\x04wait\"V\n" +
+	"\x15DescribeStreamRequest\x12=\n" +
+	"\n" +
+	"stream_ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\tstreamRefBy\n" +
 	"\x16io.temporal.api.sdk.v1B\vStreamProtoP\x01Z\x1dgo.temporal.io/api/sdk/v1;sdk\xaa\x02\x15Temporalio.Api.Sdk.V1\xea\x02\x18Temporalio::Api::Sdk::V1b\x06proto3"
 
 var (
@@ -445,15 +450,15 @@ var file_temporal_api_sdk_v1_stream_proto_goTypes = []any{
 	(*durationpb.Duration)(nil),    // 9: google.protobuf.Duration
 }
 var file_temporal_api_sdk_v1_stream_proto_depIdxs = []int32{
-	0, // 0: temporal.api.sdk.v1.CreateStreamRequest.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
+	0, // 0: temporal.api.sdk.v1.CreateStreamRequest.new_stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
 	6, // 1: temporal.api.sdk.v1.CreateStreamRequest.id_conflict_policy:type_name -> temporal.api.enums.v1.StreamIdConflictPolicy
-	0, // 2: temporal.api.sdk.v1.CreateStreamResponse.ref:type_name -> temporal.api.sdk.v1.StreamRef
-	0, // 3: temporal.api.sdk.v1.AppendRecordsRequest.ref:type_name -> temporal.api.sdk.v1.StreamRef
+	0, // 2: temporal.api.sdk.v1.CreateStreamResponse.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
+	0, // 3: temporal.api.sdk.v1.AppendRecordsRequest.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
 	7, // 4: temporal.api.sdk.v1.AppendRecordsRequest.producer:type_name -> temporal.api.stream.v1.Producer
 	8, // 5: temporal.api.sdk.v1.AppendRecordsRequest.records:type_name -> temporal.api.stream.v1.AppendRecord
-	0, // 6: temporal.api.sdk.v1.ReadRecordsRequest.ref:type_name -> temporal.api.sdk.v1.StreamRef
+	0, // 6: temporal.api.sdk.v1.ReadRecordsRequest.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
 	9, // 7: temporal.api.sdk.v1.ReadRecordsRequest.wait:type_name -> google.protobuf.Duration
-	0, // 8: temporal.api.sdk.v1.DescribeStreamRequest.ref:type_name -> temporal.api.sdk.v1.StreamRef
+	0, // 8: temporal.api.sdk.v1.DescribeStreamRequest.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
 	9, // [9:9] is the sub-list for method output_type
 	9, // [9:9] is the sub-list for method input_type
 	9, // [9:9] is the sub-list for extension type_name

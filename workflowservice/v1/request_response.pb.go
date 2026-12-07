@@ -19351,7 +19351,7 @@ type PollWorkflowExecutionTimeSkippingRequest struct {
 	Namespace         string                 `protobuf:"bytes,1,opt,name=namespace,proto3" json:"namespace,omitempty"`
 	WorkflowExecution *v14.WorkflowExecution `protobuf:"bytes,2,opt,name=workflow_execution,json=workflowExecution,proto3" json:"workflow_execution,omitempty"`
 	// Required. Identifies the fast-forward whose completion the caller wants to wait for.
-	// Must match the `fast_forward_id` set in the execution's TimeSkippingConfig.
+	// Must match `TimeSkippingConfig.fast_forward_config.id` for the execution.
 	FastForwardId string `protobuf:"bytes,3,opt,name=fast_forward_id,json=fastForwardId,proto3" json:"fast_forward_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

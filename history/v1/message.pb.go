@@ -210,8 +210,8 @@ type WorkflowExecutionStartedEventAttributes struct {
 	// will be reflected in the WorkflowExecutionOptionsUpdatedEvent.
 	TimeSkippingConfig *v1.TimeSkippingConfig `protobuf:"bytes,41,opt,name=time_skipping_config,json=timeSkippingConfig,proto3" json:"time_skipping_config,omitempty"`
 	// Experimental.
-	// The time-skipping state propagated from a previous run of this workflow. This can be nil
-	// if no time skipping has occurred or there is no previous run.
+	// The time-skipping state inherited from the execution or previous run that started this run.
+	// Unset if no time-skipping state was propagated.
 	TimeSkippingStatePropagation *v1.TimeSkippingStatePropagation `protobuf:"bytes,43,opt,name=time_skipping_state_propagation,json=timeSkippingStatePropagation,proto3" json:"time_skipping_state_propagation,omitempty"`
 	// Serialization context propagated from the Nexus caller that started this workflow.
 	PropagatedNexusSerializationContext *v16.PropagatedSerializationContext `protobuf:"bytes,44,opt,name=propagated_nexus_serialization_context,json=propagatedNexusSerializationContext,proto3" json:"propagated_nexus_serialization_context,omitempty"`
@@ -3571,8 +3571,8 @@ type StartChildWorkflowExecutionInitiatedEventAttributes struct {
 	// The propagated time-skipping configuration for the child workflow.
 	TimeSkippingConfig *v1.TimeSkippingConfig `protobuf:"bytes,21,opt,name=time_skipping_config,json=timeSkippingConfig,proto3" json:"time_skipping_config,omitempty"`
 	// Experimental.
-	// The time-skipping state propagated from the parent workflow. This can be nil if no time skipping
-	// has occurred or there is no previous run.
+	// The time-skipping state propagated from the parent workflow.
+	// Unset if no time-skipping state was propagated.
 	TimeSkippingStatePropagation *v1.TimeSkippingStatePropagation `protobuf:"bytes,23,opt,name=time_skipping_state_propagation,json=timeSkippingStatePropagation,proto3" json:"time_skipping_state_propagation,omitempty"`
 	// Versioning override requested for the child workflow. If present, this explicit override
 	// takes precedence over versioning behavior inherited from the parent workflow.
@@ -5114,14 +5114,14 @@ func (x *WorkflowExecutionUnpausedEventAttributes) GetRequestId() string {
 }
 
 // Attributes for an event indicating that time skipping state changed for a workflow execution:
-// either time was advanced, or time skipping was stopped automatically due to the fast_forward completing.
+// either time was advanced, or time skipping was stopped automatically when the fast-forward completed.
 // The worker_may_ignore field in HistoryEvent should always be set true for this event.
 // Experimental. Might change in the future.
 type WorkflowExecutionTimeSkippingTransitionedEventAttributes struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The virtual time point that time skipping advanced to.
 	TargetTime *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=target_time,json=targetTime,proto3" json:"target_time,omitempty"`
-	// When true, time skipping has been stopped automatically due to a call to fast_forward completing.
+	// When true, time skipping has been stopped automatically because the fast-forward reached its target time.
 	// (-- api-linter: core::0140::prepositions=disabled
 	//     aip.dev/not-precedent: "after" is used to indicate temporal ordering. --)
 	DisabledAfterFastForward bool `protobuf:"varint,2,opt,name=disabled_after_fast_forward,json=disabledAfterFastForward,proto3" json:"disabled_after_fast_forward,omitempty"`

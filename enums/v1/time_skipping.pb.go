@@ -26,8 +26,9 @@ const (
 // FastForwardPollingResult is the result of polling and waiting for a fast-forward to complete
 // on a time-skipping execution.
 // FAST_FORWARD_POLLING_RESULT_POLL_TIMEOUT and FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_COMPLETED
-// are the normal poll outcomes; FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED means the
-// fast-forward can no longer complete.
+// are the normal poll outcomes. FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED indicates an error,
+// while FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_INCOMPLETE means the execution ended before the
+// fast-forward completed.
 // Experimental. Might change in the future.
 type FastForwardPollingResult int32
 
@@ -38,12 +39,13 @@ const (
 	FAST_FORWARD_POLLING_RESULT_POLL_TIMEOUT FastForwardPollingResult = 1
 	// The fast-forward identified by the request's `fast_forward_id` reached its target time and completed.
 	FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_COMPLETED FastForwardPollingResult = 2
-	// The fast-forward can no longer complete, which usually indicates improper usage of
-	// fast-forward on the client side. Possible reasons: the `fast_forward_id` does not match
-	// the execution's current fast-forward, the execution ended before the fast-forward
-	// completed, the fast-forward config was updated while the poll was in flight, etc.
+	// The fast-forward can no longer complete due to an error.
+	// Possible causes include a `fast_forward_id` that does not match the execution's current fast-forward
+	// or a change to the fast-forward configuration while the poll was in flight.
 	// See `failed_reason` in the response for the specific cause.
 	FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED FastForwardPollingResult = 3
+	// The execution ended before the fast-forward could complete.
+	FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_INCOMPLETE FastForwardPollingResult = 4
 )
 
 // Enum value maps for FastForwardPollingResult.
@@ -53,12 +55,14 @@ var (
 		1: "FAST_FORWARD_POLLING_RESULT_POLL_TIMEOUT",
 		2: "FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_COMPLETED",
 		3: "FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED",
+		4: "FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_INCOMPLETE",
 	}
 	FastForwardPollingResult_value = map[string]int32{
-		"FAST_FORWARD_POLLING_RESULT_UNSPECIFIED":            0,
-		"FAST_FORWARD_POLLING_RESULT_POLL_TIMEOUT":           1,
-		"FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_COMPLETED": 2,
-		"FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED":    3,
+		"FAST_FORWARD_POLLING_RESULT_UNSPECIFIED":             0,
+		"FAST_FORWARD_POLLING_RESULT_POLL_TIMEOUT":            1,
+		"FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_COMPLETED":  2,
+		"FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED":     3,
+		"FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_INCOMPLETE": 4,
 	}
 )
 
@@ -78,6 +82,8 @@ func (x FastForwardPollingResult) String() string {
 		return "FastForwardCompleted"
 	case FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED:
 		return "FastForwardFailed"
+	case FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_INCOMPLETE:
+		return "FastForwardIncomplete"
 	default:
 		return strconv.Itoa(int(x))
 	}
@@ -105,12 +111,13 @@ var File_temporal_api_enums_v1_time_skipping_proto protoreflect.FileDescriptor
 
 const file_temporal_api_enums_v1_time_skipping_proto_rawDesc = "" +
 	"\n" +
-	")temporal/api/enums/v1/time_skipping.proto\x12\x15temporal.api.enums.v1*\xe2\x01\n" +
+	")temporal/api/enums/v1/time_skipping.proto\x12\x15temporal.api.enums.v1*\x9b\x02\n" +
 	"\x18FastForwardPollingResult\x12+\n" +
 	"'FAST_FORWARD_POLLING_RESULT_UNSPECIFIED\x10\x00\x12,\n" +
 	"(FAST_FORWARD_POLLING_RESULT_POLL_TIMEOUT\x10\x01\x126\n" +
 	"2FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_COMPLETED\x10\x02\x123\n" +
-	"/FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED\x10\x03B\x89\x01\n" +
+	"/FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED\x10\x03\x127\n" +
+	"3FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_INCOMPLETE\x10\x04B\x89\x01\n" +
 	"\x18io.temporal.api.enums.v1B\x11TimeSkippingProtoP\x01Z!go.temporal.io/api/enums/v1;enums\xaa\x02\x17Temporalio.Api.Enums.V1\xea\x02\x1aTemporalio::Api::Enums::V1b\x06proto3"
 
 var (
