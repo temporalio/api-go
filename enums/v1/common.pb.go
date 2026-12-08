@@ -665,6 +665,67 @@ func (WorkerStatus) EnumDescriptor() ([]byte, []int) {
 	return file_temporal_api_enums_v1_common_proto_rawDescGZIP(), []int{8}
 }
 
+// Ack status of a heartbeat request.
+// SDKs treat UNSPECIFIED or an unrecognized value as not acknowledged: retain changes and
+// continue reporting them.
+// (-- api-linter: core::0216::synonyms=disabled
+//
+//	aip.dev/not-precedent: This is a request outcome, not a resource lifecycle state. --)
+type WorkerHeartbeatStatus int32
+
+const (
+	WORKER_HEARTBEAT_STATUS_UNSPECIFIED WorkerHeartbeatStatus = 0
+	// Server accepted and durably recorded the changes up to the request's version.
+	WORKER_HEARTBEAT_STATUS_ACCEPTED WorkerHeartbeatStatus = 1
+)
+
+// Enum value maps for WorkerHeartbeatStatus.
+var (
+	WorkerHeartbeatStatus_name = map[int32]string{
+		0: "WORKER_HEARTBEAT_STATUS_UNSPECIFIED",
+		1: "WORKER_HEARTBEAT_STATUS_ACCEPTED",
+	}
+	WorkerHeartbeatStatus_value = map[string]int32{
+		"WORKER_HEARTBEAT_STATUS_UNSPECIFIED": 0,
+		"WORKER_HEARTBEAT_STATUS_ACCEPTED":    1,
+	}
+)
+
+func (x WorkerHeartbeatStatus) Enum() *WorkerHeartbeatStatus {
+	p := new(WorkerHeartbeatStatus)
+	*p = x
+	return p
+}
+
+func (x WorkerHeartbeatStatus) String() string {
+	switch x {
+	case WORKER_HEARTBEAT_STATUS_UNSPECIFIED:
+		return "Unspecified"
+	case WORKER_HEARTBEAT_STATUS_ACCEPTED:
+		return "Accepted"
+	default:
+		return strconv.Itoa(int(x))
+	}
+
+}
+
+func (WorkerHeartbeatStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_temporal_api_enums_v1_common_proto_enumTypes[9].Descriptor()
+}
+
+func (WorkerHeartbeatStatus) Type() protoreflect.EnumType {
+	return &file_temporal_api_enums_v1_common_proto_enumTypes[9]
+}
+
+func (x WorkerHeartbeatStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use WorkerHeartbeatStatus.Descriptor instead.
+func (WorkerHeartbeatStatus) EnumDescriptor() ([]byte, []int) {
+	return file_temporal_api_enums_v1_common_proto_rawDescGZIP(), []int{9}
+}
+
 type ExecutionType int32
 
 const (
@@ -716,11 +777,11 @@ func (x ExecutionType) String() string {
 }
 
 func (ExecutionType) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_enums_v1_common_proto_enumTypes[9].Descriptor()
+	return file_temporal_api_enums_v1_common_proto_enumTypes[10].Descriptor()
 }
 
 func (ExecutionType) Type() protoreflect.EnumType {
-	return &file_temporal_api_enums_v1_common_proto_enumTypes[9]
+	return &file_temporal_api_enums_v1_common_proto_enumTypes[10]
 }
 
 func (x ExecutionType) Number() protoreflect.EnumNumber {
@@ -729,7 +790,7 @@ func (x ExecutionType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ExecutionType.Descriptor instead.
 func (ExecutionType) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_enums_v1_common_proto_rawDescGZIP(), []int{9}
+	return file_temporal_api_enums_v1_common_proto_rawDescGZIP(), []int{10}
 }
 
 var File_temporal_api_enums_v1_common_proto protoreflect.FileDescriptor
@@ -788,7 +849,10 @@ const file_temporal_api_enums_v1_common_proto_rawDesc = "" +
 	"\x19WORKER_STATUS_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15WORKER_STATUS_RUNNING\x10\x01\x12\x1f\n" +
 	"\x1bWORKER_STATUS_SHUTTING_DOWN\x10\x02\x12\x1a\n" +
-	"\x16WORKER_STATUS_SHUTDOWN\x10\x03*\x8d\x01\n" +
+	"\x16WORKER_STATUS_SHUTDOWN\x10\x03*f\n" +
+	"\x15WorkerHeartbeatStatus\x12'\n" +
+	"#WORKER_HEARTBEAT_STATUS_UNSPECIFIED\x10\x00\x12$\n" +
+	" WORKER_HEARTBEAT_STATUS_ACCEPTED\x10\x01*\x8d\x01\n" +
 	"\rExecutionType\x12\x1e\n" +
 	"\x1aEXECUTION_TYPE_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17EXECUTION_TYPE_WORKFLOW\x10\x01\x12\x1b\n" +
@@ -808,7 +872,7 @@ func file_temporal_api_enums_v1_common_proto_rawDescGZIP() []byte {
 	return file_temporal_api_enums_v1_common_proto_rawDescData
 }
 
-var file_temporal_api_enums_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
+var file_temporal_api_enums_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 11)
 var file_temporal_api_enums_v1_common_proto_goTypes = []any{
 	(EncodingType)(0),                    // 0: temporal.api.enums.v1.EncodingType
 	(IndexedValueType)(0),                // 1: temporal.api.enums.v1.IndexedValueType
@@ -819,7 +883,8 @@ var file_temporal_api_enums_v1_common_proto_goTypes = []any{
 	(WorkflowRuleActionScope)(0),         // 6: temporal.api.enums.v1.WorkflowRuleActionScope
 	(ApplicationErrorCategory)(0),        // 7: temporal.api.enums.v1.ApplicationErrorCategory
 	(WorkerStatus)(0),                    // 8: temporal.api.enums.v1.WorkerStatus
-	(ExecutionType)(0),                   // 9: temporal.api.enums.v1.ExecutionType
+	(WorkerHeartbeatStatus)(0),           // 9: temporal.api.enums.v1.WorkerHeartbeatStatus
+	(ExecutionType)(0),                   // 10: temporal.api.enums.v1.ExecutionType
 }
 var file_temporal_api_enums_v1_common_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -839,7 +904,7 @@ func file_temporal_api_enums_v1_common_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_temporal_api_enums_v1_common_proto_rawDesc), len(file_temporal_api_enums_v1_common_proto_rawDesc)),
-			NumEnums:      10,
+			NumEnums:      11,
 			NumMessages:   0,
 			NumExtensions: 0,
 			NumServices:   0,

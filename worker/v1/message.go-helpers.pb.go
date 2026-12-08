@@ -153,6 +153,154 @@ func (this *WorkerHeartbeat) Equal(that interface{}) bool {
 	return proto.Equal(this, that1)
 }
 
+// Marshal an object of type WorkerActivityInfo to the protobuf v3 wire format
+func (val *WorkerActivityInfo) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type WorkerActivityInfo from the protobuf v3 wire format
+func (val *WorkerActivityInfo) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *WorkerActivityInfo) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two WorkerActivityInfo values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *WorkerActivityInfo) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *WorkerActivityInfo
+	switch t := that.(type) {
+	case *WorkerActivityInfo:
+		that1 = t
+	case WorkerActivityInfo:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type TaskBindingDelta to the protobuf v3 wire format
+func (val *TaskBindingDelta) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type TaskBindingDelta from the protobuf v3 wire format
+func (val *TaskBindingDelta) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *TaskBindingDelta) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two TaskBindingDelta values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *TaskBindingDelta) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *TaskBindingDelta
+	switch t := that.(type) {
+	case *TaskBindingDelta:
+		that1 = t
+	case TaskBindingDelta:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type TaskBinding to the protobuf v3 wire format
+func (val *TaskBinding) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type TaskBinding from the protobuf v3 wire format
+func (val *TaskBinding) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *TaskBinding) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two TaskBinding values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *TaskBinding) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *TaskBinding
+	switch t := that.(type) {
+	case *TaskBinding:
+		that1 = t
+	case TaskBinding:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type HeartbeatVersion to the protobuf v3 wire format
+func (val *HeartbeatVersion) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type HeartbeatVersion from the protobuf v3 wire format
+func (val *HeartbeatVersion) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *HeartbeatVersion) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two HeartbeatVersion values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *HeartbeatVersion) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *HeartbeatVersion
+	switch t := that.(type) {
+	case *HeartbeatVersion:
+		that1 = t
+	case HeartbeatVersion:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
 // Marshal an object of type WorkerInfo to the protobuf v3 wire format
 func (val *WorkerInfo) Marshal() ([]byte, error) {
 	return proto.Marshal(val)

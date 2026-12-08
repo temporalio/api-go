@@ -29,6 +29,71 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type TaskBinding_Operation int32
+
+const (
+	TaskBinding_OPERATION_UNSPECIFIED TaskBinding_Operation = 0
+	TaskBinding_OPERATION_ADD         TaskBinding_Operation = // The worker received the attempt, from a poll or eager dispatch, whether or not
+	// processing has started.
+	1
+	TaskBinding_OPERATION_REMOVE TaskBinding_Operation = // The worker is no longer responsible for the attempt's outcome: the server accepted its
+	// result, the server reported the attempt no longer exists, or reporting was handed off
+	// (for example, asynchronous activity completion). A handler returning or a timed-out
+	// result RPC is not enough.
+	2
+)
+
+// Enum value maps for TaskBinding_Operation.
+var (
+	TaskBinding_Operation_name = map[int32]string{
+		0: "OPERATION_UNSPECIFIED",
+		1: "OPERATION_ADD",
+		2: "OPERATION_REMOVE",
+	}
+	TaskBinding_Operation_value = map[string]int32{
+		"OPERATION_UNSPECIFIED": 0,
+		"OPERATION_ADD":         1,
+		"OPERATION_REMOVE":      2,
+	}
+)
+
+func (x TaskBinding_Operation) Enum() *TaskBinding_Operation {
+	p := new(TaskBinding_Operation)
+	*p = x
+	return p
+}
+
+func (x TaskBinding_Operation) String() string {
+	switch x {
+	case TaskBinding_OPERATION_UNSPECIFIED:
+		return "TaskBindingOperationUnspecified"
+	case TaskBinding_OPERATION_ADD:
+		return "TaskBindingOperationAdd"
+	case TaskBinding_OPERATION_REMOVE:
+		return "TaskBindingOperationRemove"
+	default:
+		return strconv.Itoa(int(x))
+	}
+
+}
+
+func (TaskBinding_Operation) Descriptor() protoreflect.EnumDescriptor {
+	return file_temporal_api_worker_v1_message_proto_enumTypes[0].Descriptor()
+}
+
+func (TaskBinding_Operation) Type() protoreflect.EnumType {
+	return &file_temporal_api_worker_v1_message_proto_enumTypes[0]
+}
+
+func (x TaskBinding_Operation) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TaskBinding_Operation.Descriptor instead.
+func (TaskBinding_Operation) EnumDescriptor() ([]byte, []int) {
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{6, 0}
+}
+
 type EnvironmentInfo_Architecture int32
 
 const (
@@ -72,11 +137,11 @@ func (x EnvironmentInfo_Architecture) String() string {
 }
 
 func (EnvironmentInfo_Architecture) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_worker_v1_message_proto_enumTypes[0].Descriptor()
+	return file_temporal_api_worker_v1_message_proto_enumTypes[1].Descriptor()
 }
 
 func (EnvironmentInfo_Architecture) Type() protoreflect.EnumType {
-	return &file_temporal_api_worker_v1_message_proto_enumTypes[0]
+	return &file_temporal_api_worker_v1_message_proto_enumTypes[1]
 }
 
 func (x EnvironmentInfo_Architecture) Number() protoreflect.EnumNumber {
@@ -85,7 +150,7 @@ func (x EnvironmentInfo_Architecture) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use EnvironmentInfo_Architecture.Descriptor instead.
 func (EnvironmentInfo_Architecture) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8, 0}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12, 0}
 }
 
 type EnvironmentInfo_Runtime_RuntimeType int32
@@ -196,11 +261,11 @@ func (x EnvironmentInfo_Runtime_RuntimeType) String() string {
 }
 
 func (EnvironmentInfo_Runtime_RuntimeType) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_worker_v1_message_proto_enumTypes[1].Descriptor()
+	return file_temporal_api_worker_v1_message_proto_enumTypes[2].Descriptor()
 }
 
 func (EnvironmentInfo_Runtime_RuntimeType) Type() protoreflect.EnumType {
-	return &file_temporal_api_worker_v1_message_proto_enumTypes[1]
+	return &file_temporal_api_worker_v1_message_proto_enumTypes[2]
 }
 
 func (x EnvironmentInfo_Runtime_RuntimeType) Number() protoreflect.EnumNumber {
@@ -208,7 +273,7 @@ func (x EnvironmentInfo_Runtime_RuntimeType) Number() protoreflect.EnumNumber {
 }
 
 func (EnvironmentInfo_Runtime_RuntimeType) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8, 0, 0}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12, 0, 0}
 }
 
 type EnvironmentInfo_HostingEnvironment_HostingEnvironmentType int32
@@ -301,11 +366,11 @@ func (x EnvironmentInfo_HostingEnvironment_HostingEnvironmentType) String() stri
 }
 
 func (EnvironmentInfo_HostingEnvironment_HostingEnvironmentType) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_worker_v1_message_proto_enumTypes[2].Descriptor()
+	return file_temporal_api_worker_v1_message_proto_enumTypes[3].Descriptor()
 }
 
 func (EnvironmentInfo_HostingEnvironment_HostingEnvironmentType) Type() protoreflect.EnumType {
-	return &file_temporal_api_worker_v1_message_proto_enumTypes[2]
+	return &file_temporal_api_worker_v1_message_proto_enumTypes[3]
 }
 
 func (x EnvironmentInfo_HostingEnvironment_HostingEnvironmentType) Number() protoreflect.EnumNumber {
@@ -313,7 +378,7 @@ func (x EnvironmentInfo_HostingEnvironment_HostingEnvironmentType) Number() prot
 }
 
 func (EnvironmentInfo_HostingEnvironment_HostingEnvironmentType) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8, 1, 0}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12, 1, 0}
 }
 
 type EnvironmentInfo_LinuxPlatform_Libc int32
@@ -358,11 +423,11 @@ func (x EnvironmentInfo_LinuxPlatform_Libc) String() string {
 }
 
 func (EnvironmentInfo_LinuxPlatform_Libc) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_worker_v1_message_proto_enumTypes[3].Descriptor()
+	return file_temporal_api_worker_v1_message_proto_enumTypes[4].Descriptor()
 }
 
 func (EnvironmentInfo_LinuxPlatform_Libc) Type() protoreflect.EnumType {
-	return &file_temporal_api_worker_v1_message_proto_enumTypes[3]
+	return &file_temporal_api_worker_v1_message_proto_enumTypes[4]
 }
 
 func (x EnvironmentInfo_LinuxPlatform_Libc) Number() protoreflect.EnumNumber {
@@ -371,7 +436,7 @@ func (x EnvironmentInfo_LinuxPlatform_Libc) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use EnvironmentInfo_LinuxPlatform_Libc.Descriptor instead.
 func (EnvironmentInfo_LinuxPlatform_Libc) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8, 3, 0}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12, 3, 0}
 }
 
 type EnvironmentInfo_WindowsPlatform_Crt int32
@@ -430,11 +495,11 @@ func (x EnvironmentInfo_WindowsPlatform_Crt) String() string {
 }
 
 func (EnvironmentInfo_WindowsPlatform_Crt) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_worker_v1_message_proto_enumTypes[4].Descriptor()
+	return file_temporal_api_worker_v1_message_proto_enumTypes[5].Descriptor()
 }
 
 func (EnvironmentInfo_WindowsPlatform_Crt) Type() protoreflect.EnumType {
-	return &file_temporal_api_worker_v1_message_proto_enumTypes[4]
+	return &file_temporal_api_worker_v1_message_proto_enumTypes[5]
 }
 
 func (x EnvironmentInfo_WindowsPlatform_Crt) Number() protoreflect.EnumNumber {
@@ -442,7 +507,7 @@ func (x EnvironmentInfo_WindowsPlatform_Crt) Number() protoreflect.EnumNumber {
 }
 
 func (EnvironmentInfo_WindowsPlatform_Crt) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8, 5, 0}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12, 5, 0}
 }
 
 type WorkflowHeartbeatNotificationResult_Outcome int32
@@ -490,11 +555,11 @@ func (x WorkflowHeartbeatNotificationResult_Outcome) String() string {
 }
 
 func (WorkflowHeartbeatNotificationResult_Outcome) Descriptor() protoreflect.EnumDescriptor {
-	return file_temporal_api_worker_v1_message_proto_enumTypes[5].Descriptor()
+	return file_temporal_api_worker_v1_message_proto_enumTypes[6].Descriptor()
 }
 
 func (WorkflowHeartbeatNotificationResult_Outcome) Type() protoreflect.EnumType {
-	return &file_temporal_api_worker_v1_message_proto_enumTypes[5]
+	return &file_temporal_api_worker_v1_message_proto_enumTypes[6]
 }
 
 func (x WorkflowHeartbeatNotificationResult_Outcome) Number() protoreflect.EnumNumber {
@@ -503,7 +568,7 @@ func (x WorkflowHeartbeatNotificationResult_Outcome) Number() protoreflect.EnumN
 
 // Deprecated: Use WorkflowHeartbeatNotificationResult_Outcome.Descriptor instead.
 func (WorkflowHeartbeatNotificationResult_Outcome) EnumDescriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{13, 0}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{17, 0}
 }
 
 type WorkerPollerInfo struct {
@@ -823,8 +888,13 @@ type WorkerHeartbeat struct {
 	// stopped, so it can move the workflows bound to it to other workers. Unset for a worker without sessions.
 	// Not used in the case of single-session workers.
 	SessionOptions *v12.WorkerSessionOptions `protobuf:"bytes,26,opt,name=session_options,json=sessionOptions,proto3" json:"session_options,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Cumulative activity binding changes for RecordWorkerHeartbeatRequest's version range.
+	// Only sent through RecordWorkerHeartbeat, which acknowledges the reported version.
+	// Only set when the namespace advertises automatic_activity_rescheduling.
+	// Omitted from worker visibility responses.
+	ActivityInfo  *WorkerActivityInfo `protobuf:"bytes,27,opt,name=activity_info,json=activityInfo,proto3" json:"activity_info,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *WorkerHeartbeat) Reset() {
@@ -1039,6 +1109,247 @@ func (x *WorkerHeartbeat) GetSessionOptions() *v12.WorkerSessionOptions {
 	return nil
 }
 
+func (x *WorkerHeartbeat) GetActivityInfo() *WorkerActivityInfo {
+	if x != nil {
+		return x.ActivityInfo
+	}
+	return nil
+}
+
+// Activity binding information reported by a worker.
+type WorkerActivityInfo struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unset when this worker has no unacknowledged binding changes.
+	//
+	// Types that are valid to be assigned to Report:
+	//
+	//	*WorkerActivityInfo_Delta
+	Report        isWorkerActivityInfo_Report `protobuf_oneof:"report"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkerActivityInfo) Reset() {
+	*x = WorkerActivityInfo{}
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkerActivityInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkerActivityInfo) ProtoMessage() {}
+
+func (x *WorkerActivityInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkerActivityInfo.ProtoReflect.Descriptor instead.
+func (*WorkerActivityInfo) Descriptor() ([]byte, []int) {
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *WorkerActivityInfo) GetReport() isWorkerActivityInfo_Report {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+func (x *WorkerActivityInfo) GetDelta() *TaskBindingDelta {
+	if x != nil {
+		if x, ok := x.Report.(*WorkerActivityInfo_Delta); ok {
+			return x.Delta
+		}
+	}
+	return nil
+}
+
+type isWorkerActivityInfo_Report interface {
+	isWorkerActivityInfo_Report()
+}
+
+type WorkerActivityInfo_Delta struct {
+	Delta *TaskBindingDelta `protobuf:"bytes,1,opt,name=delta,proto3,oneof"`
+}
+
+func (*WorkerActivityInfo_Delta) isWorkerActivityInfo_Report() {}
+
+// Cumulative binding changes since the heartbeat group's last acknowledged version.
+type TaskBindingDelta struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Applied in order. Retain every unacknowledged operation in its original order and append
+	// newer operations until acknowledged, including removals of unacknowledged additions.
+	Bindings      []*TaskBinding `protobuf:"bytes,1,rep,name=bindings,proto3" json:"bindings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TaskBindingDelta) Reset() {
+	*x = TaskBindingDelta{}
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaskBindingDelta) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaskBindingDelta) ProtoMessage() {}
+
+func (x *TaskBindingDelta) ProtoReflect() protoreflect.Message {
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaskBindingDelta.ProtoReflect.Descriptor instead.
+func (*TaskBindingDelta) Descriptor() ([]byte, []int) {
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *TaskBindingDelta) GetBindings() []*TaskBinding {
+	if x != nil {
+		return x.Bindings
+	}
+	return nil
+}
+
+// A change to the set of task attempts bound to a worker. An attempt is bound while the worker
+// is responsible for reporting its outcome. If the worker's heartbeat lease expires while an
+// attempt is bound, the server may fail the attempt without waiting for its timeout, so it can be
+// retried on another worker.
+type TaskBinding struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Operation TaskBinding_Operation  `protobuf:"varint,1,opt,name=operation,proto3,enum=temporal.api.worker.v1.TaskBinding_Operation" json:"operation,omitempty"`
+	// Identifies a specific task attempt.
+	TaskToken     []byte `protobuf:"bytes,2,opt,name=task_token,json=taskToken,proto3" json:"task_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TaskBinding) Reset() {
+	*x = TaskBinding{}
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaskBinding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaskBinding) ProtoMessage() {}
+
+func (x *TaskBinding) ProtoReflect() protoreflect.Message {
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaskBinding.ProtoReflect.Descriptor instead.
+func (*TaskBinding) Descriptor() ([]byte, []int) {
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *TaskBinding) GetOperation() TaskBinding_Operation {
+	if x != nil {
+		return x.Operation
+	}
+	return TaskBinding_OPERATION_UNSPECIFIED
+}
+
+func (x *TaskBinding) GetTaskToken() []byte {
+	if x != nil {
+		return x.TaskToken
+	}
+	return nil
+}
+
+// Version information for a RecordWorkerHeartbeat request.
+// Used to handle retries, out-of-order requests, and detect missing state after failover.
+type HeartbeatVersion struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Version of the entire heartbeat request, including task bindings and worker metadata.
+	// The SDK increments it for every new request. An exact
+	// retransmission reuses the exact same message. The version never decreases or resets
+	// for the lifetime of the group.
+	// The server ignores changes if it has already saved this version or a newer version.
+	CurrentVersion int64 `protobuf:"varint,1,opt,name=current_version,json=currentVersion,proto3" json:"current_version,omitempty"`
+	// Opaque token returned by the server as part of the last ACCEPTED response.
+	// The worker sends this back unchanged.
+	LastAckToken  []byte `protobuf:"bytes,2,opt,name=last_ack_token,json=lastAckToken,proto3" json:"last_ack_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HeartbeatVersion) Reset() {
+	*x = HeartbeatVersion{}
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HeartbeatVersion) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HeartbeatVersion) ProtoMessage() {}
+
+func (x *HeartbeatVersion) ProtoReflect() protoreflect.Message {
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HeartbeatVersion.ProtoReflect.Descriptor instead.
+func (*HeartbeatVersion) Descriptor() ([]byte, []int) {
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *HeartbeatVersion) GetCurrentVersion() int64 {
+	if x != nil {
+		return x.CurrentVersion
+	}
+	return 0
+}
+
+func (x *HeartbeatVersion) GetLastAckToken() []byte {
+	if x != nil {
+		return x.LastAckToken
+	}
+	return nil
+}
+
 // Detailed worker information.
 type WorkerInfo struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
@@ -1049,7 +1360,7 @@ type WorkerInfo struct {
 
 func (x *WorkerInfo) Reset() {
 	*x = WorkerInfo{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[4]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1061,7 +1372,7 @@ func (x *WorkerInfo) String() string {
 func (*WorkerInfo) ProtoMessage() {}
 
 func (x *WorkerInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[4]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1074,7 +1385,7 @@ func (x *WorkerInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkerInfo.ProtoReflect.Descriptor instead.
 func (*WorkerInfo) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{4}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *WorkerInfo) GetWorkerHeartbeat() *WorkerHeartbeat {
@@ -1123,7 +1434,7 @@ type WorkerListInfo struct {
 
 func (x *WorkerListInfo) Reset() {
 	*x = WorkerListInfo{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[5]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1135,7 +1446,7 @@ func (x *WorkerListInfo) String() string {
 func (*WorkerListInfo) ProtoMessage() {}
 
 func (x *WorkerListInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[5]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1148,7 +1459,7 @@ func (x *WorkerListInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkerListInfo.ProtoReflect.Descriptor instead.
 func (*WorkerListInfo) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{5}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *WorkerListInfo) GetWorkerInstanceKey() string {
@@ -1254,7 +1565,7 @@ type PluginInfo struct {
 
 func (x *PluginInfo) Reset() {
 	*x = PluginInfo{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[6]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1266,7 +1577,7 @@ func (x *PluginInfo) String() string {
 func (*PluginInfo) ProtoMessage() {}
 
 func (x *PluginInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[6]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1279,7 +1590,7 @@ func (x *PluginInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PluginInfo.ProtoReflect.Descriptor instead.
 func (*PluginInfo) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{6}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *PluginInfo) GetName() string {
@@ -1306,7 +1617,7 @@ type StorageDriverInfo struct {
 
 func (x *StorageDriverInfo) Reset() {
 	*x = StorageDriverInfo{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[7]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1318,7 +1629,7 @@ func (x *StorageDriverInfo) String() string {
 func (*StorageDriverInfo) ProtoMessage() {}
 
 func (x *StorageDriverInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[7]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1331,7 +1642,7 @@ func (x *StorageDriverInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageDriverInfo.ProtoReflect.Descriptor instead.
 func (*StorageDriverInfo) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{7}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *StorageDriverInfo) GetType() string {
@@ -1355,7 +1666,7 @@ type EnvironmentInfo struct {
 
 func (x *EnvironmentInfo) Reset() {
 	*x = EnvironmentInfo{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[8]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1367,7 +1678,7 @@ func (x *EnvironmentInfo) String() string {
 func (*EnvironmentInfo) ProtoMessage() {}
 
 func (x *EnvironmentInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[8]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1380,7 +1691,7 @@ func (x *EnvironmentInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentInfo.ProtoReflect.Descriptor instead.
 func (*EnvironmentInfo) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *EnvironmentInfo) GetRuntimes() []*EnvironmentInfo_Runtime {
@@ -1418,7 +1729,7 @@ type WorkerCommand struct {
 
 func (x *WorkerCommand) Reset() {
 	*x = WorkerCommand{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[9]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1430,7 +1741,7 @@ func (x *WorkerCommand) String() string {
 func (*WorkerCommand) ProtoMessage() {}
 
 func (x *WorkerCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[9]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1443,7 +1754,7 @@ func (x *WorkerCommand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkerCommand.ProtoReflect.Descriptor instead.
 func (*WorkerCommand) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{9}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *WorkerCommand) GetType() isWorkerCommand_Type {
@@ -1500,7 +1811,7 @@ type WorkflowHeartbeatNotificationCommand struct {
 
 func (x *WorkflowHeartbeatNotificationCommand) Reset() {
 	*x = WorkflowHeartbeatNotificationCommand{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[10]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1512,7 +1823,7 @@ func (x *WorkflowHeartbeatNotificationCommand) String() string {
 func (*WorkflowHeartbeatNotificationCommand) ProtoMessage() {}
 
 func (x *WorkflowHeartbeatNotificationCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[10]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1525,7 +1836,7 @@ func (x *WorkflowHeartbeatNotificationCommand) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use WorkflowHeartbeatNotificationCommand.ProtoReflect.Descriptor instead.
 func (*WorkflowHeartbeatNotificationCommand) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{10}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *WorkflowHeartbeatNotificationCommand) GetTaskToken() []byte {
@@ -1552,7 +1863,7 @@ type CancelActivityCommand struct {
 
 func (x *CancelActivityCommand) Reset() {
 	*x = CancelActivityCommand{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[11]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1564,7 +1875,7 @@ func (x *CancelActivityCommand) String() string {
 func (*CancelActivityCommand) ProtoMessage() {}
 
 func (x *CancelActivityCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[11]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1577,7 +1888,7 @@ func (x *CancelActivityCommand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelActivityCommand.ProtoReflect.Descriptor instead.
 func (*CancelActivityCommand) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{11}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CancelActivityCommand) GetTaskToken() []byte {
@@ -1601,7 +1912,7 @@ type WorkerCommandResult struct {
 
 func (x *WorkerCommandResult) Reset() {
 	*x = WorkerCommandResult{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[12]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1613,7 +1924,7 @@ func (x *WorkerCommandResult) String() string {
 func (*WorkerCommandResult) ProtoMessage() {}
 
 func (x *WorkerCommandResult) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[12]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1626,7 +1937,7 @@ func (x *WorkerCommandResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkerCommandResult.ProtoReflect.Descriptor instead.
 func (*WorkerCommandResult) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *WorkerCommandResult) GetType() isWorkerCommandResult_Type {
@@ -1686,7 +1997,7 @@ type WorkflowHeartbeatNotificationResult struct {
 
 func (x *WorkflowHeartbeatNotificationResult) Reset() {
 	*x = WorkflowHeartbeatNotificationResult{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[13]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1698,7 +2009,7 @@ func (x *WorkflowHeartbeatNotificationResult) String() string {
 func (*WorkflowHeartbeatNotificationResult) ProtoMessage() {}
 
 func (x *WorkflowHeartbeatNotificationResult) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[13]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1711,7 +2022,7 @@ func (x *WorkflowHeartbeatNotificationResult) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use WorkflowHeartbeatNotificationResult.ProtoReflect.Descriptor instead.
 func (*WorkflowHeartbeatNotificationResult) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{13}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *WorkflowHeartbeatNotificationResult) GetOutcome() WorkflowHeartbeatNotificationResult_Outcome {
@@ -1738,7 +2049,7 @@ type CancelActivityResult struct {
 
 func (x *CancelActivityResult) Reset() {
 	*x = CancelActivityResult{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[14]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1750,7 +2061,7 @@ func (x *CancelActivityResult) String() string {
 func (*CancelActivityResult) ProtoMessage() {}
 
 func (x *CancelActivityResult) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[14]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1763,7 +2074,7 @@ func (x *CancelActivityResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelActivityResult.ProtoReflect.Descriptor instead.
 func (*CancelActivityResult) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{14}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{18}
 }
 
 type EnvironmentInfo_Runtime struct {
@@ -1778,7 +2089,7 @@ type EnvironmentInfo_Runtime struct {
 
 func (x *EnvironmentInfo_Runtime) Reset() {
 	*x = EnvironmentInfo_Runtime{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[15]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1790,7 +2101,7 @@ func (x *EnvironmentInfo_Runtime) String() string {
 func (*EnvironmentInfo_Runtime) ProtoMessage() {}
 
 func (x *EnvironmentInfo_Runtime) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[15]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1803,7 +2114,7 @@ func (x *EnvironmentInfo_Runtime) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentInfo_Runtime.ProtoReflect.Descriptor instead.
 func (*EnvironmentInfo_Runtime) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8, 0}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12, 0}
 }
 
 func (x *EnvironmentInfo_Runtime) GetType() EnvironmentInfo_Runtime_RuntimeType {
@@ -1832,7 +2143,7 @@ type EnvironmentInfo_HostingEnvironment struct {
 
 func (x *EnvironmentInfo_HostingEnvironment) Reset() {
 	*x = EnvironmentInfo_HostingEnvironment{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[16]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1844,7 +2155,7 @@ func (x *EnvironmentInfo_HostingEnvironment) String() string {
 func (*EnvironmentInfo_HostingEnvironment) ProtoMessage() {}
 
 func (x *EnvironmentInfo_HostingEnvironment) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[16]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1857,7 +2168,7 @@ func (x *EnvironmentInfo_HostingEnvironment) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use EnvironmentInfo_HostingEnvironment.ProtoReflect.Descriptor instead.
 func (*EnvironmentInfo_HostingEnvironment) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8, 1}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12, 1}
 }
 
 func (x *EnvironmentInfo_HostingEnvironment) GetType() EnvironmentInfo_HostingEnvironment_HostingEnvironmentType {
@@ -1888,7 +2199,7 @@ type EnvironmentInfo_Platform struct {
 
 func (x *EnvironmentInfo_Platform) Reset() {
 	*x = EnvironmentInfo_Platform{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[17]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1900,7 +2211,7 @@ func (x *EnvironmentInfo_Platform) String() string {
 func (*EnvironmentInfo_Platform) ProtoMessage() {}
 
 func (x *EnvironmentInfo_Platform) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[17]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1913,7 +2224,7 @@ func (x *EnvironmentInfo_Platform) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentInfo_Platform.ProtoReflect.Descriptor instead.
 func (*EnvironmentInfo_Platform) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8, 2}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12, 2}
 }
 
 func (x *EnvironmentInfo_Platform) GetVariant() isEnvironmentInfo_Platform_Variant {
@@ -1986,7 +2297,7 @@ type EnvironmentInfo_LinuxPlatform struct {
 
 func (x *EnvironmentInfo_LinuxPlatform) Reset() {
 	*x = EnvironmentInfo_LinuxPlatform{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[18]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1998,7 +2309,7 @@ func (x *EnvironmentInfo_LinuxPlatform) String() string {
 func (*EnvironmentInfo_LinuxPlatform) ProtoMessage() {}
 
 func (x *EnvironmentInfo_LinuxPlatform) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[18]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2011,7 +2322,7 @@ func (x *EnvironmentInfo_LinuxPlatform) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentInfo_LinuxPlatform.ProtoReflect.Descriptor instead.
 func (*EnvironmentInfo_LinuxPlatform) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8, 3}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12, 3}
 }
 
 func (x *EnvironmentInfo_LinuxPlatform) GetVersion() string {
@@ -2047,7 +2358,7 @@ type EnvironmentInfo_MacOSPlatform struct {
 
 func (x *EnvironmentInfo_MacOSPlatform) Reset() {
 	*x = EnvironmentInfo_MacOSPlatform{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[19]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2059,7 +2370,7 @@ func (x *EnvironmentInfo_MacOSPlatform) String() string {
 func (*EnvironmentInfo_MacOSPlatform) ProtoMessage() {}
 
 func (x *EnvironmentInfo_MacOSPlatform) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[19]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2072,7 +2383,7 @@ func (x *EnvironmentInfo_MacOSPlatform) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentInfo_MacOSPlatform.ProtoReflect.Descriptor instead.
 func (*EnvironmentInfo_MacOSPlatform) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8, 4}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12, 4}
 }
 
 func (x *EnvironmentInfo_MacOSPlatform) GetVersion() string {
@@ -2103,7 +2414,7 @@ type EnvironmentInfo_WindowsPlatform struct {
 
 func (x *EnvironmentInfo_WindowsPlatform) Reset() {
 	*x = EnvironmentInfo_WindowsPlatform{}
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[20]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2115,7 +2426,7 @@ func (x *EnvironmentInfo_WindowsPlatform) String() string {
 func (*EnvironmentInfo_WindowsPlatform) ProtoMessage() {}
 
 func (x *EnvironmentInfo_WindowsPlatform) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[20]
+	mi := &file_temporal_api_worker_v1_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2128,7 +2439,7 @@ func (x *EnvironmentInfo_WindowsPlatform) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentInfo_WindowsPlatform.ProtoReflect.Descriptor instead.
 func (*EnvironmentInfo_WindowsPlatform) Descriptor() ([]byte, []int) {
-	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{8, 5}
+	return file_temporal_api_worker_v1_message_proto_rawDescGZIP(), []int{12, 5}
 }
 
 func (x *EnvironmentInfo_WindowsPlatform) GetVersion() string {
@@ -2176,7 +2487,7 @@ const file_temporal_api_worker_v1_message_proto_rawDesc = "" +
 	"\n" +
 	"process_id\x18\x02 \x01(\tR\tprocessId\x123\n" +
 	"\x16current_host_cpu_usage\x18\x03 \x01(\x02R\x13currentHostCpuUsage\x123\n" +
-	"\x16current_host_mem_usage\x18\x04 \x01(\x02R\x13currentHostMemUsage\"\xcd\x0e\n" +
+	"\x16current_host_mem_usage\x18\x04 \x01(\x02R\x13currentHostMemUsage\"\x9e\x0f\n" +
 	"\x0fWorkerHeartbeat\x12.\n" +
 	"\x13worker_instance_key\x18\x01 \x01(\tR\x11workerInstanceKey\x12'\n" +
 	"\x0fworker_identity\x18\x02 \x01(\tR\x0eworkerIdentity\x12C\n" +
@@ -2207,7 +2518,24 @@ const file_temporal_api_worker_v1_message_proto_rawDesc = "" +
 	"\aplugins\x18\x17 \x03(\v2\".temporal.api.worker.v1.PluginInfoR\aplugins\x12C\n" +
 	"\adrivers\x18\x18 \x03(\v2).temporal.api.worker.v1.StorageDriverInfoR\adrivers\x12I\n" +
 	"\venvironment\x18\x19 \x01(\v2'.temporal.api.worker.v1.EnvironmentInfoR\venvironment\x12V\n" +
-	"\x0fsession_options\x18\x1a \x01(\v2-.temporal.api.session.v1.WorkerSessionOptionsR\x0esessionOptions\"`\n" +
+	"\x0fsession_options\x18\x1a \x01(\v2-.temporal.api.session.v1.WorkerSessionOptionsR\x0esessionOptions\x12O\n" +
+	"\ractivity_info\x18\x1b \x01(\v2*.temporal.api.worker.v1.WorkerActivityInfoR\factivityInfo\"`\n" +
+	"\x12WorkerActivityInfo\x12@\n" +
+	"\x05delta\x18\x01 \x01(\v2(.temporal.api.worker.v1.TaskBindingDeltaH\x00R\x05deltaB\b\n" +
+	"\x06report\"S\n" +
+	"\x10TaskBindingDelta\x12?\n" +
+	"\bbindings\x18\x01 \x03(\v2#.temporal.api.worker.v1.TaskBindingR\bbindings\"\xca\x01\n" +
+	"\vTaskBinding\x12K\n" +
+	"\toperation\x18\x01 \x01(\x0e2-.temporal.api.worker.v1.TaskBinding.OperationR\toperation\x12\x1d\n" +
+	"\n" +
+	"task_token\x18\x02 \x01(\fR\ttaskToken\"O\n" +
+	"\tOperation\x12\x19\n" +
+	"\x15OPERATION_UNSPECIFIED\x10\x00\x12\x11\n" +
+	"\rOPERATION_ADD\x10\x01\x12\x14\n" +
+	"\x10OPERATION_REMOVE\x10\x02\"a\n" +
+	"\x10HeartbeatVersion\x12'\n" +
+	"\x0fcurrent_version\x18\x01 \x01(\x03R\x0ecurrentVersion\x12$\n" +
+	"\x0elast_ack_token\x18\x02 \x01(\fR\flastAckToken\"`\n" +
 	"\n" +
 	"WorkerInfo\x12R\n" +
 	"\x10worker_heartbeat\x18\x01 \x01(\v2'.temporal.api.worker.v1.WorkerHeartbeatR\x0fworkerHeartbeat\"\x8f\x05\n" +
@@ -2343,93 +2671,102 @@ func file_temporal_api_worker_v1_message_proto_rawDescGZIP() []byte {
 	return file_temporal_api_worker_v1_message_proto_rawDescData
 }
 
-var file_temporal_api_worker_v1_message_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_temporal_api_worker_v1_message_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_temporal_api_worker_v1_message_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
+var file_temporal_api_worker_v1_message_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_temporal_api_worker_v1_message_proto_goTypes = []any{
-	(EnvironmentInfo_Architecture)(0),                              // 0: temporal.api.worker.v1.EnvironmentInfo.Architecture
-	(EnvironmentInfo_Runtime_RuntimeType)(0),                       // 1: temporal.api.worker.v1.EnvironmentInfo.Runtime.RuntimeType
-	(EnvironmentInfo_HostingEnvironment_HostingEnvironmentType)(0), // 2: temporal.api.worker.v1.EnvironmentInfo.HostingEnvironment.HostingEnvironmentType
-	(EnvironmentInfo_LinuxPlatform_Libc)(0),                        // 3: temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform.Libc
-	(EnvironmentInfo_WindowsPlatform_Crt)(0),                       // 4: temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform.Crt
-	(WorkflowHeartbeatNotificationResult_Outcome)(0),               // 5: temporal.api.worker.v1.WorkflowHeartbeatNotificationResult.Outcome
-	(*WorkerPollerInfo)(nil),                                       // 6: temporal.api.worker.v1.WorkerPollerInfo
-	(*WorkerSlotsInfo)(nil),                                        // 7: temporal.api.worker.v1.WorkerSlotsInfo
-	(*WorkerHostInfo)(nil),                                         // 8: temporal.api.worker.v1.WorkerHostInfo
-	(*WorkerHeartbeat)(nil),                                        // 9: temporal.api.worker.v1.WorkerHeartbeat
-	(*WorkerInfo)(nil),                                             // 10: temporal.api.worker.v1.WorkerInfo
-	(*WorkerListInfo)(nil),                                         // 11: temporal.api.worker.v1.WorkerListInfo
-	(*PluginInfo)(nil),                                             // 12: temporal.api.worker.v1.PluginInfo
-	(*StorageDriverInfo)(nil),                                      // 13: temporal.api.worker.v1.StorageDriverInfo
-	(*EnvironmentInfo)(nil),                                        // 14: temporal.api.worker.v1.EnvironmentInfo
-	(*WorkerCommand)(nil),                                          // 15: temporal.api.worker.v1.WorkerCommand
-	(*WorkflowHeartbeatNotificationCommand)(nil),                   // 16: temporal.api.worker.v1.WorkflowHeartbeatNotificationCommand
-	(*CancelActivityCommand)(nil),                                  // 17: temporal.api.worker.v1.CancelActivityCommand
-	(*WorkerCommandResult)(nil),                                    // 18: temporal.api.worker.v1.WorkerCommandResult
-	(*WorkflowHeartbeatNotificationResult)(nil),                    // 19: temporal.api.worker.v1.WorkflowHeartbeatNotificationResult
-	(*CancelActivityResult)(nil),                                   // 20: temporal.api.worker.v1.CancelActivityResult
-	(*EnvironmentInfo_Runtime)(nil),                                // 21: temporal.api.worker.v1.EnvironmentInfo.Runtime
-	(*EnvironmentInfo_HostingEnvironment)(nil),                     // 22: temporal.api.worker.v1.EnvironmentInfo.HostingEnvironment
-	(*EnvironmentInfo_Platform)(nil),                               // 23: temporal.api.worker.v1.EnvironmentInfo.Platform
-	(*EnvironmentInfo_LinuxPlatform)(nil),                          // 24: temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform
-	(*EnvironmentInfo_MacOSPlatform)(nil),                          // 25: temporal.api.worker.v1.EnvironmentInfo.MacOSPlatform
-	(*EnvironmentInfo_WindowsPlatform)(nil),                        // 26: temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform
-	(*timestamppb.Timestamp)(nil),                                  // 27: google.protobuf.Timestamp
-	(*v1.WorkerDeploymentVersion)(nil),                             // 28: temporal.api.deployment.v1.WorkerDeploymentVersion
-	(v11.WorkerStatus)(0),                                          // 29: temporal.api.enums.v1.WorkerStatus
-	(*durationpb.Duration)(nil),                                    // 30: google.protobuf.Duration
-	(*v12.WorkerSessionOptions)(nil),                               // 31: temporal.api.session.v1.WorkerSessionOptions
-	(*v13.WorkflowExecution)(nil),                                  // 32: temporal.api.common.v1.WorkflowExecution
+	(TaskBinding_Operation)(0),                                     // 0: temporal.api.worker.v1.TaskBinding.Operation
+	(EnvironmentInfo_Architecture)(0),                              // 1: temporal.api.worker.v1.EnvironmentInfo.Architecture
+	(EnvironmentInfo_Runtime_RuntimeType)(0),                       // 2: temporal.api.worker.v1.EnvironmentInfo.Runtime.RuntimeType
+	(EnvironmentInfo_HostingEnvironment_HostingEnvironmentType)(0), // 3: temporal.api.worker.v1.EnvironmentInfo.HostingEnvironment.HostingEnvironmentType
+	(EnvironmentInfo_LinuxPlatform_Libc)(0),                        // 4: temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform.Libc
+	(EnvironmentInfo_WindowsPlatform_Crt)(0),                       // 5: temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform.Crt
+	(WorkflowHeartbeatNotificationResult_Outcome)(0),               // 6: temporal.api.worker.v1.WorkflowHeartbeatNotificationResult.Outcome
+	(*WorkerPollerInfo)(nil),                                       // 7: temporal.api.worker.v1.WorkerPollerInfo
+	(*WorkerSlotsInfo)(nil),                                        // 8: temporal.api.worker.v1.WorkerSlotsInfo
+	(*WorkerHostInfo)(nil),                                         // 9: temporal.api.worker.v1.WorkerHostInfo
+	(*WorkerHeartbeat)(nil),                                        // 10: temporal.api.worker.v1.WorkerHeartbeat
+	(*WorkerActivityInfo)(nil),                                     // 11: temporal.api.worker.v1.WorkerActivityInfo
+	(*TaskBindingDelta)(nil),                                       // 12: temporal.api.worker.v1.TaskBindingDelta
+	(*TaskBinding)(nil),                                            // 13: temporal.api.worker.v1.TaskBinding
+	(*HeartbeatVersion)(nil),                                       // 14: temporal.api.worker.v1.HeartbeatVersion
+	(*WorkerInfo)(nil),                                             // 15: temporal.api.worker.v1.WorkerInfo
+	(*WorkerListInfo)(nil),                                         // 16: temporal.api.worker.v1.WorkerListInfo
+	(*PluginInfo)(nil),                                             // 17: temporal.api.worker.v1.PluginInfo
+	(*StorageDriverInfo)(nil),                                      // 18: temporal.api.worker.v1.StorageDriverInfo
+	(*EnvironmentInfo)(nil),                                        // 19: temporal.api.worker.v1.EnvironmentInfo
+	(*WorkerCommand)(nil),                                          // 20: temporal.api.worker.v1.WorkerCommand
+	(*WorkflowHeartbeatNotificationCommand)(nil),                   // 21: temporal.api.worker.v1.WorkflowHeartbeatNotificationCommand
+	(*CancelActivityCommand)(nil),                                  // 22: temporal.api.worker.v1.CancelActivityCommand
+	(*WorkerCommandResult)(nil),                                    // 23: temporal.api.worker.v1.WorkerCommandResult
+	(*WorkflowHeartbeatNotificationResult)(nil),                    // 24: temporal.api.worker.v1.WorkflowHeartbeatNotificationResult
+	(*CancelActivityResult)(nil),                                   // 25: temporal.api.worker.v1.CancelActivityResult
+	(*EnvironmentInfo_Runtime)(nil),                                // 26: temporal.api.worker.v1.EnvironmentInfo.Runtime
+	(*EnvironmentInfo_HostingEnvironment)(nil),                     // 27: temporal.api.worker.v1.EnvironmentInfo.HostingEnvironment
+	(*EnvironmentInfo_Platform)(nil),                               // 28: temporal.api.worker.v1.EnvironmentInfo.Platform
+	(*EnvironmentInfo_LinuxPlatform)(nil),                          // 29: temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform
+	(*EnvironmentInfo_MacOSPlatform)(nil),                          // 30: temporal.api.worker.v1.EnvironmentInfo.MacOSPlatform
+	(*EnvironmentInfo_WindowsPlatform)(nil),                        // 31: temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform
+	(*timestamppb.Timestamp)(nil),                                  // 32: google.protobuf.Timestamp
+	(*v1.WorkerDeploymentVersion)(nil),                             // 33: temporal.api.deployment.v1.WorkerDeploymentVersion
+	(v11.WorkerStatus)(0),                                          // 34: temporal.api.enums.v1.WorkerStatus
+	(*durationpb.Duration)(nil),                                    // 35: google.protobuf.Duration
+	(*v12.WorkerSessionOptions)(nil),                               // 36: temporal.api.session.v1.WorkerSessionOptions
+	(*v13.WorkflowExecution)(nil),                                  // 37: temporal.api.common.v1.WorkflowExecution
 }
 var file_temporal_api_worker_v1_message_proto_depIdxs = []int32{
-	27, // 0: temporal.api.worker.v1.WorkerPollerInfo.last_successful_poll_time:type_name -> google.protobuf.Timestamp
-	8,  // 1: temporal.api.worker.v1.WorkerHeartbeat.host_info:type_name -> temporal.api.worker.v1.WorkerHostInfo
-	28, // 2: temporal.api.worker.v1.WorkerHeartbeat.deployment_version:type_name -> temporal.api.deployment.v1.WorkerDeploymentVersion
-	29, // 3: temporal.api.worker.v1.WorkerHeartbeat.status:type_name -> temporal.api.enums.v1.WorkerStatus
-	27, // 4: temporal.api.worker.v1.WorkerHeartbeat.start_time:type_name -> google.protobuf.Timestamp
-	27, // 5: temporal.api.worker.v1.WorkerHeartbeat.heartbeat_time:type_name -> google.protobuf.Timestamp
-	30, // 6: temporal.api.worker.v1.WorkerHeartbeat.elapsed_since_last_heartbeat:type_name -> google.protobuf.Duration
-	7,  // 7: temporal.api.worker.v1.WorkerHeartbeat.workflow_task_slots_info:type_name -> temporal.api.worker.v1.WorkerSlotsInfo
-	7,  // 8: temporal.api.worker.v1.WorkerHeartbeat.activity_task_slots_info:type_name -> temporal.api.worker.v1.WorkerSlotsInfo
-	7,  // 9: temporal.api.worker.v1.WorkerHeartbeat.nexus_task_slots_info:type_name -> temporal.api.worker.v1.WorkerSlotsInfo
-	7,  // 10: temporal.api.worker.v1.WorkerHeartbeat.local_activity_slots_info:type_name -> temporal.api.worker.v1.WorkerSlotsInfo
-	6,  // 11: temporal.api.worker.v1.WorkerHeartbeat.workflow_poller_info:type_name -> temporal.api.worker.v1.WorkerPollerInfo
-	6,  // 12: temporal.api.worker.v1.WorkerHeartbeat.workflow_sticky_poller_info:type_name -> temporal.api.worker.v1.WorkerPollerInfo
-	6,  // 13: temporal.api.worker.v1.WorkerHeartbeat.activity_poller_info:type_name -> temporal.api.worker.v1.WorkerPollerInfo
-	6,  // 14: temporal.api.worker.v1.WorkerHeartbeat.nexus_poller_info:type_name -> temporal.api.worker.v1.WorkerPollerInfo
-	12, // 15: temporal.api.worker.v1.WorkerHeartbeat.plugins:type_name -> temporal.api.worker.v1.PluginInfo
-	13, // 16: temporal.api.worker.v1.WorkerHeartbeat.drivers:type_name -> temporal.api.worker.v1.StorageDriverInfo
-	14, // 17: temporal.api.worker.v1.WorkerHeartbeat.environment:type_name -> temporal.api.worker.v1.EnvironmentInfo
-	31, // 18: temporal.api.worker.v1.WorkerHeartbeat.session_options:type_name -> temporal.api.session.v1.WorkerSessionOptions
-	9,  // 19: temporal.api.worker.v1.WorkerInfo.worker_heartbeat:type_name -> temporal.api.worker.v1.WorkerHeartbeat
-	28, // 20: temporal.api.worker.v1.WorkerListInfo.deployment_version:type_name -> temporal.api.deployment.v1.WorkerDeploymentVersion
-	29, // 21: temporal.api.worker.v1.WorkerListInfo.status:type_name -> temporal.api.enums.v1.WorkerStatus
-	27, // 22: temporal.api.worker.v1.WorkerListInfo.start_time:type_name -> google.protobuf.Timestamp
-	12, // 23: temporal.api.worker.v1.WorkerListInfo.plugins:type_name -> temporal.api.worker.v1.PluginInfo
-	13, // 24: temporal.api.worker.v1.WorkerListInfo.drivers:type_name -> temporal.api.worker.v1.StorageDriverInfo
-	21, // 25: temporal.api.worker.v1.EnvironmentInfo.runtimes:type_name -> temporal.api.worker.v1.EnvironmentInfo.Runtime
-	22, // 26: temporal.api.worker.v1.EnvironmentInfo.hosting_environments:type_name -> temporal.api.worker.v1.EnvironmentInfo.HostingEnvironment
-	23, // 27: temporal.api.worker.v1.EnvironmentInfo.platform:type_name -> temporal.api.worker.v1.EnvironmentInfo.Platform
-	17, // 28: temporal.api.worker.v1.WorkerCommand.cancel_activity:type_name -> temporal.api.worker.v1.CancelActivityCommand
-	16, // 29: temporal.api.worker.v1.WorkerCommand.workflow_heartbeat_notification:type_name -> temporal.api.worker.v1.WorkflowHeartbeatNotificationCommand
-	32, // 30: temporal.api.worker.v1.WorkflowHeartbeatNotificationCommand.execution:type_name -> temporal.api.common.v1.WorkflowExecution
-	20, // 31: temporal.api.worker.v1.WorkerCommandResult.cancel_activity:type_name -> temporal.api.worker.v1.CancelActivityResult
-	19, // 32: temporal.api.worker.v1.WorkerCommandResult.workflow_heartbeat_notification:type_name -> temporal.api.worker.v1.WorkflowHeartbeatNotificationResult
-	5,  // 33: temporal.api.worker.v1.WorkflowHeartbeatNotificationResult.outcome:type_name -> temporal.api.worker.v1.WorkflowHeartbeatNotificationResult.Outcome
-	1,  // 34: temporal.api.worker.v1.EnvironmentInfo.Runtime.type:type_name -> temporal.api.worker.v1.EnvironmentInfo.Runtime.RuntimeType
-	2,  // 35: temporal.api.worker.v1.EnvironmentInfo.HostingEnvironment.type:type_name -> temporal.api.worker.v1.EnvironmentInfo.HostingEnvironment.HostingEnvironmentType
-	24, // 36: temporal.api.worker.v1.EnvironmentInfo.Platform.linux:type_name -> temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform
-	25, // 37: temporal.api.worker.v1.EnvironmentInfo.Platform.macos:type_name -> temporal.api.worker.v1.EnvironmentInfo.MacOSPlatform
-	26, // 38: temporal.api.worker.v1.EnvironmentInfo.Platform.windows:type_name -> temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform
-	0,  // 39: temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform.architecture:type_name -> temporal.api.worker.v1.EnvironmentInfo.Architecture
-	3,  // 40: temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform.libc:type_name -> temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform.Libc
-	0,  // 41: temporal.api.worker.v1.EnvironmentInfo.MacOSPlatform.architecture:type_name -> temporal.api.worker.v1.EnvironmentInfo.Architecture
-	0,  // 42: temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform.architecture:type_name -> temporal.api.worker.v1.EnvironmentInfo.Architecture
-	4,  // 43: temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform.crt:type_name -> temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform.Crt
-	44, // [44:44] is the sub-list for method output_type
-	44, // [44:44] is the sub-list for method input_type
-	44, // [44:44] is the sub-list for extension type_name
-	44, // [44:44] is the sub-list for extension extendee
-	0,  // [0:44] is the sub-list for field type_name
+	32, // 0: temporal.api.worker.v1.WorkerPollerInfo.last_successful_poll_time:type_name -> google.protobuf.Timestamp
+	9,  // 1: temporal.api.worker.v1.WorkerHeartbeat.host_info:type_name -> temporal.api.worker.v1.WorkerHostInfo
+	33, // 2: temporal.api.worker.v1.WorkerHeartbeat.deployment_version:type_name -> temporal.api.deployment.v1.WorkerDeploymentVersion
+	34, // 3: temporal.api.worker.v1.WorkerHeartbeat.status:type_name -> temporal.api.enums.v1.WorkerStatus
+	32, // 4: temporal.api.worker.v1.WorkerHeartbeat.start_time:type_name -> google.protobuf.Timestamp
+	32, // 5: temporal.api.worker.v1.WorkerHeartbeat.heartbeat_time:type_name -> google.protobuf.Timestamp
+	35, // 6: temporal.api.worker.v1.WorkerHeartbeat.elapsed_since_last_heartbeat:type_name -> google.protobuf.Duration
+	8,  // 7: temporal.api.worker.v1.WorkerHeartbeat.workflow_task_slots_info:type_name -> temporal.api.worker.v1.WorkerSlotsInfo
+	8,  // 8: temporal.api.worker.v1.WorkerHeartbeat.activity_task_slots_info:type_name -> temporal.api.worker.v1.WorkerSlotsInfo
+	8,  // 9: temporal.api.worker.v1.WorkerHeartbeat.nexus_task_slots_info:type_name -> temporal.api.worker.v1.WorkerSlotsInfo
+	8,  // 10: temporal.api.worker.v1.WorkerHeartbeat.local_activity_slots_info:type_name -> temporal.api.worker.v1.WorkerSlotsInfo
+	7,  // 11: temporal.api.worker.v1.WorkerHeartbeat.workflow_poller_info:type_name -> temporal.api.worker.v1.WorkerPollerInfo
+	7,  // 12: temporal.api.worker.v1.WorkerHeartbeat.workflow_sticky_poller_info:type_name -> temporal.api.worker.v1.WorkerPollerInfo
+	7,  // 13: temporal.api.worker.v1.WorkerHeartbeat.activity_poller_info:type_name -> temporal.api.worker.v1.WorkerPollerInfo
+	7,  // 14: temporal.api.worker.v1.WorkerHeartbeat.nexus_poller_info:type_name -> temporal.api.worker.v1.WorkerPollerInfo
+	17, // 15: temporal.api.worker.v1.WorkerHeartbeat.plugins:type_name -> temporal.api.worker.v1.PluginInfo
+	18, // 16: temporal.api.worker.v1.WorkerHeartbeat.drivers:type_name -> temporal.api.worker.v1.StorageDriverInfo
+	19, // 17: temporal.api.worker.v1.WorkerHeartbeat.environment:type_name -> temporal.api.worker.v1.EnvironmentInfo
+	36, // 18: temporal.api.worker.v1.WorkerHeartbeat.session_options:type_name -> temporal.api.session.v1.WorkerSessionOptions
+	11, // 19: temporal.api.worker.v1.WorkerHeartbeat.activity_info:type_name -> temporal.api.worker.v1.WorkerActivityInfo
+	12, // 20: temporal.api.worker.v1.WorkerActivityInfo.delta:type_name -> temporal.api.worker.v1.TaskBindingDelta
+	13, // 21: temporal.api.worker.v1.TaskBindingDelta.bindings:type_name -> temporal.api.worker.v1.TaskBinding
+	0,  // 22: temporal.api.worker.v1.TaskBinding.operation:type_name -> temporal.api.worker.v1.TaskBinding.Operation
+	10, // 23: temporal.api.worker.v1.WorkerInfo.worker_heartbeat:type_name -> temporal.api.worker.v1.WorkerHeartbeat
+	33, // 24: temporal.api.worker.v1.WorkerListInfo.deployment_version:type_name -> temporal.api.deployment.v1.WorkerDeploymentVersion
+	34, // 25: temporal.api.worker.v1.WorkerListInfo.status:type_name -> temporal.api.enums.v1.WorkerStatus
+	32, // 26: temporal.api.worker.v1.WorkerListInfo.start_time:type_name -> google.protobuf.Timestamp
+	17, // 27: temporal.api.worker.v1.WorkerListInfo.plugins:type_name -> temporal.api.worker.v1.PluginInfo
+	18, // 28: temporal.api.worker.v1.WorkerListInfo.drivers:type_name -> temporal.api.worker.v1.StorageDriverInfo
+	26, // 29: temporal.api.worker.v1.EnvironmentInfo.runtimes:type_name -> temporal.api.worker.v1.EnvironmentInfo.Runtime
+	27, // 30: temporal.api.worker.v1.EnvironmentInfo.hosting_environments:type_name -> temporal.api.worker.v1.EnvironmentInfo.HostingEnvironment
+	28, // 31: temporal.api.worker.v1.EnvironmentInfo.platform:type_name -> temporal.api.worker.v1.EnvironmentInfo.Platform
+	22, // 32: temporal.api.worker.v1.WorkerCommand.cancel_activity:type_name -> temporal.api.worker.v1.CancelActivityCommand
+	21, // 33: temporal.api.worker.v1.WorkerCommand.workflow_heartbeat_notification:type_name -> temporal.api.worker.v1.WorkflowHeartbeatNotificationCommand
+	37, // 34: temporal.api.worker.v1.WorkflowHeartbeatNotificationCommand.execution:type_name -> temporal.api.common.v1.WorkflowExecution
+	25, // 35: temporal.api.worker.v1.WorkerCommandResult.cancel_activity:type_name -> temporal.api.worker.v1.CancelActivityResult
+	24, // 36: temporal.api.worker.v1.WorkerCommandResult.workflow_heartbeat_notification:type_name -> temporal.api.worker.v1.WorkflowHeartbeatNotificationResult
+	6,  // 37: temporal.api.worker.v1.WorkflowHeartbeatNotificationResult.outcome:type_name -> temporal.api.worker.v1.WorkflowHeartbeatNotificationResult.Outcome
+	2,  // 38: temporal.api.worker.v1.EnvironmentInfo.Runtime.type:type_name -> temporal.api.worker.v1.EnvironmentInfo.Runtime.RuntimeType
+	3,  // 39: temporal.api.worker.v1.EnvironmentInfo.HostingEnvironment.type:type_name -> temporal.api.worker.v1.EnvironmentInfo.HostingEnvironment.HostingEnvironmentType
+	29, // 40: temporal.api.worker.v1.EnvironmentInfo.Platform.linux:type_name -> temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform
+	30, // 41: temporal.api.worker.v1.EnvironmentInfo.Platform.macos:type_name -> temporal.api.worker.v1.EnvironmentInfo.MacOSPlatform
+	31, // 42: temporal.api.worker.v1.EnvironmentInfo.Platform.windows:type_name -> temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform
+	1,  // 43: temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform.architecture:type_name -> temporal.api.worker.v1.EnvironmentInfo.Architecture
+	4,  // 44: temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform.libc:type_name -> temporal.api.worker.v1.EnvironmentInfo.LinuxPlatform.Libc
+	1,  // 45: temporal.api.worker.v1.EnvironmentInfo.MacOSPlatform.architecture:type_name -> temporal.api.worker.v1.EnvironmentInfo.Architecture
+	1,  // 46: temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform.architecture:type_name -> temporal.api.worker.v1.EnvironmentInfo.Architecture
+	5,  // 47: temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform.crt:type_name -> temporal.api.worker.v1.EnvironmentInfo.WindowsPlatform.Crt
+	48, // [48:48] is the sub-list for method output_type
+	48, // [48:48] is the sub-list for method input_type
+	48, // [48:48] is the sub-list for extension type_name
+	48, // [48:48] is the sub-list for extension extendee
+	0,  // [0:48] is the sub-list for field type_name
 }
 
 func init() { file_temporal_api_worker_v1_message_proto_init() }
@@ -2437,15 +2774,18 @@ func file_temporal_api_worker_v1_message_proto_init() {
 	if File_temporal_api_worker_v1_message_proto != nil {
 		return
 	}
-	file_temporal_api_worker_v1_message_proto_msgTypes[9].OneofWrappers = []any{
+	file_temporal_api_worker_v1_message_proto_msgTypes[4].OneofWrappers = []any{
+		(*WorkerActivityInfo_Delta)(nil),
+	}
+	file_temporal_api_worker_v1_message_proto_msgTypes[13].OneofWrappers = []any{
 		(*WorkerCommand_CancelActivity)(nil),
 		(*WorkerCommand_WorkflowHeartbeatNotification)(nil),
 	}
-	file_temporal_api_worker_v1_message_proto_msgTypes[12].OneofWrappers = []any{
+	file_temporal_api_worker_v1_message_proto_msgTypes[16].OneofWrappers = []any{
 		(*WorkerCommandResult_CancelActivity)(nil),
 		(*WorkerCommandResult_WorkflowHeartbeatNotification)(nil),
 	}
-	file_temporal_api_worker_v1_message_proto_msgTypes[17].OneofWrappers = []any{
+	file_temporal_api_worker_v1_message_proto_msgTypes[21].OneofWrappers = []any{
 		(*EnvironmentInfo_Platform_Linux)(nil),
 		(*EnvironmentInfo_Platform_Macos)(nil),
 		(*EnvironmentInfo_Platform_Windows)(nil),
@@ -2455,8 +2795,8 @@ func file_temporal_api_worker_v1_message_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_temporal_api_worker_v1_message_proto_rawDesc), len(file_temporal_api_worker_v1_message_proto_rawDesc)),
-			NumEnums:      6,
-			NumMessages:   21,
+			NumEnums:      7,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

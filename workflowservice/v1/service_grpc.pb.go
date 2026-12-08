@@ -697,7 +697,43 @@ type WorkflowServiceClient interface {
 	//  * trigger rule for a specific workflow execution without creating a rule;
 	// This is useful for one-off operations.
 	TriggerWorkflowRule(ctx context.Context, in *TriggerWorkflowRuleRequest, opts ...grpc.CallOption) (*TriggerWorkflowRuleResponse, error)
-	// WorkerHeartbeat receive heartbeat request from the worker.
+	// Reports heartbeats and task binding changes (for example, activity tasks that started or
+	// completed) for a worker group.
+	//
+	// Normal flow:
+	// - The SDK sends one request at a time.
+	// - Every new request increments HeartbeatVersion.current_version, even without binding changes.
+	//   The version orders both task binding changes and worker metadata.
+	// - Each request includes all binding changes since the last acknowledgment, in order.
+	// - The server durably saves every change in the request, returns ACCEPTED and a token.
+	// - The SDK sends the returned token with its next request. An empty token means nothing
+	//   has been acknowledged yet.
+	//
+	// Timeout or any other retryable error:
+	// - The SDK keeps sending heartbeats; there is no retry limit. It may send the next request
+	//   sooner than the regular interval, but still one at a time.
+	// - When building the next request, retain every unacknowledged binding operation in its
+	//   original order and append newer operations. Do not omit an unacknowledged addition
+	//   when appending its removal. Other heartbeat fields use the latest values at send time.
+	// - A rebuilt request uses a new version. An exact retransmission reuses its version and payload.
+	//
+	// Non-retryable error:
+	// - The SDK stops sending task binding reports; heartbeats without them may continue.
+	//
+	// Duplicate request:
+	// - The server returns success without applying the changes again.
+	//
+	// Out-of-order request:
+	// - If a newer version has already been applied, the server ignores the older request's
+	//   changes and returns success.
+	//
+	// Missing state after failover:
+	// - TODO: define how missing acknowledged changes are recovered before returning ACCEPTED.
+	//
+	// Heartbeat after lease expiry:
+	// - The server creates a new run for the group. This is transparent to the SDK.
+	//
+	// The server ignores bindings with an unspecified operation and removals of unknown tasks.
 	RecordWorkerHeartbeat(ctx context.Context, in *RecordWorkerHeartbeatRequest, opts ...grpc.CallOption) (*RecordWorkerHeartbeatResponse, error)
 	// ListWorkers is a visibility API to list worker status information in a specific namespace.
 	ListWorkers(ctx context.Context, in *ListWorkersRequest, opts ...grpc.CallOption) (*ListWorkersResponse, error)
@@ -2640,7 +2676,43 @@ type WorkflowServiceServer interface {
 	//  * trigger rule for a specific workflow execution without creating a rule;
 	// This is useful for one-off operations.
 	TriggerWorkflowRule(context.Context, *TriggerWorkflowRuleRequest) (*TriggerWorkflowRuleResponse, error)
-	// WorkerHeartbeat receive heartbeat request from the worker.
+	// Reports heartbeats and task binding changes (for example, activity tasks that started or
+	// completed) for a worker group.
+	//
+	// Normal flow:
+	// - The SDK sends one request at a time.
+	// - Every new request increments HeartbeatVersion.current_version, even without binding changes.
+	//   The version orders both task binding changes and worker metadata.
+	// - Each request includes all binding changes since the last acknowledgment, in order.
+	// - The server durably saves every change in the request, returns ACCEPTED and a token.
+	// - The SDK sends the returned token with its next request. An empty token means nothing
+	//   has been acknowledged yet.
+	//
+	// Timeout or any other retryable error:
+	// - The SDK keeps sending heartbeats; there is no retry limit. It may send the next request
+	//   sooner than the regular interval, but still one at a time.
+	// - When building the next request, retain every unacknowledged binding operation in its
+	//   original order and append newer operations. Do not omit an unacknowledged addition
+	//   when appending its removal. Other heartbeat fields use the latest values at send time.
+	// - A rebuilt request uses a new version. An exact retransmission reuses its version and payload.
+	//
+	// Non-retryable error:
+	// - The SDK stops sending task binding reports; heartbeats without them may continue.
+	//
+	// Duplicate request:
+	// - The server returns success without applying the changes again.
+	//
+	// Out-of-order request:
+	// - If a newer version has already been applied, the server ignores the older request's
+	//   changes and returns success.
+	//
+	// Missing state after failover:
+	// - TODO: define how missing acknowledged changes are recovered before returning ACCEPTED.
+	//
+	// Heartbeat after lease expiry:
+	// - The server creates a new run for the group. This is transparent to the SDK.
+	//
+	// The server ignores bindings with an unspecified operation and removals of unknown tasks.
 	RecordWorkerHeartbeat(context.Context, *RecordWorkerHeartbeatRequest) (*RecordWorkerHeartbeatResponse, error)
 	// ListWorkers is a visibility API to list worker status information in a specific namespace.
 	ListWorkers(context.Context, *ListWorkersRequest) (*ListWorkersResponse, error)

@@ -193,6 +193,24 @@ func WorkerStatusFromString(s string) (WorkerStatus, error) {
 }
 
 var (
+	WorkerHeartbeatStatus_shorthandValue = map[string]int32{
+		"Unspecified": 0,
+		"Accepted":    1,
+	}
+)
+
+// WorkerHeartbeatStatusFromString parses a WorkerHeartbeatStatus value from  either the protojson
+// canonical SCREAMING_CASE enum or the traditional temporal PascalCase enum to WorkerHeartbeatStatus
+func WorkerHeartbeatStatusFromString(s string) (WorkerHeartbeatStatus, error) {
+	if v, ok := WorkerHeartbeatStatus_value[s]; ok {
+		return WorkerHeartbeatStatus(v), nil
+	} else if v, ok := WorkerHeartbeatStatus_shorthandValue[s]; ok {
+		return WorkerHeartbeatStatus(v), nil
+	}
+	return WorkerHeartbeatStatus(0), fmt.Errorf("%s is not a valid WorkerHeartbeatStatus", s)
+}
+
+var (
 	ExecutionType_shorthandValue = map[string]int32{
 		"Unspecified":    0,
 		"Workflow":       1,
