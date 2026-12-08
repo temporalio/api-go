@@ -10,6 +10,7 @@ var (
 		"Unspecified":       0,
 		"Legacy":            1,
 		"CommandsAndEvents": 2,
+		"EventDriven":       3,
 	}
 )
 

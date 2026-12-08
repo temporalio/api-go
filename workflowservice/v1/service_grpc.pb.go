@@ -8,7 +8,6 @@ package workflowservice
 
 import (
 	context "context"
-
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -36,6 +35,7 @@ const (
 	WorkflowService_RecordActivityTaskHeartbeat_FullMethodName                  = "/temporal.api.workflowservice.v1.WorkflowService/RecordActivityTaskHeartbeat"
 	WorkflowService_RecordActivityTaskHeartbeatById_FullMethodName              = "/temporal.api.workflowservice.v1.WorkflowService/RecordActivityTaskHeartbeatById"
 	WorkflowService_RespondActivityTaskCompleted_FullMethodName                 = "/temporal.api.workflowservice.v1.WorkflowService/RespondActivityTaskCompleted"
+	WorkflowService_CommitWorkflowProgress_FullMethodName                       = "/temporal.api.workflowservice.v1.WorkflowService/CommitWorkflowProgress"
 	WorkflowService_RespondActivityTaskCompletedById_FullMethodName             = "/temporal.api.workflowservice.v1.WorkflowService/RespondActivityTaskCompletedById"
 	WorkflowService_RespondActivityTaskFailed_FullMethodName                    = "/temporal.api.workflowservice.v1.WorkflowService/RespondActivityTaskFailed"
 	WorkflowService_RespondActivityTaskFailedById_FullMethodName                = "/temporal.api.workflowservice.v1.WorkflowService/RespondActivityTaskFailedById"
@@ -291,6 +291,8 @@ type WorkflowServiceClient interface {
 	// and a new workflow task created for the workflow. Fails with `NotFound` if the task token is
 	// no longer valid due to activity timeout, already being completed, or never having existed.
 	RespondActivityTaskCompleted(ctx context.Context, in *RespondActivityTaskCompletedRequest, opts ...grpc.CallOption) (*RespondActivityTaskCompletedResponse, error)
+	// Conditionally commits a successful activity result and the local workflow progress it triggered.
+	CommitWorkflowProgress(ctx context.Context, in *CommitWorkflowProgressRequest, opts ...grpc.CallOption) (*CommitWorkflowProgressResponse, error)
 	// See `RespondActivityTaskCompleted`. This version allows clients to record completions by
 	// namespace/workflow id/activity id instead of task token.
 	//
@@ -1044,6 +1046,16 @@ func (c *workflowServiceClient) RespondActivityTaskCompleted(ctx context.Context
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RespondActivityTaskCompletedResponse)
 	err := c.cc.Invoke(ctx, WorkflowService_RespondActivityTaskCompleted_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowServiceClient) CommitWorkflowProgress(ctx context.Context, in *CommitWorkflowProgressRequest, opts ...grpc.CallOption) (*CommitWorkflowProgressResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommitWorkflowProgressResponse)
+	err := c.cc.Invoke(ctx, WorkflowService_CommitWorkflowProgress_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2266,6 +2278,8 @@ type WorkflowServiceServer interface {
 	// and a new workflow task created for the workflow. Fails with `NotFound` if the task token is
 	// no longer valid due to activity timeout, already being completed, or never having existed.
 	RespondActivityTaskCompleted(context.Context, *RespondActivityTaskCompletedRequest) (*RespondActivityTaskCompletedResponse, error)
+	// Conditionally commits a successful activity result and the local workflow progress it triggered.
+	CommitWorkflowProgress(context.Context, *CommitWorkflowProgressRequest) (*CommitWorkflowProgressResponse, error)
 	// See `RespondActivityTaskCompleted`. This version allows clients to record completions by
 	// namespace/workflow id/activity id instead of task token.
 	//
@@ -2913,6 +2927,9 @@ func (UnimplementedWorkflowServiceServer) RecordActivityTaskHeartbeatById(contex
 func (UnimplementedWorkflowServiceServer) RespondActivityTaskCompleted(context.Context, *RespondActivityTaskCompletedRequest) (*RespondActivityTaskCompletedResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RespondActivityTaskCompleted not implemented")
 }
+func (UnimplementedWorkflowServiceServer) CommitWorkflowProgress(context.Context, *CommitWorkflowProgressRequest) (*CommitWorkflowProgressResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CommitWorkflowProgress not implemented")
+}
 func (UnimplementedWorkflowServiceServer) RespondActivityTaskCompletedById(context.Context, *RespondActivityTaskCompletedByIdRequest) (*RespondActivityTaskCompletedByIdResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RespondActivityTaskCompletedById not implemented")
 }
@@ -3539,6 +3556,24 @@ func _WorkflowService_RespondActivityTaskCompleted_Handler(srv interface{}, ctx 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(WorkflowServiceServer).RespondActivityTaskCompleted(ctx, req.(*RespondActivityTaskCompletedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowService_CommitWorkflowProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CommitWorkflowProgressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowServiceServer).CommitWorkflowProgress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowService_CommitWorkflowProgress_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowServiceServer).CommitWorkflowProgress(ctx, req.(*CommitWorkflowProgressRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5539,6 +5574,10 @@ var WorkflowService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RespondActivityTaskCompleted",
 			Handler:    _WorkflowService_RespondActivityTaskCompleted_Handler,
+		},
+		{
+			MethodName: "CommitWorkflowProgress",
+			Handler:    _WorkflowService_CommitWorkflowProgress_Handler,
 		},
 		{
 			MethodName: "RespondActivityTaskCompletedById",

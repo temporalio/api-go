@@ -36,6 +36,26 @@ func (m *MockWorkflowServiceClient) EXPECT() *MockWorkflowServiceClientMockRecor
 	return m.recorder
 }
 
+// CommitWorkflowProgress mocks base method.
+func (m *MockWorkflowServiceClient) CommitWorkflowProgress(ctx context.Context, in *workflowservice.CommitWorkflowProgressRequest, opts ...grpc.CallOption) (*workflowservice.CommitWorkflowProgressResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "CommitWorkflowProgress", varargs...)
+	ret0, _ := ret[0].(*workflowservice.CommitWorkflowProgressResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CommitWorkflowProgress indicates an expected call of CommitWorkflowProgress.
+func (mr *MockWorkflowServiceClientMockRecorder) CommitWorkflowProgress(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CommitWorkflowProgress", reflect.TypeOf((*MockWorkflowServiceClient)(nil).CommitWorkflowProgress), varargs...)
+}
+
 // CountActivityExecutions mocks base method.
 func (m *MockWorkflowServiceClient) CountActivityExecutions(ctx context.Context, in *workflowservice.CountActivityExecutionsRequest, opts ...grpc.CallOption) (*workflowservice.CountActivityExecutionsResponse, error) {
 	m.ctrl.T.Helper()
@@ -2520,6 +2540,21 @@ func NewMockWorkflowServiceServer(ctrl *gomock.Controller) *MockWorkflowServiceS
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockWorkflowServiceServer) EXPECT() *MockWorkflowServiceServerMockRecorder {
 	return m.recorder
+}
+
+// CommitWorkflowProgress mocks base method.
+func (m *MockWorkflowServiceServer) CommitWorkflowProgress(arg0 context.Context, arg1 *workflowservice.CommitWorkflowProgressRequest) (*workflowservice.CommitWorkflowProgressResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CommitWorkflowProgress", arg0, arg1)
+	ret0, _ := ret[0].(*workflowservice.CommitWorkflowProgressResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CommitWorkflowProgress indicates an expected call of CommitWorkflowProgress.
+func (mr *MockWorkflowServiceServerMockRecorder) CommitWorkflowProgress(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CommitWorkflowProgress", reflect.TypeOf((*MockWorkflowServiceServer)(nil).CommitWorkflowProgress), arg0, arg1)
 }
 
 // CountActivityExecutions mocks base method.

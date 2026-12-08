@@ -45,6 +45,10 @@ func ExtractTemporalRequestHeaders(ctx context.Context, opts ExtractHeadersOptio
 
 	// Set headers from proto annotations
 	switch r := opts.Request.(type) {
+	case *workflowservice.CommitWorkflowProgressRequest:
+		if val := r.GetResourceId(); val != "" && len(opts.ExistingMetadata.Get("temporal-resource-id")) == 0 {
+			headers = append(headers, "temporal-resource-id", val)
+		}
 	case *workflowservice.CreateScheduleRequest:
 		if val := r.GetScheduleId(); val != "" && len(opts.ExistingMetadata.Get("temporal-resource-id")) == 0 {
 			headers = append(headers, "temporal-resource-id", fmt.Sprintf("schedule:%s", val))

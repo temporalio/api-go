@@ -32,6 +32,10 @@ func NewWorkflowServiceProxyServer(options WorkflowServiceProxyOptions) (workflo
 	}, nil
 }
 
+func (s *workflowServiceProxyServer) CommitWorkflowProgress(ctx context.Context, in0 *workflowservice.CommitWorkflowProgressRequest) (*workflowservice.CommitWorkflowProgressResponse, error) {
+	return s.client.CommitWorkflowProgress(s.reqCtx(ctx), in0)
+}
+
 func (s *workflowServiceProxyServer) CountActivityExecutions(ctx context.Context, in0 *workflowservice.CountActivityExecutionsRequest) (*workflowservice.CountActivityExecutionsResponse, error) {
 	return s.client.CountActivityExecutions(s.reqCtx(ctx), in0)
 }

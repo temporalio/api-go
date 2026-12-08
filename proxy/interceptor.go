@@ -4075,6 +4075,60 @@ func visitPayloads(
 
 			ctx.Context = prevCtx
 
+		case *workflowservice.CommitWorkflowProgressRequest:
+
+			if o == nil {
+				continue
+			}
+
+			prevCtx := ctx.Context
+			if options.ContextHook != nil {
+				var hookErr error
+				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
+					return hookErr
+				}
+			}
+
+			if err := visitPayloads(
+				ctx,
+				options,
+				o,
+				concState,
+				o.GetCompletedResult(),
+				o.GetItems(),
+				o.GetPendingActivities(),
+			); err != nil {
+				return err
+			}
+
+			ctx.Context = prevCtx
+
+		case *workflowservice.CommitWorkflowProgressResponse:
+
+			if o == nil {
+				continue
+			}
+
+			prevCtx := ctx.Context
+			if options.ContextHook != nil {
+				var hookErr error
+				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
+					return hookErr
+				}
+			}
+
+			if err := visitPayloads(
+				ctx,
+				options,
+				o,
+				concState,
+				o.GetActivityTasks(),
+			); err != nil {
+				return err
+			}
+
+			ctx.Context = prevCtx
+
 		case *workflowservice.CountActivityExecutionsResponse:
 
 			if o == nil {
@@ -4950,6 +5004,40 @@ func visitPayloads(
 
 			ctx.Context = prevCtx
 
+		case []*workflowservice.PendingActivityHandoff:
+			for _, x := range o {
+				if err := visitPayloads(ctx, options, parent, concState, x); err != nil {
+					return err
+				}
+			}
+
+		case *workflowservice.PendingActivityHandoff:
+
+			if o == nil {
+				continue
+			}
+
+			prevCtx := ctx.Context
+			if options.ContextHook != nil {
+				var hookErr error
+				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
+					return hookErr
+				}
+			}
+
+			if err := visitPayloads(
+				ctx,
+				options,
+				o,
+				concState,
+				o.GetLastFailure(),
+				o.GetLastHeartbeatDetails(),
+			); err != nil {
+				return err
+			}
+
+			ctx.Context = prevCtx
+
 		case *workflowservice.PollActivityExecutionResponse:
 
 			if o == nil {
@@ -5563,7 +5651,9 @@ func visitPayloads(
 				o,
 				concState,
 				o.GetCommands(),
+				o.GetCommandsAndEvents(),
 				o.GetMessages(),
+				o.GetPendingActivities(),
 				o.GetQueryResults(),
 			); err != nil {
 				return err
@@ -6143,6 +6233,74 @@ func visitPayloads(
 				o,
 				concState,
 				o.GetComputeConfigScalingGroups(),
+			); err != nil {
+				return err
+			}
+
+			ctx.Context = prevCtx
+
+		case []*workflowservice.WorkflowProgressItem:
+			for _, x := range o {
+				if err := visitPayloads(ctx, options, parent, concState, x); err != nil {
+					return err
+				}
+			}
+
+		case *workflowservice.WorkflowProgressItem:
+
+			if o == nil {
+				continue
+			}
+
+			prevCtx := ctx.Context
+			if options.ContextHook != nil {
+				var hookErr error
+				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
+					return hookErr
+				}
+			}
+
+			if err := visitPayloads(
+				ctx,
+				options,
+				o,
+				concState,
+				o.GetCommand(),
+				o.GetEvent(),
+			); err != nil {
+				return err
+			}
+
+			ctx.Context = prevCtx
+
+		case []*workflowservice.WorkflowTaskCommandOrEvent:
+			for _, x := range o {
+				if err := visitPayloads(ctx, options, parent, concState, x); err != nil {
+					return err
+				}
+			}
+
+		case *workflowservice.WorkflowTaskCommandOrEvent:
+
+			if o == nil {
+				continue
+			}
+
+			prevCtx := ctx.Context
+			if options.ContextHook != nil {
+				var hookErr error
+				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
+					return hookErr
+				}
+			}
+
+			if err := visitPayloads(
+				ctx,
+				options,
+				o,
+				concState,
+				o.GetCommand(),
+				o.GetEvent(),
 			); err != nil {
 				return err
 			}
@@ -6903,6 +7061,20 @@ func visitFailures(ctx *VisitFailuresContext, options *VisitFailuresOptions, obj
 				return err
 			}
 
+		case *workflowservice.CommitWorkflowProgressRequest:
+			if o == nil {
+				continue
+			}
+			ctx.Parent = o
+			if err := visitFailures(
+				ctx,
+				options,
+				o.GetItems(),
+				o.GetPendingActivities(),
+			); err != nil {
+				return err
+			}
+
 		case *workflowservice.DescribeActivityExecutionResponse:
 			if o == nil {
 				continue
@@ -7037,6 +7209,26 @@ func visitFailures(ctx *VisitFailuresContext, options *VisitFailuresOptions, obj
 				ctx,
 				options,
 				o.GetHistory(),
+			); err != nil {
+				return err
+			}
+
+		case []*workflowservice.PendingActivityHandoff:
+			for _, x := range o {
+				if err := visitFailures(ctx, options, x); err != nil {
+					return err
+				}
+			}
+
+		case *workflowservice.PendingActivityHandoff:
+			if o == nil {
+				continue
+			}
+			ctx.Parent = o
+			if err := visitFailures(
+				ctx,
+				options,
+				o.GetLastFailure(),
 			); err != nil {
 				return err
 			}
@@ -7194,7 +7386,9 @@ func visitFailures(ctx *VisitFailuresContext, options *VisitFailuresOptions, obj
 				ctx,
 				options,
 				o.GetCommands(),
+				o.GetCommandsAndEvents(),
 				o.GetMessages(),
+				o.GetPendingActivities(),
 				o.GetQueryResults(),
 			); err != nil {
 				return err
@@ -7262,6 +7456,48 @@ func visitFailures(ctx *VisitFailuresContext, options *VisitFailuresOptions, obj
 				ctx,
 				options,
 				o.GetOutcome(),
+			); err != nil {
+				return err
+			}
+
+		case []*workflowservice.WorkflowProgressItem:
+			for _, x := range o {
+				if err := visitFailures(ctx, options, x); err != nil {
+					return err
+				}
+			}
+
+		case *workflowservice.WorkflowProgressItem:
+			if o == nil {
+				continue
+			}
+			ctx.Parent = o
+			if err := visitFailures(
+				ctx,
+				options,
+				o.GetCommand(),
+				o.GetEvent(),
+			); err != nil {
+				return err
+			}
+
+		case []*workflowservice.WorkflowTaskCommandOrEvent:
+			for _, x := range o {
+				if err := visitFailures(ctx, options, x); err != nil {
+					return err
+				}
+			}
+
+		case *workflowservice.WorkflowTaskCommandOrEvent:
+			if o == nil {
+				continue
+			}
+			ctx.Parent = o
+			if err := visitFailures(
+				ctx,
+				options,
+				o.GetCommand(),
+				o.GetEvent(),
 			); err != nil {
 				return err
 			}

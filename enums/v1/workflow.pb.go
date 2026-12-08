@@ -33,6 +33,8 @@ const (
 	WORKFLOW_HISTORY_FORMAT_LEGACY      WorkflowHistoryFormat = 1
 	// Workflow Tasks complete with an ordered commands_and_events stream.
 	WORKFLOW_HISTORY_FORMAT_COMMANDS_AND_EVENTS WorkflowHistoryFormat = 2
+	// Workflow code may advance from committed activity results without a new Workflow Task.
+	WORKFLOW_HISTORY_FORMAT_EVENT_DRIVEN WorkflowHistoryFormat = 3
 )
 
 // Enum value maps for WorkflowHistoryFormat.
@@ -41,11 +43,13 @@ var (
 		0: "WORKFLOW_HISTORY_FORMAT_UNSPECIFIED",
 		1: "WORKFLOW_HISTORY_FORMAT_LEGACY",
 		2: "WORKFLOW_HISTORY_FORMAT_COMMANDS_AND_EVENTS",
+		3: "WORKFLOW_HISTORY_FORMAT_EVENT_DRIVEN",
 	}
 	WorkflowHistoryFormat_value = map[string]int32{
 		"WORKFLOW_HISTORY_FORMAT_UNSPECIFIED":         0,
 		"WORKFLOW_HISTORY_FORMAT_LEGACY":              1,
 		"WORKFLOW_HISTORY_FORMAT_COMMANDS_AND_EVENTS": 2,
+		"WORKFLOW_HISTORY_FORMAT_EVENT_DRIVEN":        3,
 	}
 )
 
@@ -63,6 +67,8 @@ func (x WorkflowHistoryFormat) String() string {
 		return "Legacy"
 	case WORKFLOW_HISTORY_FORMAT_COMMANDS_AND_EVENTS:
 		return "CommandsAndEvents"
+	case WORKFLOW_HISTORY_FORMAT_EVENT_DRIVEN:
+		return "EventDriven"
 	default:
 		return strconv.Itoa(int(x))
 	}
@@ -1078,11 +1084,12 @@ var File_temporal_api_enums_v1_workflow_proto protoreflect.FileDescriptor
 
 const file_temporal_api_enums_v1_workflow_proto_rawDesc = "" +
 	"\n" +
-	"$temporal/api/enums/v1/workflow.proto\x12\x15temporal.api.enums.v1*\x95\x01\n" +
+	"$temporal/api/enums/v1/workflow.proto\x12\x15temporal.api.enums.v1*\xbf\x01\n" +
 	"\x15WorkflowHistoryFormat\x12'\n" +
 	"#WORKFLOW_HISTORY_FORMAT_UNSPECIFIED\x10\x00\x12\"\n" +
 	"\x1eWORKFLOW_HISTORY_FORMAT_LEGACY\x10\x01\x12/\n" +
-	"+WORKFLOW_HISTORY_FORMAT_COMMANDS_AND_EVENTS\x10\x02*\x8f\x02\n" +
+	"+WORKFLOW_HISTORY_FORMAT_COMMANDS_AND_EVENTS\x10\x02\x12(\n" +
+	"$WORKFLOW_HISTORY_FORMAT_EVENT_DRIVEN\x10\x03*\x8f\x02\n" +
 	"\x15WorkflowIdReusePolicy\x12(\n" +
 	"$WORKFLOW_ID_REUSE_POLICY_UNSPECIFIED\x10\x00\x12,\n" +
 	"(WORKFLOW_ID_REUSE_POLICY_ALLOW_DUPLICATE\x10\x01\x128\n" +
