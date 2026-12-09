@@ -10,10 +10,12 @@ import (
 	workflowservice "go.temporal.io/api/workflowservice/v1"
 )
 
-// A worker command received in a Nexus poll response bypasses the payload codec.
-func TestWorkerCommandSystemPayload(t *testing.T) {
-	// Use the wire type name and an empty protobuf message so the test does not
-	// import the worker-service package and register the type itself.
+// The proxy can decode a worker command marked as a system payload in a Nexus
+// poll response without passing the envelope to the application codec.
+func TestVisitPayloadsDecodesWorkerCommandEnvelopeWithoutCallingVisitor(t *testing.T) {
+	// An empty protobuf body and the wire type name let the test exercise the
+	// lookup without importing the worker-service package. Importing it here
+	// would register ExecuteCommandsRequest and mask a missing proxy import.
 	response := &workflowservice.PollNexusTaskQueueResponse{
 		Request: &nexus.Request{Variant: &nexus.Request_StartOperation{
 			StartOperation: &nexus.StartOperationRequest{Payload: &common.Payload{
