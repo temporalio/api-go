@@ -6941,6 +6941,10 @@ type DescribeTaskQueueResponse struct {
 	// Only populated if report_task_queue_config is set to true.
 	Config             *v13.TaskQueueConfig                          `protobuf:"bytes,6,opt,name=config,proto3" json:"config,omitempty"`
 	EffectiveRateLimit *DescribeTaskQueueResponse_EffectiveRateLimit `protobuf:"bytes,7,opt,name=effective_rate_limit,json=effectiveRateLimit,proto3" json:"effective_rate_limit,omitempty"`
+	// Whether fairness is in effect for dispatching tasks on this task queue, as reported by
+	// the root partition. When false, fairness keys and weights set on tasks do not affect
+	// dispatch order.
+	FairnessEnabled bool `protobuf:"varint,9,opt,name=fairness_enabled,json=fairnessEnabled,proto3" json:"fairness_enabled,omitempty"`
 	// Deprecated.
 	// Status of the task queue. Only populated when `include_task_queue_status` is set to true in the request.
 	//
@@ -7026,6 +7030,13 @@ func (x *DescribeTaskQueueResponse) GetEffectiveRateLimit() *DescribeTaskQueueRe
 		return x.EffectiveRateLimit
 	}
 	return nil
+}
+
+func (x *DescribeTaskQueueResponse) GetFairnessEnabled() bool {
+	if x != nil {
+		return x.FairnessEnabled
+	}
+	return false
 }
 
 // Deprecated: Marked as deprecated in temporal/api/workflowservice/v1/request_response.proto.
@@ -21649,14 +21660,15 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x10task_queue_types\x18\a \x03(\x0e2$.temporal.api.enums.v1.TaskQueueTypeB\x02\x18\x01R\x0etaskQueueTypes\x12)\n" +
 	"\x0ereport_pollers\x18\t \x01(\bB\x02\x18\x01R\rreportPollers\x12<\n" +
 	"\x18report_task_reachability\x18\n" +
-	" \x01(\bB\x02\x18\x01R\x16reportTaskReachability\"\x99\t\n" +
+	" \x01(\bB\x02\x18\x01R\x16reportTaskReachability\"\xc4\t\n" +
 	"\x19DescribeTaskQueueResponse\x12?\n" +
 	"\apollers\x18\x01 \x03(\v2%.temporal.api.taskqueue.v1.PollerInfoR\apollers\x12?\n" +
 	"\x05stats\x18\x05 \x01(\v2).temporal.api.taskqueue.v1.TaskQueueStatsR\x05stats\x12\x85\x01\n" +
 	"\x15stats_by_priority_key\x18\b \x03(\v2R.temporal.api.workflowservice.v1.DescribeTaskQueueResponse.StatsByPriorityKeyEntryR\x12statsByPriorityKey\x12[\n" +
 	"\x0fversioning_info\x18\x04 \x01(\v22.temporal.api.taskqueue.v1.TaskQueueVersioningInfoR\x0eversioningInfo\x12B\n" +
 	"\x06config\x18\x06 \x01(\v2*.temporal.api.taskqueue.v1.TaskQueueConfigR\x06config\x12\x7f\n" +
-	"\x14effective_rate_limit\x18\a \x01(\v2M.temporal.api.workflowservice.v1.DescribeTaskQueueResponse.EffectiveRateLimitR\x12effectiveRateLimit\x12Z\n" +
+	"\x14effective_rate_limit\x18\a \x01(\v2M.temporal.api.workflowservice.v1.DescribeTaskQueueResponse.EffectiveRateLimitR\x12effectiveRateLimit\x12)\n" +
+	"\x10fairness_enabled\x18\t \x01(\bR\x0ffairnessEnabled\x12Z\n" +
 	"\x11task_queue_status\x18\x02 \x01(\v2*.temporal.api.taskqueue.v1.TaskQueueStatusB\x02\x18\x01R\x0ftaskQueueStatus\x12u\n" +
 	"\rversions_info\x18\x03 \x03(\v2L.temporal.api.workflowservice.v1.DescribeTaskQueueResponse.VersionsInfoEntryB\x02\x18\x01R\fversionsInfo\x1ap\n" +
 	"\x17StatsByPriorityKeyEntry\x12\x10\n" +
