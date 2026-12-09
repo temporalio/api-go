@@ -347,8 +347,10 @@ type UpdateNamespaceInfo struct {
 	Data map[string]string `protobuf:"bytes,3,rep,name=data,proto3" json:"data,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// New namespace state, server will reject if transition is not allowed.
 	// Allowed transitions are:
-	//  Registered -> [ Deleted | Deprecated | Handover ]
-	//  Handover -> [ Registered ]
+	//
+	//	Registered -> [ Deleted | Deprecated | Handover ]
+	//	Handover -> [ Registered ]
+	//
 	// Default is NAMESPACE_STATE_UNSPECIFIED which is do not change state.
 	State         v1.NamespaceState `protobuf:"varint,4,opt,name=state,proto3,enum=temporal.api.enums.v1.NamespaceState" json:"state,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -503,11 +505,8 @@ type NamespaceInfo_Capabilities struct {
 	StandaloneActivityOperatorCommands bool `protobuf:"varint,17,opt,name=standalone_activity_operator_commands,json=standaloneActivityOperatorCommands,proto3" json:"standalone_activity_operator_commands,omitempty"`
 	// True if the namespace supports batch operations on standalone Nexus operations.
 	StandaloneNexusOperationBatchOperations bool `protobuf:"varint,18,opt,name=standalone_nexus_operation_batch_operations,json=standaloneNexusOperationBatchOperations,proto3" json:"standalone_nexus_operation_batch_operations,omitempty"`
-	// True if the namespace supports attaching NexusHandler-variant callbacks
-	// to standalone Nexus operations.
-	StandaloneNexusOperationNexusHandlerCallbacks bool `protobuf:"varint,19,opt,name=standalone_nexus_operation_nexus_handler_callbacks,json=standaloneNexusOperationNexusHandlerCallbacks,proto3" json:"standalone_nexus_operation_nexus_handler_callbacks,omitempty"`
-	unknownFields                                 protoimpl.UnknownFields
-	sizeCache                                     protoimpl.SizeCache
+	unknownFields                           protoimpl.UnknownFields
+	sizeCache                               protoimpl.SizeCache
 }
 
 func (x *NamespaceInfo_Capabilities) Reset() {
@@ -666,13 +665,6 @@ func (x *NamespaceInfo_Capabilities) GetStandaloneNexusOperationBatchOperations(
 	return false
 }
 
-func (x *NamespaceInfo_Capabilities) GetStandaloneNexusOperationNexusHandlerCallbacks() bool {
-	if x != nil {
-		return x.StandaloneNexusOperationNexusHandlerCallbacks
-	}
-	return false
-}
-
 type NamespaceInfo_Limits struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Maximum size in bytes for payload fields in workflow history events
@@ -744,7 +736,7 @@ var File_temporal_api_namespace_v1_message_proto protoreflect.FileDescriptor
 
 const file_temporal_api_namespace_v1_message_proto_rawDesc = "" +
 	"\n" +
-	"'temporal/api/namespace/v1/message.proto\x12\x19temporal.api.namespace.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a%temporal/api/enums/v1/namespace.proto\"\x90\x0f\n" +
+	"'temporal/api/namespace/v1/message.proto\x12\x19temporal.api.namespace.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a%temporal/api/enums/v1/namespace.proto\"\xa5\x0e\n" +
 	"\rNamespaceInfo\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12;\n" +
 	"\x05state\x18\x02 \x01(\x0e2%.temporal.api.enums.v1.NamespaceStateR\x05state\x12 \n" +
@@ -758,7 +750,7 @@ const file_temporal_api_namespace_v1_message_proto_rawDesc = "" +
 	"\x12supports_schedules\x18d \x01(\bR\x11supportsSchedules\x1a7\n" +
 	"\tDataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\xbc\t\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\xd1\b\n" +
 	"\fCapabilities\x120\n" +
 	"\x14eager_workflow_start\x18\x01 \x01(\bR\x12eagerWorkflowStart\x12\x1f\n" +
 	"\vsync_update\x18\x02 \x01(\bR\n" +
@@ -779,8 +771,7 @@ const file_temporal_api_namespace_v1_message_proto_rawDesc = "" +
 	"\x1fstandalone_activity_start_delay\x18\x0f \x01(\bR\x1cstandaloneActivityStartDelay\x12O\n" +
 	"$standalone_activity_batch_operations\x18\x10 \x01(\bR!standaloneActivityBatchOperations\x12Q\n" +
 	"%standalone_activity_operator_commands\x18\x11 \x01(\bR\"standaloneActivityOperatorCommands\x12\\\n" +
-	"+standalone_nexus_operation_batch_operations\x18\x12 \x01(\bR'standaloneNexusOperationBatchOperations\x12i\n" +
-	"2standalone_nexus_operation_nexus_handler_callbacks\x18\x13 \x01(\bR-standaloneNexusOperationNexusHandlerCallbacks\x1a\xc7\x01\n" +
+	"+standalone_nexus_operation_batch_operations\x18\x12 \x01(\bR'standaloneNexusOperationBatchOperations\x1a\xc7\x01\n" +
 	"\x06Limits\x121\n" +
 	"\x15blob_size_limit_error\x18\x01 \x01(\x03R\x12blobSizeLimitError\x121\n" +
 	"\x15memo_size_limit_error\x18\x02 \x01(\x03R\x12memoSizeLimitError\x12W\n" +
