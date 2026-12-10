@@ -3,6 +3,9 @@ version: 0.30.0
 sources:
   lintx: github.com/temporalio/lintx@v1.6.0
 
+extends:
+  - lintx/presets/go
+
 linters:
   golangci-lint:
     checks:
@@ -11,13 +14,16 @@ linters:
         exclude:
           - cmd/proxygenerator/**
         settings:
-          disable-all: true
+          disable-all: true # onelint:override lintx/go
           enable: [atomic, bools, buildtag, directive, errorsas, ifaceassert, nilfunc, printf, stdversion, stringintconv, tests]
     new-only: true
   lintx/actionlint: false
 
 formatters:
   golangci-lint:
+    # Keep the existing goimports formatting; the preset's gci and gofumpt would reformat 44 files.
+    gci: false # onelint:override lintx/go
+    gofumpt: false # onelint:override lintx/go
     goimports: true
 
 # Generated Go files that lack a standard generated header.
