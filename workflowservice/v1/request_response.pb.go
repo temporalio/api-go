@@ -6955,9 +6955,14 @@ type DescribeTaskQueueResponse struct {
 	// This map contains Task Queue information for each Build ID. Empty string as key value means unversioned.
 	//
 	// Deprecated: Marked as deprecated in temporal/api/workflowservice/v1/request_response.proto.
-	VersionsInfo  map[string]*v13.TaskQueueVersionInfo `protobuf:"bytes,3,rep,name=versions_info,json=versionsInfo,proto3" json:"versions_info,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	VersionsInfo map[string]*v13.TaskQueueVersionInfo `protobuf:"bytes,3,rep,name=versions_info,json=versionsInfo,proto3" json:"versions_info,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// EXPERIMENTAL. This field is subject to change or removal in the future.
+	// The approximate count of loaded single-session queues in matching service for the whole namespace.
+	// Meant for use of scaling controllers to limit concurrency of single-session workers.
+	// Only set if `report_stats` is set on the request.
+	LoadedSingleSessionQueues int64 `protobuf:"varint,10,opt,name=loaded_single_session_queues,json=loadedSingleSessionQueues,proto3" json:"loaded_single_session_queues,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *DescribeTaskQueueResponse) Reset() {
@@ -7053,6 +7058,13 @@ func (x *DescribeTaskQueueResponse) GetVersionsInfo() map[string]*v13.TaskQueueV
 		return x.VersionsInfo
 	}
 	return nil
+}
+
+func (x *DescribeTaskQueueResponse) GetLoadedSingleSessionQueues() int64 {
+	if x != nil {
+		return x.LoadedSingleSessionQueues
+	}
+	return 0
 }
 
 type GetClusterInfoRequest struct {
@@ -12808,8 +12820,13 @@ type DescribeWorkerDeploymentVersionResponse struct {
 	WorkerDeploymentVersionInfo *v18.WorkerDeploymentVersionInfo `protobuf:"bytes,1,opt,name=worker_deployment_version_info,json=workerDeploymentVersionInfo,proto3" json:"worker_deployment_version_info,omitempty"`
 	// All the Task Queues that have ever polled from this Deployment version.
 	VersionTaskQueues []*DescribeWorkerDeploymentVersionResponse_VersionTaskQueue `protobuf:"bytes,2,rep,name=version_task_queues,json=versionTaskQueues,proto3" json:"version_task_queues,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// EXPERIMENTAL. This field is subject to change or removal in the future.
+	// The approximate count of loaded single-session queues in matching service for the whole namespace.
+	// Meant for use of scaling controllers to limit concurrency of single-session workers.
+	// Only set if `report_stats` is set on the request.
+	LoadedSingleSessionQueues int64 `protobuf:"varint,10,opt,name=loaded_single_session_queues,json=loadedSingleSessionQueues,proto3" json:"loaded_single_session_queues,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *DescribeWorkerDeploymentVersionResponse) Reset() {
@@ -12854,6 +12871,13 @@ func (x *DescribeWorkerDeploymentVersionResponse) GetVersionTaskQueues() []*Desc
 		return x.VersionTaskQueues
 	}
 	return nil
+}
+
+func (x *DescribeWorkerDeploymentVersionResponse) GetLoadedSingleSessionQueues() int64 {
+	if x != nil {
+		return x.LoadedSingleSessionQueues
+	}
+	return 0
 }
 
 type DescribeWorkerDeploymentRequest struct {
@@ -21660,7 +21684,8 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x10task_queue_types\x18\a \x03(\x0e2$.temporal.api.enums.v1.TaskQueueTypeB\x02\x18\x01R\x0etaskQueueTypes\x12)\n" +
 	"\x0ereport_pollers\x18\t \x01(\bB\x02\x18\x01R\rreportPollers\x12<\n" +
 	"\x18report_task_reachability\x18\n" +
-	" \x01(\bB\x02\x18\x01R\x16reportTaskReachability\"\xc4\t\n" +
+	" \x01(\bB\x02\x18\x01R\x16reportTaskReachability\"\x85\n" +
+	"\n" +
 	"\x19DescribeTaskQueueResponse\x12?\n" +
 	"\apollers\x18\x01 \x03(\v2%.temporal.api.taskqueue.v1.PollerInfoR\apollers\x12?\n" +
 	"\x05stats\x18\x05 \x01(\v2).temporal.api.taskqueue.v1.TaskQueueStatsR\x05stats\x12\x85\x01\n" +
@@ -21670,7 +21695,9 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x14effective_rate_limit\x18\a \x01(\v2M.temporal.api.workflowservice.v1.DescribeTaskQueueResponse.EffectiveRateLimitR\x12effectiveRateLimit\x12)\n" +
 	"\x10fairness_enabled\x18\t \x01(\bR\x0ffairnessEnabled\x12Z\n" +
 	"\x11task_queue_status\x18\x02 \x01(\v2*.temporal.api.taskqueue.v1.TaskQueueStatusB\x02\x18\x01R\x0ftaskQueueStatus\x12u\n" +
-	"\rversions_info\x18\x03 \x03(\v2L.temporal.api.workflowservice.v1.DescribeTaskQueueResponse.VersionsInfoEntryB\x02\x18\x01R\fversionsInfo\x1ap\n" +
+	"\rversions_info\x18\x03 \x03(\v2L.temporal.api.workflowservice.v1.DescribeTaskQueueResponse.VersionsInfoEntryB\x02\x18\x01R\fversionsInfo\x12?\n" +
+	"\x1cloaded_single_session_queues\x18\n" +
+	" \x01(\x03R\x19loadedSingleSessionQueues\x1ap\n" +
 	"\x17StatsByPriorityKeyEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\x05R\x03key\x12?\n" +
 	"\x05value\x18\x02 \x01(\v2).temporal.api.taskqueue.v1.TaskQueueStatsR\x05value:\x028\x01\x1a\x98\x01\n" +
@@ -22175,10 +22202,12 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\tnamespace\x18\x01 \x01(\tR\tnamespace\x12\x1c\n" +
 	"\aversion\x18\x02 \x01(\tB\x02\x18\x01R\aversion\x12b\n" +
 	"\x12deployment_version\x18\x03 \x01(\v23.temporal.api.deployment.v1.WorkerDeploymentVersionR\x11deploymentVersion\x125\n" +
-	"\x17report_task_queue_stats\x18\x04 \x01(\bR\x14reportTaskQueueStats\"\xf0\x05\n" +
+	"\x17report_task_queue_stats\x18\x04 \x01(\bR\x14reportTaskQueueStats\"\xb1\x06\n" +
 	"'DescribeWorkerDeploymentVersionResponse\x12|\n" +
 	"\x1eworker_deployment_version_info\x18\x01 \x01(\v27.temporal.api.deployment.v1.WorkerDeploymentVersionInfoR\x1bworkerDeploymentVersionInfo\x12\x89\x01\n" +
-	"\x13version_task_queues\x18\x02 \x03(\v2Y.temporal.api.workflowservice.v1.DescribeWorkerDeploymentVersionResponse.VersionTaskQueueR\x11versionTaskQueues\x1a\xba\x03\n" +
+	"\x13version_task_queues\x18\x02 \x03(\v2Y.temporal.api.workflowservice.v1.DescribeWorkerDeploymentVersionResponse.VersionTaskQueueR\x11versionTaskQueues\x12?\n" +
+	"\x1cloaded_single_session_queues\x18\n" +
+	" \x01(\x03R\x19loadedSingleSessionQueues\x1a\xba\x03\n" +
 	"\x10VersionTaskQueue\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x128\n" +
 	"\x04type\x18\x02 \x01(\x0e2$.temporal.api.enums.v1.TaskQueueTypeR\x04type\x12?\n" +
