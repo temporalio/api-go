@@ -20,6 +20,7 @@ GOBIN := $(if $(shell go env GOBIN),$(shell go env GOBIN),$(GOPATH)/bin)
 PATH := $(GOBIN):$(PATH)
 
 COLOR := "\e[1;36m%s\e[0m\n"
+ONELINT ?= onelint
 
 PINNED_DEPENDENCIES := \
 
@@ -170,6 +171,13 @@ test: copy-helpers
 	go test -race -tags protolegacy ./...
 
 ##### Check #####
+
+.PHONY: lint fmt
+lint:
+	$(ONELINT) check $(ONELINT_ARGS)
+
+fmt:
+	$(ONELINT) fmt $(ONELINT_ARGS)
 
 generatorcheck: gen-proto-desc
 	printf $(COLOR) "Check generated code is not stale..."

@@ -1,0 +1,3 @@
+[tools]
+"aqua:golangci/golangci-lint" = "2.14.0"
+"go:github.com/temporalio/onelint" = "0.30.0"
