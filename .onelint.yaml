@@ -1,12 +1,13 @@
-version: 0.30.0
+version: 0.32.0
 
 sources:
-  lintx: github.com/temporalio/lintx@v1.6.0
+  canon: github.com/temporalio/canon@v1.8.0
 
 extends:
-  - lintx/presets/go
+  - canon/standard-go
 
 linters:
+  canon/actionlint: false
   golangci-lint:
     checks:
       govet:
@@ -14,16 +15,15 @@ linters:
         exclude:
           - cmd/proxygenerator/**
         settings:
-          disable-all: true # onelint:override lintx/go
+          disable-all: true # onelint:override canon/standard-go
           enable: [atomic, bools, buildtag, directive, errorsas, ifaceassert, nilfunc, printf, stdversion, stringintconv, tests]
     new-only: true
-  lintx/actionlint: false
 
 formatters:
   golangci-lint:
     # Keep the existing goimports formatting; the preset's gci and gofumpt would reformat 44 files.
-    gci: false # onelint:override lintx/go
-    gofumpt: false # onelint:override lintx/go
+    gci: false # onelint:override canon/standard-go
+    gofumpt: false # onelint:override canon/standard-go
     goimports: true
 
 # Generated Go files that lack a standard generated header.
