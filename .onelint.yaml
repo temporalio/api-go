@@ -1,0 +1,43 @@
+version: 0.35.0
+
+sources:
+  canon: github.com/temporalio/canon@v1.10.0#h1:AGkddCOXTtSaDhmvDgFqM/5P4oSjcqDbofY1VscBIb4=
+
+extends:
+  - canon/default-go
+
+linters:
+  canon/actionlint: false
+  golangci-lint:
+    checks:
+      govet:
+        # Match the checks and module scope of make test.
+        exclude:
+          - cmd/proxygenerator/**
+        settings:
+          disable-all: true # onelint:override
+          enable: [atomic, bools, buildtag, directive, errorsas, ifaceassert, nilfunc, printf, stdversion, stringintconv, tests]
+    new-only: true
+
+formatters:
+  golangci-lint:
+    # Keep the existing goimports formatting; the preset's gci and gofumpt would reformat 44 files.
+    gci: false # onelint:override
+    gofumpt: false # onelint:override
+    goimports: true
+
+# Generated Go files that lack a standard generated header.
+exclude:
+  - common/v1/payload_json.go
+  - temporalproto/openapi/openapiv2.go
+  - temporalproto/openapi/openapiv3.go
+
+targets:
+  default:
+    languages:
+      go:
+        golangci-lint: 2.14.0
+        build-tags: [protolegacy]
+        modules:
+          build: false
+          cmd/proxygenerator: true

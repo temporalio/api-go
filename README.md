@@ -18,6 +18,12 @@ Run `make` once to install all plugins and tools (`protoc` and `go` must be inst
 Run `make update-proto` to update the `proto/api` submodule and recompile proto files. The `proto/api-cloud` submodule
 must be updated manually.
 
+## Lint and format
+
+Run `mise install` with access to onelint, then use `mise exec -- make lint` to check Go code
+or `mise exec -- make fmt` to format it. Proto regeneration uses the pinned `goimports` tool
+from `build/go.mod` to format generated Go files.
+
 ## License
 
 MIT License, please see [LICENSE](LICENSE) for details.
