@@ -1,10 +1,12 @@
-version: 0.32.0
+version: 0.34.0
+
+golangci-lint-version: 2.14.0
 
 sources:
-  canon: github.com/temporalio/canon@v1.8.0
+  canon: github.com/temporalio/canon@v1.9.0#h1:9W3J/vr/QjMADmIvmgBEjFu6eUUAvoj24yBxtBOcL0c=
 
 extends:
-  - canon/standard-go
+  - canon/default-go
 
 linters:
   canon/actionlint: false
@@ -15,15 +17,15 @@ linters:
         exclude:
           - cmd/proxygenerator/**
         settings:
-          disable-all: true # onelint:override canon/standard-go
+          disable-all: true # onelint:override
           enable: [atomic, bools, buildtag, directive, errorsas, ifaceassert, nilfunc, printf, stdversion, stringintconv, tests]
     new-only: true
 
 formatters:
   golangci-lint:
     # Keep the existing goimports formatting; the preset's gci and gofumpt would reformat 44 files.
-    gci: false # onelint:override canon/standard-go
-    gofumpt: false # onelint:override canon/standard-go
+    gci: false # onelint:override
+    gofumpt: false # onelint:override
     goimports: true
 
 # Generated Go files that lack a standard generated header.
@@ -32,9 +34,11 @@ exclude:
   - temporalproto/openapi/openapiv2.go
   - temporalproto/openapi/openapiv3.go
 
-languages:
-  go:
-    build-tags: [protolegacy]
-    modules:
-      build: false
-      cmd/proxygenerator: true
+targets:
+  default:
+    languages:
+      go:
+        build-tags: [protolegacy]
+        modules:
+          build: false
+          cmd/proxygenerator: true
