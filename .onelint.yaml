@@ -1,4 +1,4 @@
-version: 0.36.0
+version: 0.37.0
 
 sources:
   canon: github.com/temporalio/canon@v1.10.0#h1:AGkddCOXTtSaDhmvDgFqM/5P4oSjcqDbofY1VscBIb4=
