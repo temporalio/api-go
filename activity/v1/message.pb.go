@@ -127,25 +127,12 @@ func (*ActivityExecutionOutcome_Result) isActivityExecutionOutcome_Value() {}
 
 func (*ActivityExecutionOutcome_Failure) isActivityExecutionOutcome_Value() {}
 
-// An activity attempt has two phases: before handoff and waiting for external completion.
-// Handoff occurs when the server durably accepts `RespondActivityTaskHandoff`.
+// With `HandoffOptions` configured, an activity attempt starts in the pre-handoff phase.
+// The attempt enters the external completion phase only if the server durably accepts
+// `RespondActivityTaskHandoff`.
 //
 // This message sets the timeouts before handoff and while waiting for external completion.
-// Its heartbeat timeout and retry policy apply only before handoff. After handoff, use the
-// heartbeat timeout and retry policy in `ActivityOptions`.
-// `ActivityOptions.start_to_close_timeout` spans both phases. If it expires, retries use
-// `ActivityOptions.retry_policy`.
-//
-// Presence, including an empty message, enables two-phase timeouts and retries. Absence preserves
-// existing timeout, retry, and attempt-counting behavior even when handoff is reported.
-// A positive `ActivityOptions.start_to_close_timeout` or `ActivityOptions.schedule_to_close_timeout`
-// is required unless both phase timeouts are positive. An unset or zero start-to-close timeout
-// remains disabled.
-//
-// Phase timeouts are capped by positive `ActivityOptions.start_to_close_timeout` and
-// `ActivityOptions.schedule_to_close_timeout` values. Heartbeat timeouts are also capped by their
-// phase timeout. The server stores and returns the capped values. Increasing a bound does not
-// restore a capped value unless that value is also updated.
+// Its heartbeat timeout and retry policy apply only before handoff.
 type HandoffOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Maximum time from the current worker pickup until the server durably accepts handoff. Unset
@@ -153,28 +140,24 @@ type HandoffOptions struct {
 	// `HandoffOptions.retry_policy`.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" identifies the endpoints of the timeout. --)
+	//     aip.dev/not-precedent: "to" identifies the endpoints of the timeout. --)
 	StartToHandoffTimeout *durationpb.Duration `protobuf:"bytes,1,opt,name=start_to_handoff_timeout,json=startToHandoffTimeout,proto3" json:"start_to_handoff_timeout,omitempty"`
 	// Maximum time from the server durably accepting handoff until the current activity attempt
 	// closes. Unset or zero disables this timeout. On timeout, the server retries according to
 	// `ActivityOptions.retry_policy`.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" identifies the endpoints of the timeout. --)
+	//     aip.dev/not-precedent: "to" identifies the endpoints of the timeout. --)
 	HandoffToCloseTimeout *durationpb.Duration `protobuf:"bytes,2,opt,name=handoff_to_close_timeout,json=handoffToCloseTimeout,proto3" json:"handoff_to_close_timeout,omitempty"`
-	// Maximum time between recorded heartbeats before accepted handoff, initially measured from
-	// worker pickup. Unset or zero disables it; `ActivityOptions.heartbeat_timeout` is not inherited
-	// and applies only after handoff.
+	// Maximum time between recorded heartbeats before handoff, initially measured from worker
+	// pickup. Unset or zero disables this timeout even if `ActivityOptions.heartbeat_timeout` is set.
+	// A positive `start_to_handoff_timeout` also caps this timeout.
 	HeartbeatTimeout *durationpb.Duration `protobuf:"bytes,3,opt,name=heartbeat_timeout,json=heartbeatTimeout,proto3" json:"heartbeat_timeout,omitempty"`
 	// Retry policy for failures and heartbeat or start-to-handoff timeouts before accepted handoff.
 	// Retries increment `PollActivityTaskQueueResponse.handoff_attempt` without incrementing
 	// `PollActivityTaskQueueResponse.attempt`. Exhausting this policy does not fall back to
 	// `ActivityOptions.retry_policy`. If omitted, uses the namespace's default activity retry
 	// policy, independently of `ActivityOptions.retry_policy`.
-	// To change `RetryPolicy.non_retryable_error_types`, replace
-	// `handoff_options.retry_policy` as a whole in the update mask.
 	RetryPolicy   *v11.RetryPolicy `protobuf:"bytes,4,opt,name=retry_policy,json=retryPolicy,proto3" json:"retry_policy,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -242,8 +225,8 @@ type ActivityOptions struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	TaskQueue *v13.TaskQueue         `protobuf:"bytes,1,opt,name=task_queue,json=taskQueue,proto3" json:"task_queue,omitempty"`
 	// Indicates how long the caller is willing to wait for an activity completion. Limits how long
-	// retries will be attempted. Either this or `start_to_close_timeout` must be specified,
-	// unless `ActivityOptions.handoff_options` provides both phase timeouts.
+	// retries will be attempted. Either this timeout or `start_to_close_timeout` must be positive
+	// unless both handoff phase timeouts are positive.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
 	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
@@ -258,19 +241,19 @@ type ActivityOptions struct {
 	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	ScheduleToStartTimeout *durationpb.Duration `protobuf:"bytes,3,opt,name=schedule_to_start_timeout,json=scheduleToStartTimeout,proto3" json:"schedule_to_start_timeout,omitempty"`
 	// Maximum time an activity is allowed to execute after being picked up by a worker. This
-	// timeout is always retryable. Either this or `schedule_to_close_timeout` must be specified,
-	// unless `ActivityOptions.handoff_options` provides both phase timeouts.
-	// When `ActivityOptions.handoff_options` is present, the start-to-close timeout runs from
-	// the first worker pickup of the activity attempt across both phases, handoff retries, backoff, and
-	// queue waits.
+	// timeout is always retryable. Either this timeout or `schedule_to_close_timeout` must be positive
+	// unless both handoff phase timeouts are positive.
+	// With `handoff_options` set, an unset or zero value disables this timeout. A positive
+	// timeout starts at the attempt's first worker pickup and spans both phases, including handoff
+	// retries, backoff, and queue waits. If the activity pauses, the next pickup starts a fresh window.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
 	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	StartToCloseTimeout *durationpb.Duration `protobuf:"bytes,4,opt,name=start_to_close_timeout,json=startToCloseTimeout,proto3" json:"start_to_close_timeout,omitempty"`
 	// Maximum permitted time between successful worker heartbeats.
 	// When `ActivityOptions.handoff_options` is present, the activity heartbeat timeout
-	// applies after handoff, starting at accepted handoff.
-	// Before handoff, use `HandoffOptions.heartbeat_timeout`.
+	// applies after the server accepts handoff. A positive `HandoffOptions.handoff_to_close_timeout`
+	// also caps this timeout. Before handoff, use `HandoffOptions.heartbeat_timeout`.
 	HeartbeatTimeout *durationpb.Duration `protobuf:"bytes,5,opt,name=heartbeat_timeout,json=heartbeatTimeout,proto3" json:"heartbeat_timeout,omitempty"`
 	// The retry policy for the activity. Will never exceed `schedule_to_close_timeout`.
 	// When `ActivityOptions.handoff_options` is present, this policy handles post-handoff failures
@@ -284,7 +267,13 @@ type ActivityOptions struct {
 	// When updated, the time is added to the original `schedule_time`, not to the current time.
 	// If the resulting time is in the past, the task is made available for dispatch immediately.
 	StartDelay *durationpb.Duration `protobuf:"bytes,8,opt,name=start_delay,json=startDelay,proto3" json:"start_delay,omitempty"`
-	// Two-phase timeout and retry settings.
+	// Enables two-phase timeouts and retries when set, including when empty. If unset, reporting
+	// handoff preserves the activity's existing timeouts, retry behavior, and attempt counting.
+	//
+	// Positive `start_to_close_timeout` and `schedule_to_close_timeout` cap both phase
+	// timeouts and both heartbeat timeouts. The server stores and returns the capped
+	// values. Raising a limit leaves the stored timeout at its capped value until
+	// you update the timeout itself.
 	HandoffOptions *HandoffOptions `protobuf:"bytes,9,opt,name=handoff_options,json=handoffOptions,proto3" json:"handoff_options,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
@@ -426,7 +415,7 @@ type ActivityExecutionInfo struct {
 	HeartbeatDetails *v11.Payloads `protobuf:"bytes,12,opt,name=heartbeat_details,json=heartbeatDetails,proto3" json:"heartbeat_details,omitempty"`
 	// Time the last heartbeat was recorded.
 	LastHeartbeatTime *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=last_heartbeat_time,json=lastHeartbeatTime,proto3" json:"last_heartbeat_time,omitempty"`
-	// Time the current attempt started, or the final attempt if the activity has closed; unset while waiting for a retry.
+	// Time the most recent activity task started. Retained while waiting for a retry.
 	LastStartedTime *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=last_started_time,json=lastStartedTime,proto3" json:"last_started_time,omitempty"`
 	// The attempt this activity is currently on. Activity retries increment this count;
 	// handoff retries increment `ActivityExecutionInfo.handoff_attempt` instead.

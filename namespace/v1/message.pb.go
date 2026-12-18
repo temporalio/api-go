@@ -509,8 +509,12 @@ type NamespaceInfo_Capabilities struct {
 	// True if RecordWorkerHeartbeat supports activity binding reports and
 	// automatic rescheduling of activities when their worker's heartbeat lease expires.
 	AutomaticActivityRescheduling bool `protobuf:"varint,20,opt,name=automatic_activity_rescheduling,json=automaticActivityRescheduling,proto3" json:"automatic_activity_rescheduling,omitempty"`
-	unknownFields                 protoimpl.UnknownFields
-	sizeCache                     protoimpl.SizeCache
+	// True if workers can report workflow activity handoff through `RespondActivityTaskHandoff`.
+	WorkflowActivityHandoff bool `protobuf:"varint,21,opt,name=workflow_activity_handoff,json=workflowActivityHandoff,proto3" json:"workflow_activity_handoff,omitempty"`
+	// True if workers can report standalone activity handoff through `RespondActivityTaskHandoff`.
+	StandaloneActivityHandoff bool `protobuf:"varint,22,opt,name=standalone_activity_handoff,json=standaloneActivityHandoff,proto3" json:"standalone_activity_handoff,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *NamespaceInfo_Capabilities) Reset() {
@@ -683,6 +687,20 @@ func (x *NamespaceInfo_Capabilities) GetAutomaticActivityRescheduling() bool {
 	return false
 }
 
+func (x *NamespaceInfo_Capabilities) GetWorkflowActivityHandoff() bool {
+	if x != nil {
+		return x.WorkflowActivityHandoff
+	}
+	return false
+}
+
+func (x *NamespaceInfo_Capabilities) GetStandaloneActivityHandoff() bool {
+	if x != nil {
+		return x.StandaloneActivityHandoff
+	}
+	return false
+}
+
 type NamespaceInfo_Limits struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Maximum size in bytes for payload fields in workflow history events
@@ -754,7 +772,7 @@ var File_temporal_api_namespace_v1_message_proto protoreflect.FileDescriptor
 
 const file_temporal_api_namespace_v1_message_proto_rawDesc = "" +
 	"\n" +
-	"'temporal/api/namespace/v1/message.proto\x12\x19temporal.api.namespace.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a%temporal/api/enums/v1/namespace.proto\"\xd8\x0f\n" +
+	"'temporal/api/namespace/v1/message.proto\x12\x19temporal.api.namespace.v1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a%temporal/api/enums/v1/namespace.proto\"\xd4\x10\n" +
 	"\rNamespaceInfo\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12;\n" +
 	"\x05state\x18\x02 \x01(\x0e2%.temporal.api.enums.v1.NamespaceStateR\x05state\x12 \n" +
@@ -768,8 +786,7 @@ const file_temporal_api_namespace_v1_message_proto_rawDesc = "" +
 	"\x12supports_schedules\x18d \x01(\bR\x11supportsSchedules\x1a7\n" +
 	"\tDataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\x84\n" +
-	"\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\x80\v\n" +
 	"\fCapabilities\x120\n" +
 	"\x14eager_workflow_start\x18\x01 \x01(\bR\x12eagerWorkflowStart\x12\x1f\n" +
 	"\vsync_update\x18\x02 \x01(\bR\n" +
@@ -792,7 +809,9 @@ const file_temporal_api_namespace_v1_message_proto_rawDesc = "" +
 	"%standalone_activity_operator_commands\x18\x11 \x01(\bR\"standaloneActivityOperatorCommands\x12\\\n" +
 	"+standalone_nexus_operation_batch_operations\x18\x12 \x01(\bR'standaloneNexusOperationBatchOperations\x12i\n" +
 	"2standalone_nexus_operation_nexus_handler_callbacks\x18\x13 \x01(\bR-standaloneNexusOperationNexusHandlerCallbacks\x12F\n" +
-	"\x1fautomatic_activity_rescheduling\x18\x14 \x01(\bR\x1dautomaticActivityRescheduling\x1a\xc7\x01\n" +
+	"\x1fautomatic_activity_rescheduling\x18\x14 \x01(\bR\x1dautomaticActivityRescheduling\x12:\n" +
+	"\x19workflow_activity_handoff\x18\x15 \x01(\bR\x17workflowActivityHandoff\x12>\n" +
+	"\x1bstandalone_activity_handoff\x18\x16 \x01(\bR\x19standaloneActivityHandoff\x1a\xc7\x01\n" +
 	"\x06Limits\x121\n" +
 	"\x15blob_size_limit_error\x18\x01 \x01(\x03R\x12blobSizeLimitError\x121\n" +
 	"\x15memo_size_limit_error\x18\x02 \x01(\x03R\x12memoSizeLimitError\x12W\n" +
