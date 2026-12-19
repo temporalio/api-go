@@ -36,6 +36,7 @@ const (
 	WorkflowService_RecordActivityTaskHeartbeat_FullMethodName                  = "/temporal.api.workflowservice.v1.WorkflowService/RecordActivityTaskHeartbeat"
 	WorkflowService_RecordActivityTaskHeartbeatById_FullMethodName              = "/temporal.api.workflowservice.v1.WorkflowService/RecordActivityTaskHeartbeatById"
 	WorkflowService_RespondActivityTaskCompleted_FullMethodName                 = "/temporal.api.workflowservice.v1.WorkflowService/RespondActivityTaskCompleted"
+	WorkflowService_RespondActivityTaskCompletedWithStart_FullMethodName        = "/temporal.api.workflowservice.v1.WorkflowService/RespondActivityTaskCompletedWithStart"
 	WorkflowService_RespondActivityTaskCompletedById_FullMethodName             = "/temporal.api.workflowservice.v1.WorkflowService/RespondActivityTaskCompletedById"
 	WorkflowService_RespondActivityTaskFailed_FullMethodName                    = "/temporal.api.workflowservice.v1.WorkflowService/RespondActivityTaskFailed"
 	WorkflowService_RespondActivityTaskFailedById_FullMethodName                = "/temporal.api.workflowservice.v1.WorkflowService/RespondActivityTaskFailedById"
@@ -290,6 +291,13 @@ type WorkflowServiceClient interface {
 	// and a new workflow task created for the workflow. Fails with `NotFound` if the task token is
 	// no longer valid due to activity timeout, already being completed, or never having existed.
 	RespondActivityTaskCompleted(ctx context.Context, in *RespondActivityTaskCompletedRequest, opts ...grpc.CallOption) (*RespondActivityTaskCompletedResponse, error)
+	// Atomically records an Activity result and the commands produced by the Workflow in response.
+	// FailedPrecondition means neither was committed and the Activity can be completed normally.
+	//
+	// (-- api-linter: core::0136::prepositions=disabled
+	//
+	//	aip.dev/not-precedent: "With" names the atomic operation. --)
+	RespondActivityTaskCompletedWithStart(ctx context.Context, in *RespondActivityTaskCompletedWithStartRequest, opts ...grpc.CallOption) (*RespondActivityTaskCompletedWithStartResponse, error)
 	// See `RespondActivityTaskCompleted`. This version allows clients to record completions by
 	// namespace/workflow id/activity id instead of task token.
 	//
@@ -1053,6 +1061,16 @@ func (c *workflowServiceClient) RespondActivityTaskCompleted(ctx context.Context
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RespondActivityTaskCompletedResponse)
 	err := c.cc.Invoke(ctx, WorkflowService_RespondActivityTaskCompleted_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowServiceClient) RespondActivityTaskCompletedWithStart(ctx context.Context, in *RespondActivityTaskCompletedWithStartRequest, opts ...grpc.CallOption) (*RespondActivityTaskCompletedWithStartResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RespondActivityTaskCompletedWithStartResponse)
+	err := c.cc.Invoke(ctx, WorkflowService_RespondActivityTaskCompletedWithStart_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2265,6 +2283,13 @@ type WorkflowServiceServer interface {
 	// and a new workflow task created for the workflow. Fails with `NotFound` if the task token is
 	// no longer valid due to activity timeout, already being completed, or never having existed.
 	RespondActivityTaskCompleted(context.Context, *RespondActivityTaskCompletedRequest) (*RespondActivityTaskCompletedResponse, error)
+	// Atomically records an Activity result and the commands produced by the Workflow in response.
+	// FailedPrecondition means neither was committed and the Activity can be completed normally.
+	//
+	// (-- api-linter: core::0136::prepositions=disabled
+	//
+	//	aip.dev/not-precedent: "With" names the atomic operation. --)
+	RespondActivityTaskCompletedWithStart(context.Context, *RespondActivityTaskCompletedWithStartRequest) (*RespondActivityTaskCompletedWithStartResponse, error)
 	// See `RespondActivityTaskCompleted`. This version allows clients to record completions by
 	// namespace/workflow id/activity id instead of task token.
 	//
@@ -2922,6 +2947,9 @@ func (UnimplementedWorkflowServiceServer) RecordActivityTaskHeartbeatById(contex
 func (UnimplementedWorkflowServiceServer) RespondActivityTaskCompleted(context.Context, *RespondActivityTaskCompletedRequest) (*RespondActivityTaskCompletedResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RespondActivityTaskCompleted not implemented")
 }
+func (UnimplementedWorkflowServiceServer) RespondActivityTaskCompletedWithStart(context.Context, *RespondActivityTaskCompletedWithStartRequest) (*RespondActivityTaskCompletedWithStartResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RespondActivityTaskCompletedWithStart not implemented")
+}
 func (UnimplementedWorkflowServiceServer) RespondActivityTaskCompletedById(context.Context, *RespondActivityTaskCompletedByIdRequest) (*RespondActivityTaskCompletedByIdResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RespondActivityTaskCompletedById not implemented")
 }
@@ -3545,6 +3573,24 @@ func _WorkflowService_RespondActivityTaskCompleted_Handler(srv interface{}, ctx 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(WorkflowServiceServer).RespondActivityTaskCompleted(ctx, req.(*RespondActivityTaskCompletedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowService_RespondActivityTaskCompletedWithStart_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RespondActivityTaskCompletedWithStartRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowServiceServer).RespondActivityTaskCompletedWithStart(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowService_RespondActivityTaskCompletedWithStart_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowServiceServer).RespondActivityTaskCompletedWithStart(ctx, req.(*RespondActivityTaskCompletedWithStartRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5527,6 +5573,10 @@ var WorkflowService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RespondActivityTaskCompleted",
 			Handler:    _WorkflowService_RespondActivityTaskCompleted_Handler,
+		},
+		{
+			MethodName: "RespondActivityTaskCompletedWithStart",
+			Handler:    _WorkflowService_RespondActivityTaskCompletedWithStart_Handler,
 		},
 		{
 			MethodName: "RespondActivityTaskCompletedById",

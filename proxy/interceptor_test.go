@@ -878,7 +878,15 @@ func TestVisitPayloads_CommandCount(t *testing.T) {
 	//		input - 1
 	//	EventGroupMarkers (Command.event_group_markers) - 1
 	//		label.label - 1
-	// TOTAL : 38
+	//	LocalExecutionActivityScheduledCommandAttributes - 2
+	//		activity input and header - 2
+	//	LocalExecutionActivityCompletedCommandAttributes - 7
+	//		attempt heartbeat details and previous failure - 6
+	//		result - 1
+	//	LocalExecutionActivityFailedCommandAttributes - 11
+	//		attempt heartbeat details and previous failure - 6
+	//		failure - 5
+	// TOTAL : 58
 	var messageType protoreflect.MessageType
 	protoregistry.GlobalTypes.RangeMessages(func(mt protoreflect.MessageType) bool {
 		if string(mt.Descriptor().FullName()) == "temporal.api.command.v1.Command" {
@@ -893,7 +901,7 @@ func TestVisitPayloads_CommandCount(t *testing.T) {
 	populatePayload(&msg, msg, require, &totalCount, &count)
 
 	require.Equal(0, count)
-	require.Equal(38, totalCount)
+	require.Equal(58, totalCount)
 }
 
 func TestVisitPayloads_MapCount(t *testing.T) {
@@ -902,10 +910,13 @@ func TestVisitPayloads_MapCount(t *testing.T) {
 	var messageType protoreflect.MessageType
 	var totalCount, count int
 
-	// 	repeated temporal.api.command.v1.Command commands - 38
+	// 	repeated temporal.api.command.v1.Command commands - 58
 	// 	map<string, temporal.api.query.v1.WorkflowQueryResult> query_results - 6
 	// 	repeated temporal.api.protocol.v1.Message messages - 1
-	// TOTAL - 45
+	// 	repeated LocalExecutionActivityHandoff local_execution_activity_handoffs - 12
+	// 		running attempt heartbeat details and previous failure - 6
+	// 		retry backoff heartbeat details and failure - 6
+	// TOTAL - 77
 	protoregistry.GlobalTypes.RangeMessages(func(mt protoreflect.MessageType) bool {
 		if string(mt.Descriptor().FullName()) == "temporal.api.workflowservice.v1.RespondWorkflowTaskCompletedRequest" {
 			messageType = mt
@@ -920,7 +931,7 @@ func TestVisitPayloads_MapCount(t *testing.T) {
 	populatePayload(&msg1, msg1, require, &totalCount, &count)
 
 	require.Equal(0, count)
-	require.Equal(45, totalCount)
+	require.Equal(77, totalCount)
 }
 
 func TestVisitPayloads_CountWorkflowExecutionsResponse(t *testing.T) {

@@ -708,6 +708,43 @@ func (this *RespondWorkflowTaskCompletedRequest) Equal(that interface{}) bool {
 	return proto.Equal(this, that1)
 }
 
+// Marshal an object of type LocalExecutionActivityHandoff to the protobuf v3 wire format
+func (val *LocalExecutionActivityHandoff) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type LocalExecutionActivityHandoff from the protobuf v3 wire format
+func (val *LocalExecutionActivityHandoff) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *LocalExecutionActivityHandoff) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two LocalExecutionActivityHandoff values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *LocalExecutionActivityHandoff) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *LocalExecutionActivityHandoff
+	switch t := that.(type) {
+	case *LocalExecutionActivityHandoff:
+		that1 = t
+	case LocalExecutionActivityHandoff:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
 // Marshal an object of type RespondWorkflowTaskCompletedResponse to the protobuf v3 wire format
 func (val *RespondWorkflowTaskCompletedResponse) Marshal() ([]byte, error) {
 	return proto.Marshal(val)
@@ -885,6 +922,43 @@ func (this *PollActivityTaskQueueResponse) Equal(that interface{}) bool {
 	case *PollActivityTaskQueueResponse:
 		that1 = t
 	case PollActivityTaskQueueResponse:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type ActivityWorkflowContinuation to the protobuf v3 wire format
+func (val *ActivityWorkflowContinuation) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type ActivityWorkflowContinuation from the protobuf v3 wire format
+func (val *ActivityWorkflowContinuation) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *ActivityWorkflowContinuation) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two ActivityWorkflowContinuation values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *ActivityWorkflowContinuation) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *ActivityWorkflowContinuation
+	switch t := that.(type) {
+	case *ActivityWorkflowContinuation:
+		that1 = t
+	case ActivityWorkflowContinuation:
 		that1 = &t
 	default:
 		return false
@@ -1107,6 +1181,80 @@ func (this *RespondActivityTaskCompletedResponse) Equal(that interface{}) bool {
 	case *RespondActivityTaskCompletedResponse:
 		that1 = t
 	case RespondActivityTaskCompletedResponse:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type RespondActivityTaskCompletedWithStartRequest to the protobuf v3 wire format
+func (val *RespondActivityTaskCompletedWithStartRequest) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type RespondActivityTaskCompletedWithStartRequest from the protobuf v3 wire format
+func (val *RespondActivityTaskCompletedWithStartRequest) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *RespondActivityTaskCompletedWithStartRequest) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two RespondActivityTaskCompletedWithStartRequest values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *RespondActivityTaskCompletedWithStartRequest) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *RespondActivityTaskCompletedWithStartRequest
+	switch t := that.(type) {
+	case *RespondActivityTaskCompletedWithStartRequest:
+		that1 = t
+	case RespondActivityTaskCompletedWithStartRequest:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type RespondActivityTaskCompletedWithStartResponse to the protobuf v3 wire format
+func (val *RespondActivityTaskCompletedWithStartResponse) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type RespondActivityTaskCompletedWithStartResponse from the protobuf v3 wire format
+func (val *RespondActivityTaskCompletedWithStartResponse) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *RespondActivityTaskCompletedWithStartResponse) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two RespondActivityTaskCompletedWithStartResponse values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *RespondActivityTaskCompletedWithStartResponse) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *RespondActivityTaskCompletedWithStartResponse
+	switch t := that.(type) {
+	case *RespondActivityTaskCompletedWithStartResponse:
+		that1 = t
+	case RespondActivityTaskCompletedWithStartResponse:
 		that1 = &t
 	default:
 		return false

@@ -360,6 +360,10 @@ func (s *workflowServiceProxyServer) RespondActivityTaskCompletedById(ctx contex
 	return s.client.RespondActivityTaskCompletedById(s.reqCtx(ctx), in0)
 }
 
+func (s *workflowServiceProxyServer) RespondActivityTaskCompletedWithStart(ctx context.Context, in0 *workflowservice.RespondActivityTaskCompletedWithStartRequest) (*workflowservice.RespondActivityTaskCompletedWithStartResponse, error) {
+	return s.client.RespondActivityTaskCompletedWithStart(s.reqCtx(ctx), in0)
+}
+
 func (s *workflowServiceProxyServer) RespondActivityTaskFailed(ctx context.Context, in0 *workflowservice.RespondActivityTaskFailedRequest) (*workflowservice.RespondActivityTaskFailedResponse, error) {
 	return s.client.RespondActivityTaskFailed(s.reqCtx(ctx), in0)
 }

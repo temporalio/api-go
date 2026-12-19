@@ -1072,8 +1072,12 @@ type WorkflowTaskStartedEventAttributes struct {
 	//
 	// Deprecated: Marked as deprecated in temporal/api/history/v1/message.proto.
 	BuildIdRedirectCounter int64 `protobuf:"varint,7,opt,name=build_id_redirect_counter,json=buildIdRedirectCounter,proto3" json:"build_id_redirect_counter,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// The local execution offer recorded at the start of this Workflow Task attempt.
+	// Used by the server to restore the offer when it rebuilds mutable state from history.
+	// Workers read the offer from PollWorkflowTaskQueueResponse, not from history.
+	LocalTimersAndActivities bool `protobuf:"varint,11,opt,name=local_timers_and_activities,json=localTimersAndActivities,proto3" json:"local_timers_and_activities,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *WorkflowTaskStartedEventAttributes) Reset() {
@@ -1169,6 +1173,13 @@ func (x *WorkflowTaskStartedEventAttributes) GetBuildIdRedirectCounter() int64 {
 		return x.BuildIdRedirectCounter
 	}
 	return 0
+}
+
+func (x *WorkflowTaskStartedEventAttributes) GetLocalTimersAndActivities() bool {
+	if x != nil {
+		return x.LocalTimersAndActivities
+	}
+	return false
 }
 
 type WorkflowTaskCompletedEventAttributes struct {
@@ -7142,7 +7153,7 @@ const file_temporal_api_history_v1_message_proto_rawDesc = "" +
 	"\n" +
 	"task_queue\x18\x01 \x01(\v2$.temporal.api.taskqueue.v1.TaskQueueR\ttaskQueue\x12N\n" +
 	"\x16start_to_close_timeout\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x13startToCloseTimeout\x12\x18\n" +
-	"\aattempt\x18\x03 \x01(\x05R\aattempt\"\xd9\x04\n" +
+	"\aattempt\x18\x03 \x01(\x05R\aattempt\"\x98\x05\n" +
 	"\"WorkflowTaskStartedEventAttributes\x12,\n" +
 	"\x12scheduled_event_id\x18\x01 \x01(\x03R\x10scheduledEventId\x12\x1a\n" +
 	"\bidentity\x18\x02 \x01(\tR\bidentity\x12\x1d\n" +
@@ -7153,7 +7164,8 @@ const file_temporal_api_history_v1_message_proto_rawDesc = "" +
 	"(target_worker_deployment_version_changed\x18\t \x01(\bR$targetWorkerDeploymentVersionChanged\x12,\n" +
 	"\x12history_size_bytes\x18\x05 \x01(\x03R\x10historySizeBytes\x12U\n" +
 	"\x0eworker_version\x18\x06 \x01(\v2*.temporal.api.common.v1.WorkerVersionStampB\x02\x18\x01R\rworkerVersion\x12=\n" +
-	"\x19build_id_redirect_counter\x18\a \x01(\x03B\x02\x18\x01R\x16buildIdRedirectCounter\"\xce\x06\n" +
+	"\x19build_id_redirect_counter\x18\a \x01(\x03B\x02\x18\x01R\x16buildIdRedirectCounter\x12=\n" +
+	"\x1blocal_timers_and_activities\x18\v \x01(\bR\x18localTimersAndActivities\"\xce\x06\n" +
 	"$WorkflowTaskCompletedEventAttributes\x12,\n" +
 	"\x12scheduled_event_id\x18\x01 \x01(\x03R\x10scheduledEventId\x12(\n" +
 	"\x10started_event_id\x18\x02 \x01(\x03R\x0estartedEventId\x12\x1a\n" +
