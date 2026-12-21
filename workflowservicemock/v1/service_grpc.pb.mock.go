@@ -1696,6 +1696,26 @@ func (mr *MockWorkflowServiceClientMockRecorder) RespondActivityTaskCompletedByI
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RespondActivityTaskCompletedById", reflect.TypeOf((*MockWorkflowServiceClient)(nil).RespondActivityTaskCompletedById), varargs...)
 }
 
+// RespondActivityTaskCompletedWithStart mocks base method.
+func (m *MockWorkflowServiceClient) RespondActivityTaskCompletedWithStart(ctx context.Context, in *workflowservice.RespondActivityTaskCompletedWithStartRequest, opts ...grpc.CallOption) (*workflowservice.RespondActivityTaskCompletedWithStartResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "RespondActivityTaskCompletedWithStart", varargs...)
+	ret0, _ := ret[0].(*workflowservice.RespondActivityTaskCompletedWithStartResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// RespondActivityTaskCompletedWithStart indicates an expected call of RespondActivityTaskCompletedWithStart.
+func (mr *MockWorkflowServiceClientMockRecorder) RespondActivityTaskCompletedWithStart(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RespondActivityTaskCompletedWithStart", reflect.TypeOf((*MockWorkflowServiceClient)(nil).RespondActivityTaskCompletedWithStart), varargs...)
+}
+
 // RespondActivityTaskFailed mocks base method.
 func (m *MockWorkflowServiceClient) RespondActivityTaskFailed(ctx context.Context, in *workflowservice.RespondActivityTaskFailedRequest, opts ...grpc.CallOption) (*workflowservice.RespondActivityTaskFailedResponse, error) {
 	m.ctrl.T.Helper()
@@ -3765,6 +3785,21 @@ func (m *MockWorkflowServiceServer) RespondActivityTaskCompletedById(arg0 contex
 func (mr *MockWorkflowServiceServerMockRecorder) RespondActivityTaskCompletedById(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RespondActivityTaskCompletedById", reflect.TypeOf((*MockWorkflowServiceServer)(nil).RespondActivityTaskCompletedById), arg0, arg1)
+}
+
+// RespondActivityTaskCompletedWithStart mocks base method.
+func (m *MockWorkflowServiceServer) RespondActivityTaskCompletedWithStart(arg0 context.Context, arg1 *workflowservice.RespondActivityTaskCompletedWithStartRequest) (*workflowservice.RespondActivityTaskCompletedWithStartResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "RespondActivityTaskCompletedWithStart", arg0, arg1)
+	ret0, _ := ret[0].(*workflowservice.RespondActivityTaskCompletedWithStartResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// RespondActivityTaskCompletedWithStart indicates an expected call of RespondActivityTaskCompletedWithStart.
+func (mr *MockWorkflowServiceServerMockRecorder) RespondActivityTaskCompletedWithStart(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RespondActivityTaskCompletedWithStart", reflect.TypeOf((*MockWorkflowServiceServer)(nil).RespondActivityTaskCompletedWithStart), arg0, arg1)
 }
 
 // RespondActivityTaskFailed mocks base method.

@@ -1099,9 +1099,13 @@ type WorkflowTaskStartedEventAttributes struct {
 	// example on reset). Nil when the workflow is not bound to a worker.
 	// Used internally by the server; SDKs should not read or interpret this field.
 	// EXPERIMENTAL. Subject to redesign or removal.
-	SessionInfo   *v17.SessionInfo `protobuf:"bytes,10,opt,name=session_info,json=sessionInfo,proto3" json:"session_info,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	SessionInfo *v17.SessionInfo `protobuf:"bytes,10,opt,name=session_info,json=sessionInfo,proto3" json:"session_info,omitempty"`
+	// The local execution offer recorded at the start of this Workflow Task attempt.
+	// Used by the server to restore the offer when it rebuilds mutable state from history.
+	// Workers read the offer from PollWorkflowTaskQueueResponse, not from history.
+	LocalTimersAndActivities bool `protobuf:"varint,11,opt,name=local_timers_and_activities,json=localTimersAndActivities,proto3" json:"local_timers_and_activities,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *WorkflowTaskStartedEventAttributes) Reset() {
@@ -1204,6 +1208,13 @@ func (x *WorkflowTaskStartedEventAttributes) GetSessionInfo() *v17.SessionInfo {
 		return x.SessionInfo
 	}
 	return nil
+}
+
+func (x *WorkflowTaskStartedEventAttributes) GetLocalTimersAndActivities() bool {
+	if x != nil {
+		return x.LocalTimersAndActivities
+	}
+	return false
 }
 
 type WorkflowTaskCompletedEventAttributes struct {
@@ -7194,7 +7205,7 @@ const file_temporal_api_history_v1_message_proto_rawDesc = "" +
 	"\n" +
 	"task_queue\x18\x01 \x01(\v2$.temporal.api.taskqueue.v1.TaskQueueR\ttaskQueue\x12N\n" +
 	"\x16start_to_close_timeout\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x13startToCloseTimeout\x12\x18\n" +
-	"\aattempt\x18\x03 \x01(\x05R\aattempt\"\xa2\x05\n" +
+	"\aattempt\x18\x03 \x01(\x05R\aattempt\"\xe1\x05\n" +
 	"\"WorkflowTaskStartedEventAttributes\x12,\n" +
 	"\x12scheduled_event_id\x18\x01 \x01(\x03R\x10scheduledEventId\x12\x1a\n" +
 	"\bidentity\x18\x02 \x01(\tR\bidentity\x12\x1d\n" +
@@ -7207,7 +7218,8 @@ const file_temporal_api_history_v1_message_proto_rawDesc = "" +
 	"\x0eworker_version\x18\x06 \x01(\v2*.temporal.api.common.v1.WorkerVersionStampB\x02\x18\x01R\rworkerVersion\x12=\n" +
 	"\x19build_id_redirect_counter\x18\a \x01(\x03B\x02\x18\x01R\x16buildIdRedirectCounter\x12G\n" +
 	"\fsession_info\x18\n" +
-	" \x01(\v2$.temporal.api.session.v1.SessionInfoR\vsessionInfo\"\xce\x06\n" +
+	" \x01(\v2$.temporal.api.session.v1.SessionInfoR\vsessionInfo\x12=\n" +
+	"\x1blocal_timers_and_activities\x18\v \x01(\bR\x18localTimersAndActivities\"\xce\x06\n" +
 	"$WorkflowTaskCompletedEventAttributes\x12,\n" +
 	"\x12scheduled_event_id\x18\x01 \x01(\x03R\x10scheduledEventId\x12(\n" +
 	"\x10started_event_id\x18\x02 \x01(\x03R\x0estartedEventId\x12\x1a\n" +
