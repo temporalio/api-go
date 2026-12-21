@@ -4,6 +4,8 @@ import (
 	"fmt"
 
 	"go.temporal.io/api/common/v1"
+	// Register ExecuteCommandsRequest for system-payload decoding.
+	_ "go.temporal.io/api/nexusservices/workerservice/v1"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/reflect/protoregistry"

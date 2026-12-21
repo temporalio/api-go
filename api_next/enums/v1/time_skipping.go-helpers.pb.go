@@ -7,10 +7,11 @@ import (
 
 var (
 	FastForwardPollingResult_shorthandValue = map[string]int32{
-		"Unspecified":          0,
-		"PollTimeout":          1,
-		"FastForwardCompleted": 2,
-		"FastForwardFailed":    3,
+		"Unspecified":           0,
+		"PollTimeout":           1,
+		"FastForwardCompleted":  2,
+		"FastForwardFailed":     3,
+		"FastForwardIncomplete": 4,
 	}
 )
 

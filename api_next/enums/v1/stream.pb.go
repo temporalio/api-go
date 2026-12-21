@@ -31,7 +31,7 @@ const (
 	STREAM_ID_CONFLICT_POLICY_UNSPECIFIED StreamIdConflictPolicy = 0
 	// The create fails with `ALREADY_EXISTS`.
 	STREAM_ID_CONFLICT_POLICY_FAIL StreamIdConflictPolicy = 1
-	// The create returns the existing Stream without changing its expiry.
+	// The create returns `created` false for the existing Stream.
 	STREAM_ID_CONFLICT_POLICY_USE_EXISTING StreamIdConflictPolicy = 2
 )
 
@@ -94,7 +94,7 @@ const (
 	STREAM_ERROR_REASON_UNSPECIFIED StreamErrorReason = 0
 	// The Stream was never created (`NOT_FOUND`).
 	STREAM_ERROR_REASON_NOT_FOUND StreamErrorReason = 1
-	// Retention has passed since create or the last append of a new batch (`NOT_FOUND`).
+	// The Store's retention policy removed the Records (`NOT_FOUND`).
 	STREAM_ERROR_REASON_EXPIRED StreamErrorReason = 2
 	// A later attempt of this Producer has written, and fencing is enabled (`FAILED_PRECONDITION`).
 	STREAM_ERROR_REASON_FENCED StreamErrorReason = 3
