@@ -93,9 +93,14 @@ go-grpc: clean .go-helpers-installed $(PROTO_OUT)
 
 API_NEXT_OUT := api_next
 
-API_NEXT_SNAPSHOT_EXCLUDES := --exclude=.git --exclude=$(API_NEXT_OUT) --exclude=proto \
-	--exclude=.gobincache --exclude=.go-helpers-installed --exclude=descriptor_set.pb \
-	--exclude=cmd/protoc-gen-go-helpers/testprotos
+API_NEXT_SNAPSHOT_EXCLUDES := \
+	--exclude=/.git --exclude=/$(API_NEXT_OUT) --exclude=/proto \
+	--exclude=/.gobincache --exclude=/.go-helpers-installed --exclude=/descriptor_set.pb \
+	--exclude=/.github --exclude=/.gitattributes --exclude=/.gitignore --exclude=/.gitmodules \
+	--exclude=/Makefile --exclude=/README.md --exclude=/build \
+	--exclude=/systemnexus --exclude=/nexusannotations \
+	--exclude=/cmd/README.md --exclude=/cmd/encode-openapi-spec --exclude=/cmd/mockgen-fix \
+	--exclude=/cmd/protoc-gen-go-helpers/testdata --exclude=/cmd/protoc-gen-go-helpers/testprotos
 
 .PHONY: api-next
 api-next: .go-helpers-installed mockgen-install

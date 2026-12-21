@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -15,11 +16,70 @@ import (
 
 const draftPrefix = "temporal.api.protometa.v1."
 
+type excludedChannel struct {
+	name   string
+	reason string
+}
+
+// excludedPackagePrefixes lists protobuf package prefixes (including trailing
+// dot) whose messages traverse channels excluded from unary gRPC
+// DraftFieldsInterceptor omission. Any draft field or draft message reachable
+// from these packages would bypass omission and leak across the wire.
+var excludedPackagePrefixes = []excludedChannel{
+	{
+		name:   "temporal.api.errordetails.v1.",
+		reason: "travels through gRPC status details, which are excluded from unary payload draft omission",
+	},
+	{
+		name:   "temporal.api.nexus.v1.",
+		reason: "Nexus protocol package whose messages cross direct Nexus HTTP handlers (bypassing the gRPC DraftFieldsInterceptor); banning the package prefix prevents new top-level nexus.v1 messages from silently leaking over HTTP",
+	},
+}
+
+// excludedMessageRoots lists specific protobuf message full names that cross
+// channels excluded from unary gRPC DraftFieldsInterceptor omission (matching
+// the exact message and any message lexically nested inside it).
+var excludedMessageRoots = []excludedChannel{
+	{
+		name:   "temporal.api.common.v1.Link",
+		reason: "converted directly to/from HTTP Link headers across inbound and outbound Nexus HTTP boundaries (start, cancel, completion, and outbound callbacks)",
+	},
+	{
+		name:   "temporal.api.common.v1.Payload",
+		reason: "serialized/deserialized directly via commonnexus.PayloadSerializer on Nexus HTTP boundaries (also transitively reachable from errordetails.v1, listed explicitly so the Nexus boundary contract is self-documenting)",
+	},
+	{
+		name:   "temporal.api.failure.v1.Failure",
+		reason: "serialized/deserialized directly via protojson inside Nexus HTTP failure details (also transitively reachable from errordetails.v1, listed explicitly so the Nexus boundary contract is self-documenting)",
+	},
+}
+
+func excludedChannelReason(name protoreflect.FullName) (string, bool) {
+	fullName := string(name)
+	for _, ch := range excludedPackagePrefixes {
+		if strings.HasPrefix(fullName, ch.name) {
+			return ch.reason, true
+		}
+	}
+	for _, ch := range excludedMessageRoots {
+		if fullName == ch.name || strings.HasPrefix(fullName, ch.name+".") {
+			return ch.reason, true
+		}
+	}
+	return "", false
+}
+
+var draftMethodCoveredServices = map[protoreflect.FullName]bool{
+	"temporal.api.workflowservice.v1.WorkflowService": true,
+	"temporal.api.operatorservice.v1.OperatorService": true,
+}
+
 // The typed traversal and direct clears adapt the SaaS protoc-gen-go-codegen
 // sanitizer emitter, without its version policy, Merge, or private dependencies.
 type omissionPlan struct {
 	features        map[protoreflect.FullName]string
 	messageFeatures map[protoreflect.FullName]string
+	methodFeatures  map[protoreflect.FullName]string
 	affected        map[protoreflect.FullName]bool
 	messages        []*protogen.Message
 }
@@ -123,8 +183,10 @@ func draftPlan(gen *protogen.Plugin) (*omissionPlan, error) {
 		return nil, fmt.Errorf("draft_omission requires the temporal.api.protometa.v1.draft field option schema")
 	}
 	p := &omissionPlan{
-		features: map[protoreflect.FullName]string{}, messageFeatures: map[protoreflect.FullName]string{},
-		affected: map[protoreflect.FullName]bool{},
+		features:        map[protoreflect.FullName]string{},
+		messageFeatures: map[protoreflect.FullName]string{},
+		methodFeatures:  map[protoreflect.FullName]string{},
+		affected:        map[protoreflect.FullName]bool{},
 	}
 	validate := func(d protoreflect.Descriptor) error {
 		options := d.Options()
@@ -152,15 +214,19 @@ func draftPlan(gen *protogen.Plugin) (*omissionPlan, error) {
 				}
 				f, isField := d.(protoreflect.FieldDescriptor)
 				_, isMessage := d.(protoreflect.MessageDescriptor)
-				if !(option == "draft" && isField && !f.IsExtension()) && !(option == "draft_message" && isMessage) {
+				_, isMethod := d.(protoreflect.MethodDescriptor)
+				if !(option == "draft" && isField && !f.IsExtension()) && !(option == "draft_message" && isMessage) && !(option == "draft_method" && isMethod) {
 					return fmt.Errorf("%s: unsupported draft annotation on %s", d.FullName(), annotationPlacement(d))
 				}
 				if value == "" || strings.ContainsFunc(value, unicode.IsSpace) {
 					return fmt.Errorf("%s: draft feature must be nonempty and contain no whitespace", d.FullName())
 				}
-				if isMessage {
+				switch {
+				case isMessage:
 					p.messageFeatures[d.FullName()] = value
-				} else {
+				case isMethod:
+					p.methodFeatures[d.FullName()] = value
+				default:
 					p.features[d.FullName()] = value
 				}
 			}
@@ -222,11 +288,41 @@ func draftPlan(gen *protogen.Plugin) (*omissionPlan, error) {
 			}
 		}
 	}
+	sortedNames := make([]protoreflect.FullName, 0, len(p.messages))
+	for _, m := range p.messages {
+		sortedNames = append(sortedNames, m.Desc.FullName())
+	}
+	slices.Sort(sortedNames)
+	for _, name := range sortedNames {
+		if !p.affected[name] {
+			continue
+		}
+		if reason, excluded := excludedChannelReason(name); excluded {
+			return nil, fmt.Errorf("%s: draft annotations are not allowed on excluded channel message: %s", name, reason)
+		}
+	}
 	for _, file := range gen.Files {
 		for _, service := range file.Services {
 			for _, method := range service.Methods {
-				if len(p.typeFeatures(method.Input.Desc)) > 0 || len(p.typeFeatures(method.Output.Desc)) > 0 {
-					return nil, fmt.Errorf("%s: RPC references draft type", method.Desc.FullName())
+				methodFeature, isDraftMethod := p.methodFeatures[method.Desc.FullName()]
+				if isDraftMethod {
+					if method.Desc.IsStreamingClient() || method.Desc.IsStreamingServer() {
+						return nil, fmt.Errorf("%s: draft_method is not supported on streaming RPC", method.Desc.FullName())
+					}
+					if strings.HasPrefix(string(service.Desc.FullName()), "temporal.api.") && !draftMethodCoveredServices[service.Desc.FullName()] {
+						return nil, fmt.Errorf("%s: draft_method is not supported on service %s", method.Desc.FullName(), service.Desc.FullName())
+					}
+					for _, desc := range []protoreflect.Descriptor{method.Input.Desc, method.Output.Desc} {
+						for _, tf := range p.typeFeatures(desc) {
+							if tf != methodFeature {
+								return nil, fmt.Errorf("%s: draft_method feature %q does not match draft type %s feature %q", method.Desc.FullName(), methodFeature, desc.FullName(), tf)
+							}
+						}
+					}
+				} else {
+					if len(p.typeFeatures(method.Input.Desc)) > 0 || len(p.typeFeatures(method.Output.Desc)) > 0 {
+						return nil, fmt.Errorf("%s: RPC references draft type", method.Desc.FullName())
+					}
 				}
 			}
 		}

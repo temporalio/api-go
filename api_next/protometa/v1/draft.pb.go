@@ -40,30 +40,6 @@ var file_temporal_api_next_protometa_v1_draft_proto_extTypes = []protoimpl.Exten
 		Filename:      "temporal/api_next/protometa/v1/draft.proto",
 	},
 	{
-		ExtendedType:  (*descriptorpb.EnumOptions)(nil),
-		ExtensionType: (*string)(nil),
-		Field:         98008,
-		Name:          "temporal.api.protometa.v1.draft_enum",
-		Tag:           "bytes,98008,opt,name=draft_enum",
-		Filename:      "temporal/api_next/protometa/v1/draft.proto",
-	},
-	{
-		ExtendedType:  (*descriptorpb.EnumValueOptions)(nil),
-		ExtensionType: (*string)(nil),
-		Field:         98008,
-		Name:          "temporal.api.protometa.v1.draft_enum_value",
-		Tag:           "bytes,98008,opt,name=draft_enum_value",
-		Filename:      "temporal/api_next/protometa/v1/draft.proto",
-	},
-	{
-		ExtendedType:  (*descriptorpb.ServiceOptions)(nil),
-		ExtensionType: (*string)(nil),
-		Field:         98008,
-		Name:          "temporal.api.protometa.v1.draft_service",
-		Tag:           "bytes,98008,opt,name=draft_service",
-		Filename:      "temporal/api_next/protometa/v1/draft.proto",
-	},
-	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
 		ExtensionType: (*string)(nil),
 		Field:         98008,
@@ -85,28 +61,10 @@ var (
 	E_DraftMessage = &file_temporal_api_next_protometa_v1_draft_proto_extTypes[1]
 )
 
-// Extension fields to descriptorpb.EnumOptions.
-var (
-	// optional string draft_enum = 98008;
-	E_DraftEnum = &file_temporal_api_next_protometa_v1_draft_proto_extTypes[2]
-)
-
-// Extension fields to descriptorpb.EnumValueOptions.
-var (
-	// optional string draft_enum_value = 98008;
-	E_DraftEnumValue = &file_temporal_api_next_protometa_v1_draft_proto_extTypes[3]
-)
-
-// Extension fields to descriptorpb.ServiceOptions.
-var (
-	// optional string draft_service = 98008;
-	E_DraftService = &file_temporal_api_next_protometa_v1_draft_proto_extTypes[4]
-)
-
 // Extension fields to descriptorpb.MethodOptions.
 var (
 	// optional string draft_method = 98008;
-	E_DraftMethod = &file_temporal_api_next_protometa_v1_draft_proto_extTypes[5]
+	E_DraftMethod = &file_temporal_api_next_protometa_v1_draft_proto_extTypes[2]
 )
 
 var File_temporal_api_next_protometa_v1_draft_proto protoreflect.FileDescriptor
@@ -115,34 +73,24 @@ const file_temporal_api_next_protometa_v1_draft_proto_rawDesc = "" +
 	"\n" +
 	"*temporal/api_next/protometa/v1/draft.proto\x12\x19temporal.api.protometa.v1\x1a google/protobuf/descriptor.proto:5\n" +
 	"\x05draft\x12\x1d.google.protobuf.FieldOptions\x18\xd8\xfd\x05 \x01(\tR\x05draft:F\n" +
-	"\rdraft_message\x12\x1f.google.protobuf.MessageOptions\x18\xd8\xfd\x05 \x01(\tR\fdraftMessage:=\n" +
-	"\n" +
-	"draft_enum\x12\x1c.google.protobuf.EnumOptions\x18\xd8\xfd\x05 \x01(\tR\tdraftEnum:M\n" +
-	"\x10draft_enum_value\x12!.google.protobuf.EnumValueOptions\x18\xd8\xfd\x05 \x01(\tR\x0edraftEnumValue:F\n" +
-	"\rdraft_service\x12\x1f.google.protobuf.ServiceOptions\x18\xd8\xfd\x05 \x01(\tR\fdraftService:C\n" +
+	"\rdraft_message\x12\x1f.google.protobuf.MessageOptions\x18\xd8\xfd\x05 \x01(\tR\fdraftMessage:C\n" +
 	"\fdraft_method\x12\x1e.google.protobuf.MethodOptions\x18\xd8\xfd\x05 \x01(\tR\vdraftMethodB\x96\x01\n" +
 	"\x1cio.temporal.api.protometa.v1B\n" +
 	"DraftProtoP\x01Z)go.temporal.io/api/protometa/v1;protometa\xaa\x02\x1bTemporalio.Api.Protometa.V1\xea\x02\x1eTemporalio::Api::Protometa::V1b\x06proto3"
 
 var file_temporal_api_next_protometa_v1_draft_proto_goTypes = []any{
-	(*descriptorpb.FieldOptions)(nil),     // 0: google.protobuf.FieldOptions
-	(*descriptorpb.MessageOptions)(nil),   // 1: google.protobuf.MessageOptions
-	(*descriptorpb.EnumOptions)(nil),      // 2: google.protobuf.EnumOptions
-	(*descriptorpb.EnumValueOptions)(nil), // 3: google.protobuf.EnumValueOptions
-	(*descriptorpb.ServiceOptions)(nil),   // 4: google.protobuf.ServiceOptions
-	(*descriptorpb.MethodOptions)(nil),    // 5: google.protobuf.MethodOptions
+	(*descriptorpb.FieldOptions)(nil),   // 0: google.protobuf.FieldOptions
+	(*descriptorpb.MessageOptions)(nil), // 1: google.protobuf.MessageOptions
+	(*descriptorpb.MethodOptions)(nil),  // 2: google.protobuf.MethodOptions
 }
 var file_temporal_api_next_protometa_v1_draft_proto_depIdxs = []int32{
 	0, // 0: temporal.api.protometa.v1.draft:extendee -> google.protobuf.FieldOptions
 	1, // 1: temporal.api.protometa.v1.draft_message:extendee -> google.protobuf.MessageOptions
-	2, // 2: temporal.api.protometa.v1.draft_enum:extendee -> google.protobuf.EnumOptions
-	3, // 3: temporal.api.protometa.v1.draft_enum_value:extendee -> google.protobuf.EnumValueOptions
-	4, // 4: temporal.api.protometa.v1.draft_service:extendee -> google.protobuf.ServiceOptions
-	5, // 5: temporal.api.protometa.v1.draft_method:extendee -> google.protobuf.MethodOptions
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	0, // [0:6] is the sub-list for extension extendee
+	2, // 2: temporal.api.protometa.v1.draft_method:extendee -> google.protobuf.MethodOptions
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	0, // [0:3] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
 }
 
@@ -158,7 +106,7 @@ func file_temporal_api_next_protometa_v1_draft_proto_init() {
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_temporal_api_next_protometa_v1_draft_proto_rawDesc), len(file_temporal_api_next_protometa_v1_draft_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   0,
-			NumExtensions: 6,
+			NumExtensions: 3,
 			NumServices:   0,
 		},
 		GoTypes:           file_temporal_api_next_protometa_v1_draft_proto_goTypes,
