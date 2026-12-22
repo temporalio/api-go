@@ -1,7 +1,7 @@
-version: 0.39.0
+version: 0.42.0
 
 sources:
-  canon: github.com/temporalio/canon@v1.14.0#h1:iVhXo3TqmRP8CwS1Ins9lAS27JzOPQdl8FLy+Qhqvxo=
+  canon: github.com/temporalio/canon@v1.16.0#h1:ie1o78IDhSZs3bue9Nu9VfLKo6O5/mQBmrAGgOK7DbA=
 
 extends:
   - canon/default-go
@@ -17,6 +17,10 @@ linters:
         settings:
           disable-all: true # onelint:override
           enable: [atomic, bools, buildtag, directive, errorsas, ifaceassert, nilfunc, printf, stdversion, stringintconv, tests]
+      parallelsuitelint/.:
+        analyzers:
+          # This repository does not use go.temporal.io/testx.
+          parallelsuitelint: false
 
 formatters:
   canon/yamlfmt: false
