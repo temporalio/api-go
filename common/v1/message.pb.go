@@ -1222,7 +1222,10 @@ type Principal struct {
 	// Low-cardinality category of the principal (e.g., "jwt", "users").
 	Type string `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
 	// Identifier within that category (e.g., sub JWT claim, email address).
-	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Opaque authorization attributes, set by the server's authorizer (e.g., a Temporal Cloud identity's stable ID).
+	// Must not hold any sensitive data as Principal may be persisted in history.
+	AuthContext   []byte `protobuf:"bytes,3,opt,name=auth_context,json=authContext,proto3" json:"auth_context,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1269,6 +1272,13 @@ func (x *Principal) GetName() string {
 		return x.Name
 	}
 	return ""
+}
+
+func (x *Principal) GetAuthContext() []byte {
+	if x != nil {
+		return x.AuthContext
+	}
+	return nil
 }
 
 // ResolvedPrincipal is a principal returned to an API caller.
@@ -2948,10 +2958,11 @@ const file_temporal_api_common_v1_message_proto_rawDesc = "" +
 	"\x0ecomponent_path\x18\x03 \x03(\tR\rcomponentPath\x12\x1d\n" +
 	"\n" +
 	"request_id\x18\x04 \x01(\tR\trequestIdB\t\n" +
-	"\avariant\"3\n" +
+	"\avariant\"V\n" +
 	"\tPrincipal\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"T\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12!\n" +
+	"\fauth_context\x18\x03 \x01(\fR\vauthContext\"T\n" +
 	"\x11ResolvedPrincipal\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12+\n" +
 	"\x12name_at_write_time\x18\x02 \x01(\tR\x0fnameAtWriteTime\"y\n" +
