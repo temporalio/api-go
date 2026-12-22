@@ -20,9 +20,9 @@ must be updated manually.
 
 ## Lint and format
 
-Run `mise install` with access to onelint, then use `mise exec -- make lint` to check Go code
-or `mise exec -- make fmt` to format it. Proto regeneration uses the pinned `goimports` tool
-from `build/go.mod` to format generated Go files.
+Onelint is internal until it is published. If you have access to the onelint repository, run
+`mise install`, then use `make lint` to check Go code or `make fmt` to format it. Proto
+regeneration uses the pinned `goimports` tool from `build/go.mod` to format generated Go files.
 
 ## License
 

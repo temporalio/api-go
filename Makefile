@@ -20,7 +20,7 @@ GOBIN := $(if $(shell go env GOBIN),$(shell go env GOBIN),$(GOPATH)/bin)
 PATH := $(GOBIN):$(PATH)
 
 COLOR := "\e[1;36m%s\e[0m\n"
-ONELINT ?= onelint
+ONELINT ?= "$$(mise which onelint)"
 
 PINNED_DEPENDENCIES := \
 
