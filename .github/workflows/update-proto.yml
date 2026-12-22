@@ -50,7 +50,7 @@ jobs:
           go-version-file: 'go.mod'
           check-latest: true
 
-      - uses: $/.github/actions/setup-protoc
+      - uses: ./.github/actions/setup-protoc
 
       # Needed for pnpm
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0

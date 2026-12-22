@@ -18,26 +18,46 @@ jobs:
       - uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
         with:
           go-version-file: go.mod
-      - name: Check
+      - name: Install codegen plugins
+        run: make go-plugins-install mockgen-install goimports-install
+      - name: Check untagged draft isolation and build-tag parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          go list -f '{{range .GoFiles}}{{printf "%s/%s\n" $.ImportPath .}}{{end}}' ./... > "$tmp/untagged.files"
+          awk '
+            /^go\.temporal\.io\/api\/cmd\/protoc-gen-go-helpers\/testprotos\// { next }
+            /(\.draft\.pb\.go|_draft(\.[^\/]+)?\.go|protometa\/v1\/draft\.pb\.go)$/ { print }
+          ' "$tmp/untagged.files" > "$tmp/draft.files"
+          if [ -s "$tmp/draft.files" ]; then
+            echo "Draft files included in untagged build:"
+            cat "$tmp/draft.files"
+            exit 1
+          fi
+          go list ./... | sort > "$tmp/untagged.packages"
+          go list -tags temporal_draft_unstable ./... | sort > "$tmp/tagged.packages"
+          diff -u "$tmp/untagged.packages" "$tmp/tagged.packages"
+          go list -test -deps -f '{{if .Module}}{{.Module.Path}}{{end}}' ./... | sort -u > "$tmp/untagged.modules"
+          go list -tags temporal_draft_unstable -test -deps -f '{{if .Module}}{{.Module.Path}}{{end}}' ./... | sort -u > "$tmp/tagged.modules"
+          leaked_mods=$(comm -13 "$tmp/untagged.modules" "$tmp/tagged.modules")
+          if [ -n "$leaked_mods" ]; then
+            echo "Draft-only external module dependencies detected:"
+            echo "$leaked_mods"
+            exit 1
+          fi
+      - name: Check and test (untagged)
         run: make check test
+      - name: Test (draft build tag)
+        run: make test BUILD_TAGS=protolegacy,temporal_draft_unstable
       - name: Check helper fixture freshness
         run: |
           make helper-test-protos
           git diff --exit-code -- cmd/protoc-gen-go-helpers/testprotos/
           test -z "$(git ls-files --others --exclude-standard -- cmd/protoc-gen-go-helpers/testprotos/)"
-      - name: Check draft omission freshness
+      - name: Check generated proto freshness
         run: |
-          # Pinned tools: protoc-gen-go from go.mod; the gRPC and gateway plugins at the
-          # versions that generated the committed api_next tree. make api-next installs
-          # the helper and mockgen itself.
-          go install google.golang.org/protobuf/cmd/protoc-gen-go
-          go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.6.2
-          go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@v2.30.0
-          go install golang.org/x/tools/cmd/goimports@$(go list -modfile=build/go.mod -m -f '{{.Version}}' golang.org/x/tools)
-          make api-next
-          go -C api_next/cmd/proxygenerator run ./ -verifyOnly
-          git diff --exit-code -- ':(glob)api_next/**/*.draft.pb.go' api_next/proxy/interceptor.go api_next/proxy/service.go api_next/proxy/request_header.go api_next/cmd/protoc-gen-go-helpers/ api_next/cmd/protogen/
-          test -z "$(git ls-files --others --exclude-standard -- ':(glob)api_next/**/*.draft.pb.go' api_next/proxy/interceptor.go api_next/proxy/service.go api_next/proxy/request_header.go api_next/cmd/protoc-gen-go-helpers/ api_next/cmd/protogen/)"
-          go -C cmd/proxygenerator test ./...
-          test -z "$(find . -name '*.draft.pb.go' -not -path './api_next/*' -not -path './cmd/protoc-gen-go-helpers/testprotos/*')"
-          go -C api_next build -tags protolegacy ./...
+          make proto-go
+          git diff --exit-code -- .
+          test -z "$(git ls-files --others --exclude-standard)"

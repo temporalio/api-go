@@ -11,15 +11,20 @@ import (
 
 type config struct {
 	descriptorPath string
-	verifyOnly     bool
+	tags           string
+	outDir         string
 }
 
 func main() {
 	var cfg config
 	flag.StringVar(&cfg.descriptorPath, "descriptorPath", "../../descriptor_set.pb", "path to the proto descriptor set")
-	flag.BoolVar(&cfg.verifyOnly, "verifyOnly", false,
-		"don't write to the filesystem, just verify output has not changed")
+	flag.StringVar(&cfg.tags, "tags", "", "comma-separated Go build tags passed to packages.Load")
+	flag.StringVar(&cfg.outDir, "outDir", "../../proxy", "directory to write generated proxy files")
 	flag.Parse()
+
+	if err := os.MkdirAll(cfg.outDir, 0o755); err != nil {
+		log.Fatalf("failed to create output directory %q: %v", cfg.outDir, err)
+	}
 
 	serviceErr := generateService(cfg)
 	if serviceErr != nil {

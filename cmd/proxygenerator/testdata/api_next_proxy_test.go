@@ -1,3 +1,5 @@
+//go:build temporal_draft_unstable
+
 package update_test
 
 import (

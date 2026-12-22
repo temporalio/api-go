@@ -1,11 +1,18 @@
 $(VERBOSE).SILENT:
+# Generation and verification share the same output tree.
+.NOTPARALLEL:
 all: install test
 ############################# Main targets #############################
 # Install everything, update submodule, and compile proto files.
 install: grpc-install mockgen-install goimports-install update-proto
 
-# Compile proto files.
-proto: http-api-docs grpc goimports proxy grpc-mock
+# Compile Go proto files (stable + draft twins, proxies, and mocks).
+.PHONY: proto-go
+proto-go: http-api-docs go-grpc copy-helpers goimports proxy grpc-mock
+
+# Compile all proto and Nexus artifacts.
+.PHONY: proto
+proto: proto-go nexus-gen system-nexus
 
 # Update submodule and compile proto files.
 update-proto: update-proto-submodule proto gomodtidy
@@ -25,12 +32,18 @@ PINNED_DEPENDENCIES := \
 
 PROTO_ROOT := proto/api
 PROTO_OUT := .
-PROTO_IMPORTS = \
-	-I=$(PROTO_ROOT)
-PROTO_PATHS = paths=source_relative:$(PROTO_OUT)
-
 OAPI_ROOT := $(PROTO_ROOT)/openapi
 OAPI_OUT := temporalproto/openapi
+
+BUILD_TAGS ?= protolegacy
+
+GENERATED_PROTO_FILES = -type f \
+	\( -name "*.pb.go" -o -name "*.pb.gw.go" -o -name "*.mock.go" \) \
+	-not -path "./cmd/protoc-gen-go-helpers/testprotos/*" \
+	-not -path "./internal/protojson/testprotos/*" \
+	-not -path "./workflowservice/v1/workflowservicenexus/*" \
+	-not -path "./proto/*" \
+	-not -path "./.tmp.*/*"
 
 $(PROTO_OUT):
 	mkdir $(PROTO_OUT)
@@ -45,8 +58,6 @@ NEXUS_PROTO_OUT := workflowservice/v1/workflowservicenexus
 NEXUS_WIT_OUT := systemnexus
 
 ##### Compile proto files for go #####
-grpc: http-api-docs go-grpc copy-helpers nexus-gen system-nexus
-
 nexus-gen:
 	printf $(COLOR) "Generate nexus service definitions..."
 	mkdir -p $(NEXUS_PROTO_OUT)
@@ -73,80 +84,35 @@ HELPER_FILES = $(shell find ./cmd/protoc-gen-go-helpers)
 	@go install ./cmd/protoc-gen-go-helpers
 	@touch $@
 
-go-grpc: clean .go-helpers-installed $(PROTO_OUT)
+.PHONY: go-grpc
+go-grpc: .go-helpers-installed $(PROTO_OUT)
 	printf $(COLOR) "Compile for go-gRPC..."
-	# Post-processing walks every .pb.go under $(PROTO_OUT). Exclude the
-	# separately generated api_next module and the helper test fixtures.
+	@set -eu; \
+	tmp=$$(mktemp -d "$(CURDIR)/.tmp.XXXXXX"); \
+	trap 'rm -rf "$$tmp"' EXIT; \
+	mkdir -p "$$tmp/stable" "$$tmp/draft"; \
 	go run ./cmd/protogen \
 		--root=$(PROTO_ROOT)/temporal/api \
 		-I=$(PROTO_ROOT) \
-		--output=$(PROTO_OUT) \
-		--exclude=internal \
-		--exclude=$(API_NEXT_OUT) \
-		--exclude=cmd/protoc-gen-go-helpers/testprotos \
-		-p go-grpc_out=$(PROTO_PATHS) \
-		-p grpc-gateway_out=allow_patch_feature=false,$(PROTO_PATHS) \
-		-p go-helpers_out=$(PROTO_PATHS)
-
-	# cp is safer than mv because mv cannot merge into existing directories
-	cp -rf $(PROTO_OUT)/temporal/api/* $(PROTO_OUT) && rm -rf $(PROTO_OUT)/temporal
-
-API_NEXT_OUT := api_next
-
-API_NEXT_SNAPSHOT_EXCLUDES := \
-	--exclude=/.git --exclude=/$(API_NEXT_OUT) --exclude=/proto \
-	--exclude=/.gobincache --exclude=/.go-helpers-installed --exclude=/descriptor_set.pb \
-	--exclude=/.github --exclude=/.gitattributes --exclude=/.gitignore --exclude=/.gitmodules \
-	--exclude=/Makefile --exclude=/README.md --exclude=/build \
-	--exclude=/systemnexus --exclude=/nexusannotations \
-	--exclude=/cmd/README.md --exclude=/cmd/encode-openapi-spec --exclude=/cmd/mockgen-fix \
-	--exclude=/cmd/protoc-gen-go-helpers/testdata --exclude=/cmd/protoc-gen-go-helpers/testprotos
-
-.PHONY: api-next
-api-next: .go-helpers-installed mockgen-install
-	printf $(COLOR) "Compile api_next (draft) proto tree..."
-	rm -rf $(API_NEXT_OUT)
-	mkdir -p $(API_NEXT_OUT)
-	rsync -a $(API_NEXT_SNAPSHOT_EXCLUDES) ./ $(API_NEXT_OUT)/
-	# Clear out stale generated code before regenerating below, but leave
-	# workflowservicenexus alone: it's produced by nexus-rpc-gen (the `nexus-gen`
-	# target), not by protogen, so nothing here would regenerate it.
-	find $(API_NEXT_OUT) \( -name "*.pb.go" -o -name "*.pb.gw.go" -o -name "*.go-helpers.go" -o -name "*_test.go" \) -not -path "*/workflowservicenexus/*" -delete
-
+		--output="$$tmp/stable" \
+		-p go-grpc_out=paths=source_relative:"$$tmp/stable" \
+		-p grpc-gateway_out=allow_patch_feature=false,paths=source_relative:"$$tmp/stable" \
+		-p go-helpers_out=paths=source_relative:"$$tmp/stable"; \
 	go run ./cmd/protogen \
 		--root=$(PROTO_ROOT)/temporal/api_next \
 		-I=$(PROTO_ROOT) \
-		--output=$(API_NEXT_OUT) \
-		-p go-grpc_out=paths=source_relative:$(API_NEXT_OUT) \
-		-p grpc-gateway_out=allow_patch_feature=false,paths=source_relative:$(API_NEXT_OUT) \
-		-p go-helpers_out=paths=source_relative,draft_omission=true:$(API_NEXT_OUT)
-	cp -rf $(API_NEXT_OUT)/temporal/api_next/* $(API_NEXT_OUT) && rm -rf $(API_NEXT_OUT)/temporal
+		--output="$$tmp/draft" \
+		-p go-grpc_out=paths=source_relative:"$$tmp/draft" \
+		-p grpc-gateway_out=allow_patch_feature=false,paths=source_relative:"$$tmp/draft" \
+		-p go-helpers_out=paths=source_relative,draft_omission=true:"$$tmp/draft"; \
+	$(MAKE) clean; \
+	go run ./cmd/prototag apply \
+		--stable "$$tmp/stable/temporal/api" \
+		--draft "$$tmp/draft/temporal/api_next" \
+		--out "$(PROTO_OUT)"
 
-	go run ./cmd/protogen \
-		--root=$(PROTO_ROOT)/temporal/api_next \
-		-I=$(PROTO_ROOT) \
-		--output=$(API_NEXT_OUT) \
-		--no-rewrite-enum-const \
-		--no-rewrite-enum-string \
-		--no-strip-version \
-		--output-descriptor=$(API_NEXT_OUT)/descriptor_set.pb
-	# Run the copied module so its replace and output paths both resolve api_next.
-	(cd $(API_NEXT_OUT)/cmd/proxygenerator && go run ./)
-
-	# The service mocks embed the concrete request/response types generated
-	# above, so they have to be regenerated rather than copied from the snapshot.
-	# api_next/go.mod (copied by the snapshot) already gives these the right
-	# module identity, so mockgen infers the same "operatorservice"/"workflowservice"
-	# import aliases it would at the module root.
-	mockgen -package operatorservicemock -source $(API_NEXT_OUT)/operatorservice/v1/service_grpc.pb.go -destination $(API_NEXT_OUT)/operatorservicemock/v1/service_grpc.pb.mock.go
-	mockgen -package workflowservicemock -source $(API_NEXT_OUT)/workflowservice/v1/service_grpc.pb.go -destination $(API_NEXT_OUT)/workflowservicemock/v1/service_grpc.pb.mock.go
-	go run ./cmd/mockgen-fix OperatorService $(API_NEXT_OUT)/operatorservicemock/v1/service_grpc.pb.mock.go
-	go run ./cmd/mockgen-fix WorkflowService $(API_NEXT_OUT)/workflowservicemock/v1/service_grpc.pb.mock.go
-
-	goimports -w $(API_NEXT_OUT)
-	(cd $(API_NEXT_OUT) && go mod tidy)
-
-http-api-docs: go-grpc
+.PHONY: http-api-docs
+http-api-docs:
 	go run cmd/encode-openapi-spec/main.go \
 		-v2=$(OAPI_ROOT)/openapiv2.json \
 		-v2-out=$(OAPI_OUT)/openapiv2.go \
@@ -159,21 +125,51 @@ copy-helpers:
 	cp $(PROTO_OUT)/internal/temporalcommonv1/payload_json.go $(PROTO_OUT)/common/v1/
 	chmod -w $(PROTO_OUT)/common/v1/payload_json.go
 
+.PHONY: grpc-mock
 grpc-mock:
 	printf $(COLOR) "Generate gRPC mocks..."
-	mockgen -package operatorservicemock -source operatorservice/v1/service_grpc.pb.go -destination operatorservicemock/v1/service_grpc.pb.mock.go
-	mockgen -package workflowservicemock -source workflowservice/v1/service_grpc.pb.go -destination workflowservicemock/v1/service_grpc.pb.mock.go
-	go run ./cmd/mockgen-fix OperatorService operatorservicemock/v1/service_grpc.pb.mock.go
-	go run ./cmd/mockgen-fix WorkflowService workflowservicemock/v1/service_grpc.pb.mock.go
+	@set -eu; \
+	tmp=$$(mktemp -d "$(CURDIR)/.tmp.XXXXXX"); \
+	trap 'rm -rf "$$tmp"' EXIT; \
+	mkdir -p "$$tmp/stable/operatorservicemock/v1" "$$tmp/stable/workflowservicemock/v1" \
+		"$$tmp/draft/operatorservicemock/v1" "$$tmp/draft/workflowservicemock/v1"; \
+	mockgen -package operatorservicemock -source operatorservice/v1/service_grpc.pb.go -destination "$$tmp/stable/operatorservicemock/v1/service_grpc.pb.mock.go"; \
+	mockgen -package workflowservicemock -source workflowservice/v1/service_grpc.pb.go -destination "$$tmp/stable/workflowservicemock/v1/service_grpc.pb.mock.go"; \
+	go run ./cmd/mockgen-fix OperatorService "$$tmp/stable/operatorservicemock/v1/service_grpc.pb.mock.go"; \
+	go run ./cmd/mockgen-fix WorkflowService "$$tmp/stable/workflowservicemock/v1/service_grpc.pb.mock.go"; \
+	mockgen -package operatorservicemock -source operatorservice/v1/service_grpc_draft.pb.go -destination "$$tmp/draft/operatorservicemock/v1/service_grpc.pb.mock.go"; \
+	mockgen -package workflowservicemock -source workflowservice/v1/service_grpc_draft.pb.go -destination "$$tmp/draft/workflowservicemock/v1/service_grpc.pb.mock.go"; \
+	go run ./cmd/mockgen-fix OperatorService "$$tmp/draft/operatorservicemock/v1/service_grpc.pb.mock.go"; \
+	go run ./cmd/mockgen-fix WorkflowService "$$tmp/draft/workflowservicemock/v1/service_grpc.pb.mock.go"; \
+	goimports -w "$$tmp/stable" "$$tmp/draft"; \
+	go run ./cmd/prototag apply --stable "$$tmp/stable" --draft "$$tmp/draft" --out "$(PROTO_OUT)"
+
+define run_proxy_prototag
+set -eu; \
+tmp=$$(mktemp -d "$(CURDIR)/.tmp.XXXXXX"); \
+trap 'rm -rf "$$tmp"' EXIT; \
+mkdir -p "$$tmp/stable/proxy" "$$tmp/draft/proxy"; \
+go run ./cmd/protogen \
+	--root=$(PROTO_ROOT)/temporal/api_next \
+	-I=$(PROTO_ROOT) \
+	--output="$$tmp" \
+	--no-rewrite-enum-const \
+	--no-rewrite-enum-string \
+	--no-strip-version \
+	--output-descriptor="$$tmp/descriptor_set_draft.pb"; \
+(cd ./cmd/proxygenerator && go run ./ -descriptorPath="$(CURDIR)/descriptor_set.pb" -outDir="$$tmp/stable/proxy"); \
+(cd ./cmd/proxygenerator && go run ./ -tags=temporal_draft_unstable -descriptorPath="$$tmp/descriptor_set_draft.pb" -outDir="$$tmp/draft/proxy"); \
+go run ./cmd/prototag $(1) --stable "$$tmp/stable/proxy" --draft "$$tmp/draft/proxy" --out proxy
+endef
 
 .PHONY: proxy
 proxy: gen-proto-desc
 	printf $(COLOR) "Generate proxy code..."
-	(cd ./cmd/proxygenerator && go mod tidy && go run ./)
+	@$(call run_proxy_prototag,apply)
 
 goimports:
 	printf $(COLOR) "Run goimports..."
-	goimports -w $(PROTO_OUT)
+	find $(PROTO_OUT) $(GENERATED_PROTO_FILES) -exec goimports -w {} +
 
 gen-proto-desc:
 	printf $(COLOR) "Generating proto descriptors..."
@@ -188,11 +184,14 @@ gen-proto-desc:
 		--output-descriptor=$(PROTO_OUT)/descriptor_set.pb
 
 ##### Plugins & tools #####
-grpc-install: nexus-rpc-gen-install
-	@printf $(COLOR) "Install/update grpc and plugins..."
+.PHONY: go-plugins-install
+go-plugins-install:
+	@printf $(COLOR) "Install/update go proto plugins..."
 	@go -C build install google.golang.org/protobuf/cmd/protoc-gen-go
 	@go -C build install google.golang.org/grpc/cmd/protoc-gen-go-grpc
 	@go -C build install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway
+
+grpc-install: go-plugins-install nexus-rpc-gen-install
 
 NEXUS_RPC_GEN_CACHE := $(HOME)/.cache/nexus-rpc-gen
 
@@ -227,7 +226,7 @@ gomodtidy:
 .PHONY: helper-test-protos
 helper-test-protos:
 	@set -eu; tools_dir=$$(mktemp -d); trap 'rm -rf "$$tools_dir"' EXIT; \
-	GOBIN="$$tools_dir" go install google.golang.org/protobuf/cmd/protoc-gen-go; \
+	GOBIN="$$tools_dir" go -C build install google.golang.org/protobuf/cmd/protoc-gen-go; \
 	go build -o "$$tools_dir/protoc-gen-go-helpers" ./cmd/protoc-gen-go-helpers; \
 	find cmd/protoc-gen-go-helpers/testprotos/draft -name '*.draft.pb.go' -delete; \
 	PATH="$$tools_dir:$(PATH)" go run ./cmd/protogen \
@@ -239,19 +238,21 @@ helper-test-protos:
 
 # We need to ensure protos are up to date to test our UTF-8 post-processing
 test: copy-helpers
-	go test -race -tags protolegacy ./...
+	go test -race -tags $(BUILD_TAGS) ./...
 	go -C cmd/proxygenerator test ./...
 
 ##### Check #####
 
-generatorcheck: gen-proto-desc
+.PHONY: generatorcheck
+generatorcheck:
 	printf $(COLOR) "Check generated code is not stale..."
-	(cd ./cmd/proxygenerator && go mod tidy && go run ./ -verifyOnly)
+	@$(call run_proxy_prototag,verify)
 
 check: generatorcheck
 
 ##### Clean #####
+.PHONY: clean
 clean:
 	printf $(COLOR) "Deleting generated go files..."
-	# Delete all directories with *.pb.go and *.mock.go files from $(PROTO_OUT)
-	find $(PROTO_OUT) \( -name "*.pb.go" -o -name "*.mock.go" -o -name "*.go-helpers.go" \) | xargs -I{} dirname {} | egrep -v 'testprotos|api_next' | sort -u | xargs rm -rf
+	find $(PROTO_OUT) $(GENERATED_PROTO_FILES) -delete
+	rm -f proxy/*_draft.go

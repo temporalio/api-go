@@ -7,6 +7,6 @@
 # for more info.
 *.pb.go linguist-generated
 *.mock.go linguist-generated
-api_next/** linguist-generated=true
+proxy/*_draft.go linguist-generated
 internal/protojson/** linguist-vendored
 internal/strcase/** linguist-vendored
