@@ -3402,6 +3402,39 @@ func visitPayloads(
 
 			ctx.Context = prevCtx
 
+		case []*query.QueryCacheEntry:
+			for _, x := range o {
+				if err := visitPayloads(ctx, options, parent, concState, x); err != nil {
+					return err
+				}
+			}
+
+		case *query.QueryCacheEntry:
+
+			if o == nil {
+				continue
+			}
+
+			prevCtx := ctx.Context
+			if options.ContextHook != nil {
+				var hookErr error
+				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
+					return hookErr
+				}
+			}
+
+			if err := visitPayloads(
+				ctx,
+				options,
+				o,
+				concState,
+				o.GetAnswer(),
+			); err != nil {
+				return err
+			}
+
+			ctx.Context = prevCtx
+
 		case map[string]*query.WorkflowQuery:
 			for _, x := range o {
 				if err := visitPayloads(ctx, options, parent, concState, x); err != nil {
@@ -5702,6 +5735,7 @@ func visitPayloads(
 				concState,
 				o.GetCommands(),
 				o.GetMessages(),
+				o.GetQueryCache(),
 				o.GetQueryResults(),
 			); err != nil {
 				return err

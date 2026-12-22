@@ -167,6 +167,62 @@ func (x *WorkflowQueryResult) GetFailure() *v12.Failure {
 	return nil
 }
 
+// An answer to a query without arguments that the server may return without dispatching the
+// query to a worker.
+type QueryCacheEntry struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The workflow-author-defined identifier of the query.
+	QueryType string `protobuf:"bytes,1,opt,name=query_type,json=queryType,proto3" json:"query_type,omitempty"`
+	// The answer to a query of `query_type` with no arguments.
+	Answer        *v1.Payloads `protobuf:"bytes,2,opt,name=answer,proto3" json:"answer,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryCacheEntry) Reset() {
+	*x = QueryCacheEntry{}
+	mi := &file_temporal_api_query_v1_message_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryCacheEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryCacheEntry) ProtoMessage() {}
+
+func (x *QueryCacheEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_temporal_api_query_v1_message_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryCacheEntry.ProtoReflect.Descriptor instead.
+func (*QueryCacheEntry) Descriptor() ([]byte, []int) {
+	return file_temporal_api_query_v1_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *QueryCacheEntry) GetQueryType() string {
+	if x != nil {
+		return x.QueryType
+	}
+	return ""
+}
+
+func (x *QueryCacheEntry) GetAnswer() *v1.Payloads {
+	if x != nil {
+		return x.Answer
+	}
+	return nil
+}
+
 type QueryRejected struct {
 	state         protoimpl.MessageState      `protogen:"open.v1"`
 	Status        v11.WorkflowExecutionStatus `protobuf:"varint,1,opt,name=status,proto3,enum=temporal.api.enums.v1.WorkflowExecutionStatus" json:"status,omitempty"`
@@ -176,7 +232,7 @@ type QueryRejected struct {
 
 func (x *QueryRejected) Reset() {
 	*x = QueryRejected{}
-	mi := &file_temporal_api_query_v1_message_proto_msgTypes[2]
+	mi := &file_temporal_api_query_v1_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -188,7 +244,7 @@ func (x *QueryRejected) String() string {
 func (*QueryRejected) ProtoMessage() {}
 
 func (x *QueryRejected) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_query_v1_message_proto_msgTypes[2]
+	mi := &file_temporal_api_query_v1_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -201,7 +257,7 @@ func (x *QueryRejected) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryRejected.ProtoReflect.Descriptor instead.
 func (*QueryRejected) Descriptor() ([]byte, []int) {
-	return file_temporal_api_query_v1_message_proto_rawDescGZIP(), []int{2}
+	return file_temporal_api_query_v1_message_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *QueryRejected) GetStatus() v11.WorkflowExecutionStatus {
@@ -227,7 +283,11 @@ const file_temporal_api_query_v1_message_proto_rawDesc = "" +
 	"resultType\x128\n" +
 	"\x06answer\x18\x02 \x01(\v2 .temporal.api.common.v1.PayloadsR\x06answer\x12#\n" +
 	"\rerror_message\x18\x03 \x01(\tR\ferrorMessage\x12:\n" +
-	"\afailure\x18\x04 \x01(\v2 .temporal.api.failure.v1.FailureR\afailure\"W\n" +
+	"\afailure\x18\x04 \x01(\v2 .temporal.api.failure.v1.FailureR\afailure\"j\n" +
+	"\x0fQueryCacheEntry\x12\x1d\n" +
+	"\n" +
+	"query_type\x18\x01 \x01(\tR\tqueryType\x128\n" +
+	"\x06answer\x18\x02 \x01(\v2 .temporal.api.common.v1.PayloadsR\x06answer\"W\n" +
 	"\rQueryRejected\x12F\n" +
 	"\x06status\x18\x01 \x01(\x0e2..temporal.api.enums.v1.WorkflowExecutionStatusR\x06statusB\x84\x01\n" +
 	"\x18io.temporal.api.query.v1B\fMessageProtoP\x01Z!go.temporal.io/api/query/v1;query\xaa\x02\x17Temporalio.Api.Query.V1\xea\x02\x1aTemporalio::Api::Query::V1b\x06proto3"
@@ -244,29 +304,31 @@ func file_temporal_api_query_v1_message_proto_rawDescGZIP() []byte {
 	return file_temporal_api_query_v1_message_proto_rawDescData
 }
 
-var file_temporal_api_query_v1_message_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_temporal_api_query_v1_message_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_temporal_api_query_v1_message_proto_goTypes = []any{
 	(*WorkflowQuery)(nil),            // 0: temporal.api.query.v1.WorkflowQuery
 	(*WorkflowQueryResult)(nil),      // 1: temporal.api.query.v1.WorkflowQueryResult
-	(*QueryRejected)(nil),            // 2: temporal.api.query.v1.QueryRejected
-	(*v1.Payloads)(nil),              // 3: temporal.api.common.v1.Payloads
-	(*v1.Header)(nil),                // 4: temporal.api.common.v1.Header
-	(v11.QueryResultType)(0),         // 5: temporal.api.enums.v1.QueryResultType
-	(*v12.Failure)(nil),              // 6: temporal.api.failure.v1.Failure
-	(v11.WorkflowExecutionStatus)(0), // 7: temporal.api.enums.v1.WorkflowExecutionStatus
+	(*QueryCacheEntry)(nil),          // 2: temporal.api.query.v1.QueryCacheEntry
+	(*QueryRejected)(nil),            // 3: temporal.api.query.v1.QueryRejected
+	(*v1.Payloads)(nil),              // 4: temporal.api.common.v1.Payloads
+	(*v1.Header)(nil),                // 5: temporal.api.common.v1.Header
+	(v11.QueryResultType)(0),         // 6: temporal.api.enums.v1.QueryResultType
+	(*v12.Failure)(nil),              // 7: temporal.api.failure.v1.Failure
+	(v11.WorkflowExecutionStatus)(0), // 8: temporal.api.enums.v1.WorkflowExecutionStatus
 }
 var file_temporal_api_query_v1_message_proto_depIdxs = []int32{
-	3, // 0: temporal.api.query.v1.WorkflowQuery.query_args:type_name -> temporal.api.common.v1.Payloads
-	4, // 1: temporal.api.query.v1.WorkflowQuery.header:type_name -> temporal.api.common.v1.Header
-	5, // 2: temporal.api.query.v1.WorkflowQueryResult.result_type:type_name -> temporal.api.enums.v1.QueryResultType
-	3, // 3: temporal.api.query.v1.WorkflowQueryResult.answer:type_name -> temporal.api.common.v1.Payloads
-	6, // 4: temporal.api.query.v1.WorkflowQueryResult.failure:type_name -> temporal.api.failure.v1.Failure
-	7, // 5: temporal.api.query.v1.QueryRejected.status:type_name -> temporal.api.enums.v1.WorkflowExecutionStatus
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	4, // 0: temporal.api.query.v1.WorkflowQuery.query_args:type_name -> temporal.api.common.v1.Payloads
+	5, // 1: temporal.api.query.v1.WorkflowQuery.header:type_name -> temporal.api.common.v1.Header
+	6, // 2: temporal.api.query.v1.WorkflowQueryResult.result_type:type_name -> temporal.api.enums.v1.QueryResultType
+	4, // 3: temporal.api.query.v1.WorkflowQueryResult.answer:type_name -> temporal.api.common.v1.Payloads
+	7, // 4: temporal.api.query.v1.WorkflowQueryResult.failure:type_name -> temporal.api.failure.v1.Failure
+	4, // 5: temporal.api.query.v1.QueryCacheEntry.answer:type_name -> temporal.api.common.v1.Payloads
+	8, // 6: temporal.api.query.v1.QueryRejected.status:type_name -> temporal.api.enums.v1.WorkflowExecutionStatus
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	7, // [7:7] is the sub-list for extension type_name
+	7, // [7:7] is the sub-list for extension extendee
+	0, // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_temporal_api_query_v1_message_proto_init() }
@@ -280,7 +342,7 @@ func file_temporal_api_query_v1_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_temporal_api_query_v1_message_proto_rawDesc), len(file_temporal_api_query_v1_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
