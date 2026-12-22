@@ -25,6 +25,11 @@ var (
 		"ModifyWorkflowProperties":               16,
 		"ScheduleNexusOperation":                 17,
 		"RequestCancelNexusOperation":            18,
+		"LocalExecutionActivityScheduled":        19,
+		"LocalExecutionActivityCompleted":        20,
+		"LocalExecutionActivityFailed":           21,
+		"LocalExecutionTimerFired":               22,
+		"RequestCancelLocalExecutionActivity":    23,
 	}
 )
 

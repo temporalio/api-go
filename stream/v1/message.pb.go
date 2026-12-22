@@ -309,7 +309,8 @@ type LocalActivityProducer struct {
 	// the Local Activity in its Workflow run. Retries retain it, including after a Workflow timer.
 	//
 	// (-- api-linter: core::0141::forbidden-types=disabled
-	//     aip.dev/not-precedent: Sequence numbers are never negative. --)
+	//
+	//	aip.dev/not-precedent: Sequence numbers are never negative. --)
 	Seq           uint32 `protobuf:"varint,7,opt,name=seq,proto3" json:"seq,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

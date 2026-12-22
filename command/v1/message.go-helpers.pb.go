@@ -79,6 +79,43 @@ func (this *RequestCancelActivityTaskCommandAttributes) Equal(that interface{}) 
 	return proto.Equal(this, that1)
 }
 
+// Marshal an object of type RequestCancelLocalExecutionActivityCommandAttributes to the protobuf v3 wire format
+func (val *RequestCancelLocalExecutionActivityCommandAttributes) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type RequestCancelLocalExecutionActivityCommandAttributes from the protobuf v3 wire format
+func (val *RequestCancelLocalExecutionActivityCommandAttributes) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *RequestCancelLocalExecutionActivityCommandAttributes) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two RequestCancelLocalExecutionActivityCommandAttributes values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *RequestCancelLocalExecutionActivityCommandAttributes) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *RequestCancelLocalExecutionActivityCommandAttributes
+	switch t := that.(type) {
+	case *RequestCancelLocalExecutionActivityCommandAttributes:
+		that1 = t
+	case RequestCancelLocalExecutionActivityCommandAttributes:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
 // Marshal an object of type StartTimerCommandAttributes to the protobuf v3 wire format
 func (val *StartTimerCommandAttributes) Marshal() ([]byte, error) {
 	return proto.Marshal(val)
@@ -626,6 +663,191 @@ func (this *RequestCancelNexusOperationCommandAttributes) Equal(that interface{}
 	case *RequestCancelNexusOperationCommandAttributes:
 		that1 = t
 	case RequestCancelNexusOperationCommandAttributes:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type LocalExecutionActivityScheduledCommandAttributes to the protobuf v3 wire format
+func (val *LocalExecutionActivityScheduledCommandAttributes) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type LocalExecutionActivityScheduledCommandAttributes from the protobuf v3 wire format
+func (val *LocalExecutionActivityScheduledCommandAttributes) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *LocalExecutionActivityScheduledCommandAttributes) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two LocalExecutionActivityScheduledCommandAttributes values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *LocalExecutionActivityScheduledCommandAttributes) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *LocalExecutionActivityScheduledCommandAttributes
+	switch t := that.(type) {
+	case *LocalExecutionActivityScheduledCommandAttributes:
+		that1 = t
+	case LocalExecutionActivityScheduledCommandAttributes:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type LocalExecutionActivityAttempt to the protobuf v3 wire format
+func (val *LocalExecutionActivityAttempt) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type LocalExecutionActivityAttempt from the protobuf v3 wire format
+func (val *LocalExecutionActivityAttempt) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *LocalExecutionActivityAttempt) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two LocalExecutionActivityAttempt values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *LocalExecutionActivityAttempt) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *LocalExecutionActivityAttempt
+	switch t := that.(type) {
+	case *LocalExecutionActivityAttempt:
+		that1 = t
+	case LocalExecutionActivityAttempt:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type LocalExecutionActivityCompletedCommandAttributes to the protobuf v3 wire format
+func (val *LocalExecutionActivityCompletedCommandAttributes) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type LocalExecutionActivityCompletedCommandAttributes from the protobuf v3 wire format
+func (val *LocalExecutionActivityCompletedCommandAttributes) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *LocalExecutionActivityCompletedCommandAttributes) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two LocalExecutionActivityCompletedCommandAttributes values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *LocalExecutionActivityCompletedCommandAttributes) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *LocalExecutionActivityCompletedCommandAttributes
+	switch t := that.(type) {
+	case *LocalExecutionActivityCompletedCommandAttributes:
+		that1 = t
+	case LocalExecutionActivityCompletedCommandAttributes:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type LocalExecutionActivityFailedCommandAttributes to the protobuf v3 wire format
+func (val *LocalExecutionActivityFailedCommandAttributes) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type LocalExecutionActivityFailedCommandAttributes from the protobuf v3 wire format
+func (val *LocalExecutionActivityFailedCommandAttributes) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *LocalExecutionActivityFailedCommandAttributes) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two LocalExecutionActivityFailedCommandAttributes values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *LocalExecutionActivityFailedCommandAttributes) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *LocalExecutionActivityFailedCommandAttributes
+	switch t := that.(type) {
+	case *LocalExecutionActivityFailedCommandAttributes:
+		that1 = t
+	case LocalExecutionActivityFailedCommandAttributes:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type LocalExecutionTimerFiredCommandAttributes to the protobuf v3 wire format
+func (val *LocalExecutionTimerFiredCommandAttributes) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type LocalExecutionTimerFiredCommandAttributes from the protobuf v3 wire format
+func (val *LocalExecutionTimerFiredCommandAttributes) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *LocalExecutionTimerFiredCommandAttributes) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two LocalExecutionTimerFiredCommandAttributes values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *LocalExecutionTimerFiredCommandAttributes) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *LocalExecutionTimerFiredCommandAttributes
+	switch t := that.(type) {
+	case *LocalExecutionTimerFiredCommandAttributes:
+		that1 = t
+	case LocalExecutionTimerFiredCommandAttributes:
 		that1 = &t
 	default:
 		return false
