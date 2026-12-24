@@ -1763,9 +1763,9 @@ type PollWorkflowTaskQueueResponse struct {
 	// True if the worker may execute opted-in timers and regular Workflow Activities locally while
 	// processing this Workflow Task. The worker reports local execution in RespondWorkflowTaskCompleted.
 	// The offer is fixed at task start and applies only to this attempt.
-	LocalTimersAndActivities bool `protobuf:"varint,20,opt,name=local_timers_and_activities,json=localTimersAndActivities,proto3" json:"local_timers_and_activities,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
+	LocalWorkflowExecution bool `protobuf:"varint,20,opt,name=local_workflow_execution,json=localWorkflowExecution,proto3" json:"local_workflow_execution,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *PollWorkflowTaskQueueResponse) Reset() {
@@ -1932,9 +1932,9 @@ func (x *PollWorkflowTaskQueueResponse) GetPollerGroupsInfo() *v13.PollerGroupsI
 	return nil
 }
 
-func (x *PollWorkflowTaskQueueResponse) GetLocalTimersAndActivities() bool {
+func (x *PollWorkflowTaskQueueResponse) GetLocalWorkflowExecution() bool {
 	if x != nil {
-		return x.LocalTimersAndActivities
+		return x.LocalWorkflowExecution
 	}
 	return false
 }
@@ -1946,7 +1946,7 @@ type RespondWorkflowTaskCompletedRequest struct {
 	// A list of commands generated when driving the workflow code in response to the new task.
 	// Local execution commands are ordered with ordinary commands and take effect only if this
 	// completion commits. The worker may use them only if this task advertised
-	// local_timers_and_activities. Time offsets on these commands are non-negative
+	// local_workflow_execution. Time offsets on these commands are non-negative
 	// and relative to the started_time of the Workflow Task, not to when the server processes them.
 	Commands []*v114.Command `protobuf:"bytes,2,rep,name=commands,proto3" json:"commands,omitempty"`
 	// The identity of the worker/client
@@ -21506,7 +21506,7 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x10poller_pool_info\x18\v \x01(\v2).temporal.api.taskqueue.v1.PollerPoolInfoR\x0epollerPoolInfo\x12V\n" +
 	"\x0fsession_options\x18\r \x01(\v2-.temporal.api.session.v1.WorkerSessionOptionsR\x0esessionOptions\x1ag\n" +
 	"\fCapabilities\x12W\n" +
-	"(supports_workflow_heartbeat_notification\x18\x01 \x01(\bR%supportsWorkflowHeartbeatNotificationJ\x04\b\a\x10\bR\x10worker_heartbeat\"\xad\v\n" +
+	"(supports_workflow_heartbeat_notification\x18\x01 \x01(\bR%supportsWorkflowHeartbeatNotificationJ\x04\b\a\x10\bR\x10worker_heartbeat\"\xa8\v\n" +
 	"\x1dPollWorkflowTaskQueueResponse\x12\x1d\n" +
 	"\n" +
 	"task_token\x18\x01 \x01(\fR\ttaskToken\x12X\n" +
@@ -21528,8 +21528,8 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x17poller_scaling_decision\x18\x10 \x01(\v20.temporal.api.taskqueue.v1.PollerScalingDecisionR\x15pollerScalingDecision\x12&\n" +
 	"\x0fpoller_group_id\x18\x11 \x01(\tR\rpollerGroupId\x12\\\n" +
 	"\x12poller_group_infos\x18\x12 \x03(\v2*.temporal.api.taskqueue.v1.PollerGroupInfoB\x02\x18\x01R\x10pollerGroupInfos\x12Y\n" +
-	"\x12poller_groups_info\x18\x13 \x01(\v2+.temporal.api.taskqueue.v1.PollerGroupsInfoR\x10pollerGroupsInfo\x12=\n" +
-	"\x1blocal_timers_and_activities\x18\x14 \x01(\bR\x18localTimersAndActivities\x1a`\n" +
+	"\x12poller_groups_info\x18\x13 \x01(\v2+.temporal.api.taskqueue.v1.PollerGroupsInfoR\x10pollerGroupsInfo\x128\n" +
+	"\x18local_workflow_execution\x18\x14 \x01(\bR\x16localWorkflowExecution\x1a`\n" +
 	"\fQueriesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12:\n" +
 	"\x05value\x18\x02 \x01(\v2$.temporal.api.query.v1.WorkflowQueryR\x05value:\x028\x01\"\xa6\x0f\n" +
