@@ -153,6 +153,80 @@ func (this *AppendRecordsRequest) Equal(that interface{}) bool {
 	return proto.Equal(this, that1)
 }
 
+// Marshal an object of type FlushStreamRequest to the protobuf v3 wire format
+func (val *FlushStreamRequest) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type FlushStreamRequest from the protobuf v3 wire format
+func (val *FlushStreamRequest) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *FlushStreamRequest) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two FlushStreamRequest values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *FlushStreamRequest) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *FlushStreamRequest
+	switch t := that.(type) {
+	case *FlushStreamRequest:
+		that1 = t
+	case FlushStreamRequest:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
+// Marshal an object of type FlushStreamResponse to the protobuf v3 wire format
+func (val *FlushStreamResponse) Marshal() ([]byte, error) {
+	return proto.Marshal(val)
+}
+
+// Unmarshal an object of type FlushStreamResponse from the protobuf v3 wire format
+func (val *FlushStreamResponse) Unmarshal(buf []byte) error {
+	return proto.Unmarshal(buf, val)
+}
+
+// Size returns the size of the object, in bytes, once serialized
+func (val *FlushStreamResponse) Size() int {
+	return proto.Size(val)
+}
+
+// Equal returns whether two FlushStreamResponse values are equivalent by recursively
+// comparing the message's fields.
+// For more information see the documentation for
+// https://pkg.go.dev/google.golang.org/protobuf/proto#Equal
+func (this *FlushStreamResponse) Equal(that interface{}) bool {
+	if that == nil {
+		return this == nil
+	}
+
+	var that1 *FlushStreamResponse
+	switch t := that.(type) {
+	case *FlushStreamResponse:
+		that1 = t
+	case FlushStreamResponse:
+		that1 = &t
+	default:
+		return false
+	}
+
+	return proto.Equal(this, that1)
+}
+
 // Marshal an object of type ReadRecordsRequest to the protobuf v3 wire format
 func (val *ReadRecordsRequest) Marshal() ([]byte, error) {
 	return proto.Marshal(val)

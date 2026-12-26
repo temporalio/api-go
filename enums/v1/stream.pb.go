@@ -115,6 +115,10 @@ const (
 	STREAM_ERROR_REASON_ALREADY_EXISTS StreamErrorReason = 10
 	// Stored data is invalid. Retrying cannot repair it (`DATA_LOSS`).
 	STREAM_ERROR_REASON_STORE_CORRUPT StreamErrorReason = 11
+	// The batch doesn't continue the Records that the Store wrote for its Workflow Task attempt.
+	// It leaves a gap after the last one, or it starts before the first one
+	// (`FAILED_PRECONDITION`).
+	STREAM_ERROR_REASON_OUT_OF_SEQUENCE StreamErrorReason = 12
 )
 
 // Enum value maps for StreamErrorReason.
@@ -132,6 +136,7 @@ var (
 		9:  "STREAM_ERROR_REASON_UNSUPPORTED",
 		10: "STREAM_ERROR_REASON_ALREADY_EXISTS",
 		11: "STREAM_ERROR_REASON_STORE_CORRUPT",
+		12: "STREAM_ERROR_REASON_OUT_OF_SEQUENCE",
 	}
 	StreamErrorReason_value = map[string]int32{
 		"STREAM_ERROR_REASON_UNSPECIFIED":       0,
@@ -146,6 +151,7 @@ var (
 		"STREAM_ERROR_REASON_UNSUPPORTED":       9,
 		"STREAM_ERROR_REASON_ALREADY_EXISTS":    10,
 		"STREAM_ERROR_REASON_STORE_CORRUPT":     11,
+		"STREAM_ERROR_REASON_OUT_OF_SEQUENCE":   12,
 	}
 )
 
@@ -183,6 +189,8 @@ func (x StreamErrorReason) String() string {
 		return "AlreadyExists"
 	case STREAM_ERROR_REASON_STORE_CORRUPT:
 		return "StoreCorrupt"
+	case STREAM_ERROR_REASON_OUT_OF_SEQUENCE:
+		return "OutOfSequence"
 	default:
 		return strconv.Itoa(int(x))
 	}
@@ -213,7 +221,7 @@ const file_temporal_api_enums_v1_stream_proto_rawDesc = "" +
 	"\x16StreamIdConflictPolicy\x12)\n" +
 	"%STREAM_ID_CONFLICT_POLICY_UNSPECIFIED\x10\x00\x12\"\n" +
 	"\x1eSTREAM_ID_CONFLICT_POLICY_FAIL\x10\x01\x12*\n" +
-	"&STREAM_ID_CONFLICT_POLICY_USE_EXISTING\x10\x02*\xd9\x03\n" +
+	"&STREAM_ID_CONFLICT_POLICY_USE_EXISTING\x10\x02*\x82\x04\n" +
 	"\x11StreamErrorReason\x12#\n" +
 	"\x1fSTREAM_ERROR_REASON_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dSTREAM_ERROR_REASON_NOT_FOUND\x10\x01\x12\x1f\n" +
@@ -227,7 +235,8 @@ const file_temporal_api_enums_v1_stream_proto_rawDesc = "" +
 	"\x1fSTREAM_ERROR_REASON_UNSUPPORTED\x10\t\x12&\n" +
 	"\"STREAM_ERROR_REASON_ALREADY_EXISTS\x10\n" +
 	"\x12%\n" +
-	"!STREAM_ERROR_REASON_STORE_CORRUPT\x10\vB\x83\x01\n" +
+	"!STREAM_ERROR_REASON_STORE_CORRUPT\x10\v\x12'\n" +
+	"#STREAM_ERROR_REASON_OUT_OF_SEQUENCE\x10\fB\x83\x01\n" +
 	"\x18io.temporal.api.enums.v1B\vStreamProtoP\x01Z!go.temporal.io/api/enums/v1;enums\xaa\x02\x17Temporalio.Api.Enums.V1\xea\x02\x1aTemporalio::Api::Enums::V1b\x06proto3"
 
 var (

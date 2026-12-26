@@ -136,9 +136,19 @@ func (x *CreateStreamResponse) GetCreated() bool {
 }
 
 // Experimental. Might change in the future.
-// Retries must use the same Producer, attempt, request id and batch. A remembered request id
-// returns the original offsets without duplicating Records. The Store sets its resend window per
-// Producer. An empty or forgotten request id permits a second write.
+// A batch of Records to append to a Stream.
+//
+// A Store writes the Records of a batch one time, also when it gets them again.
+//
+//   - A retry repeats the request id. A Store remembers the request ids of the recent batches that
+//     it wrote. If it still remembers the id, it returns the original response and does not write
+//     the batch again. A retry with an empty or forgotten request id can write the batch a second
+//     time.
+//   - A Store keeps nothing about a batch that it refused, because the SDK sends the Records of a
+//     refused batch of a `workflow` Producer again, with the same attempt and `sequence`.
+//   - A Worker that replays a Workflow sends Records again, with the same `workflow` Producer and
+//     attempt. It can group them in other batches. A Store recognizes the Records by their
+//     positions (see `sequence`), so it doesn't keep the request id of each batch of a Workflow.
 type AppendRecordsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required.
@@ -146,7 +156,27 @@ type AppendRecordsRequest struct {
 	// Required. The Producer that writes the batch.
 	Producer *v11.Producer `protobuf:"bytes,2,opt,name=producer,proto3" json:"producer,omitempty"`
 	// Required. A batch has at least one Record.
-	Records       []*v11.AppendRecord `protobuf:"bytes,3,rep,name=records,proto3" json:"records,omitempty"`
+	Records []*v11.AppendRecord `protobuf:"bytes,3,rep,name=records,proto3" json:"records,omitempty"`
+	// Required for a `workflow` Producer, and 0 for any other Producer.
+	//
+	// The Records that one Workflow Task attempt appends to a Stream have the positions 1, 2, 3
+	// and so on. `sequence` is the position of the first Record of this batch.
+	//
+	// For each attempt on a Stream, a Store keeps the positions of the first and the last Record
+	// that it wrote. So it writes each Record one time, also when it gets the Record again in
+	// another batch. For example, a Store wrote Records 1 to 3 of an attempt. Then it gets one of
+	// these batches.
+	//
+	// - For Records 4 to 5, it writes both.
+	// - For Records 2 to 5, it writes only 4 and 5.
+	// - For Records 1 to 3, it writes nothing and returns success.
+	// - For Records 5 to 6, it returns `OUT_OF_SEQUENCE`, because Record 4 is missing.
+	//
+	// The first Record that a Store writes for an attempt can have a position above 1, for example
+	// after a Workflow reset. A batch that starts before that Record gets `OUT_OF_SEQUENCE`.
+	//
+	// A Store that fences may keep the positions for the newest attempt only.
+	Sequence      int64 `protobuf:"varint,4,opt,name=sequence,proto3" json:"sequence,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -202,13 +232,19 @@ func (x *AppendRecordsRequest) GetRecords() []*v11.AppendRecord {
 	return nil
 }
 
+func (x *AppendRecordsRequest) GetSequence() int64 {
+	if x != nil {
+		return x.Sequence
+	}
+	return 0
+}
+
 // Experimental. Might change in the future.
-// The offsets of the first and the last Record of the batch.
+// The offset of the last Record of the batch.
 type AppendRecordsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required and nonempty.
-	FirstOffset []byte `protobuf:"bytes,1,opt,name=first_offset,json=firstOffset,proto3" json:"first_offset,omitempty"`
-	// Required and nonempty.
+	// Optional. Empty if the Store writes the batch without learning its offset. A flush returns
+	// the last one to user code.
 	LastOffset    []byte `protobuf:"bytes,2,opt,name=last_offset,json=lastOffset,proto3" json:"last_offset,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -242,13 +278,6 @@ func (x *AppendRecordsResponse) ProtoReflect() protoreflect.Message {
 // Deprecated: Use AppendRecordsResponse.ProtoReflect.Descriptor instead.
 func (*AppendRecordsResponse) Descriptor() ([]byte, []int) {
 	return file_temporal_api_streamservice_v1_request_response_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *AppendRecordsResponse) GetFirstOffset() []byte {
-	if x != nil {
-		return x.FirstOffset
-	}
-	return nil
 }
 
 func (x *AppendRecordsResponse) GetLastOffset() []byte {
@@ -496,13 +525,13 @@ const file_temporal_api_streamservice_v1_request_response_proto_rawDesc = "" +
 	"\tstream_id\x18\x01 \x01(\tR\bstreamId\x12[\n" +
 	"\x12id_conflict_policy\x18\x02 \x01(\x0e2-.temporal.api.enums.v1.StreamIdConflictPolicyR\x10idConflictPolicy\"0\n" +
 	"\x14CreateStreamResponse\x12\x18\n" +
-	"\acreated\x18\x01 \x01(\bR\acreated\"\xb1\x01\n" +
+	"\acreated\x18\x01 \x01(\bR\acreated\"\xcd\x01\n" +
 	"\x14AppendRecordsRequest\x12\x1b\n" +
 	"\tstream_id\x18\x01 \x01(\tR\bstreamId\x12<\n" +
 	"\bproducer\x18\x02 \x01(\v2 .temporal.api.stream.v1.ProducerR\bproducer\x12>\n" +
-	"\arecords\x18\x03 \x03(\v2$.temporal.api.stream.v1.AppendRecordR\arecords\"[\n" +
-	"\x15AppendRecordsResponse\x12!\n" +
-	"\ffirst_offset\x18\x01 \x01(\fR\vfirstOffset\x12\x1f\n" +
+	"\arecords\x18\x03 \x03(\v2$.temporal.api.stream.v1.AppendRecordR\arecords\x12\x1a\n" +
+	"\bsequence\x18\x04 \x01(\x03R\bsequence\"8\n" +
+	"\x15AppendRecordsResponse\x12\x1f\n" +
 	"\vlast_offset\x18\x02 \x01(\fR\n" +
 	"lastOffset\"\xc1\x01\n" +
 	"\x12ReadRecordsRequest\x12\x1b\n" +

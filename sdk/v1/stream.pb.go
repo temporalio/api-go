@@ -199,7 +199,8 @@ func (x *CreateStreamResponse) GetCreated() bool {
 }
 
 // Experimental. Might change in the future.
-// Uses the Store request contract, with a `StreamRef` for SDK routing.
+// A batch of Records to append to a Stream. Uses the Store request contract, with a `StreamRef`
+// for SDK routing.
 type AppendRecordsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required.
@@ -262,7 +263,118 @@ func (x *AppendRecordsRequest) GetRecords() []*v11.AppendRecord {
 }
 
 // Experimental. Might change in the future.
-// Uses the Store request contract, with a `StreamRef` for SDK routing.
+// A flush waits for every append that this client or Workflow run has made to the Stream.
+//
+//   - In Workflow code, the SDK sends a refused append again, before any append that the run made
+//     to the Stream after it. A flush fails with the refusal if the Store still refuses that append.
+//   - In client or Activity code, the SDK doesn't send a refused append again. If the Store refused
+//     any append since the previous flush, the flush fails with the first refusal.
+//
+// The SDK handles a flush itself and doesn't send it to a Store or the server.
+type FlushStreamRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required.
+	StreamRef *StreamRef `protobuf:"bytes,1,opt,name=stream_ref,json=streamRef,proto3" json:"stream_ref,omitempty"`
+	// Required. Each Workflow Task is its own Producer, but a flush covers every append from the run.
+	Producer      *v11.Producer `protobuf:"bytes,2,opt,name=producer,proto3" json:"producer,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlushStreamRequest) Reset() {
+	*x = FlushStreamRequest{}
+	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlushStreamRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlushStreamRequest) ProtoMessage() {}
+
+func (x *FlushStreamRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlushStreamRequest.ProtoReflect.Descriptor instead.
+func (*FlushStreamRequest) Descriptor() ([]byte, []int) {
+	return file_temporal_api_sdk_v1_stream_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *FlushStreamRequest) GetStreamRef() *StreamRef {
+	if x != nil {
+		return x.StreamRef
+	}
+	return nil
+}
+
+func (x *FlushStreamRequest) GetProducer() *v11.Producer {
+	if x != nil {
+		return x.Producer
+	}
+	return nil
+}
+
+// Experimental. Might change in the future.
+type FlushStreamResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Optional. The last offset that the Store returned for the appends before the flush, or empty
+	// if none. A reader can start after this offset.
+	LastOffset    []byte `protobuf:"bytes,1,opt,name=last_offset,json=lastOffset,proto3" json:"last_offset,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlushStreamResponse) Reset() {
+	*x = FlushStreamResponse{}
+	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlushStreamResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlushStreamResponse) ProtoMessage() {}
+
+func (x *FlushStreamResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlushStreamResponse.ProtoReflect.Descriptor instead.
+func (*FlushStreamResponse) Descriptor() ([]byte, []int) {
+	return file_temporal_api_sdk_v1_stream_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *FlushStreamResponse) GetLastOffset() []byte {
+	if x != nil {
+		return x.LastOffset
+	}
+	return nil
+}
+
+// Experimental. Might change in the future.
+// A request for the Records after an offset. Uses the Store request contract, with a `StreamRef`
+// for SDK routing.
 type ReadRecordsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required.
@@ -281,7 +393,7 @@ type ReadRecordsRequest struct {
 
 func (x *ReadRecordsRequest) Reset() {
 	*x = ReadRecordsRequest{}
-	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[4]
+	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -293,7 +405,7 @@ func (x *ReadRecordsRequest) String() string {
 func (*ReadRecordsRequest) ProtoMessage() {}
 
 func (x *ReadRecordsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[4]
+	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -306,7 +418,7 @@ func (x *ReadRecordsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadRecordsRequest.ProtoReflect.Descriptor instead.
 func (*ReadRecordsRequest) Descriptor() ([]byte, []int) {
-	return file_temporal_api_sdk_v1_stream_proto_rawDescGZIP(), []int{4}
+	return file_temporal_api_sdk_v1_stream_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ReadRecordsRequest) GetStreamRef() *StreamRef {
@@ -356,7 +468,7 @@ type DescribeStreamRequest struct {
 
 func (x *DescribeStreamRequest) Reset() {
 	*x = DescribeStreamRequest{}
-	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[5]
+	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -368,7 +480,7 @@ func (x *DescribeStreamRequest) String() string {
 func (*DescribeStreamRequest) ProtoMessage() {}
 
 func (x *DescribeStreamRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[5]
+	mi := &file_temporal_api_sdk_v1_stream_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -381,7 +493,7 @@ func (x *DescribeStreamRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeStreamRequest.ProtoReflect.Descriptor instead.
 func (*DescribeStreamRequest) Descriptor() ([]byte, []int) {
-	return file_temporal_api_sdk_v1_stream_proto_rawDescGZIP(), []int{5}
+	return file_temporal_api_sdk_v1_stream_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *DescribeStreamRequest) GetStreamRef() *StreamRef {
@@ -410,7 +522,14 @@ const file_temporal_api_sdk_v1_stream_proto_rawDesc = "" +
 	"\n" +
 	"stream_ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\tstreamRef\x12<\n" +
 	"\bproducer\x18\x02 \x01(\v2 .temporal.api.stream.v1.ProducerR\bproducer\x12>\n" +
-	"\arecords\x18\x03 \x03(\v2$.temporal.api.stream.v1.AppendRecordR\arecords\"\xe3\x01\n" +
+	"\arecords\x18\x03 \x03(\v2$.temporal.api.stream.v1.AppendRecordR\arecords\"\x91\x01\n" +
+	"\x12FlushStreamRequest\x12=\n" +
+	"\n" +
+	"stream_ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\tstreamRef\x12<\n" +
+	"\bproducer\x18\x02 \x01(\v2 .temporal.api.stream.v1.ProducerR\bproducer\"6\n" +
+	"\x13FlushStreamResponse\x12\x1f\n" +
+	"\vlast_offset\x18\x01 \x01(\fR\n" +
+	"lastOffset\"\xe3\x01\n" +
 	"\x12ReadRecordsRequest\x12=\n" +
 	"\n" +
 	"stream_ref\x18\x01 \x01(\v2\x1e.temporal.api.sdk.v1.StreamRefR\tstreamRef\x12!\n" +
@@ -436,34 +555,38 @@ func file_temporal_api_sdk_v1_stream_proto_rawDescGZIP() []byte {
 	return file_temporal_api_sdk_v1_stream_proto_rawDescData
 }
 
-var file_temporal_api_sdk_v1_stream_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_temporal_api_sdk_v1_stream_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_temporal_api_sdk_v1_stream_proto_goTypes = []any{
 	(*StreamRef)(nil),              // 0: temporal.api.sdk.v1.StreamRef
 	(*CreateStreamRequest)(nil),    // 1: temporal.api.sdk.v1.CreateStreamRequest
 	(*CreateStreamResponse)(nil),   // 2: temporal.api.sdk.v1.CreateStreamResponse
 	(*AppendRecordsRequest)(nil),   // 3: temporal.api.sdk.v1.AppendRecordsRequest
-	(*ReadRecordsRequest)(nil),     // 4: temporal.api.sdk.v1.ReadRecordsRequest
-	(*DescribeStreamRequest)(nil),  // 5: temporal.api.sdk.v1.DescribeStreamRequest
-	(v1.StreamIdConflictPolicy)(0), // 6: temporal.api.enums.v1.StreamIdConflictPolicy
-	(*v11.Producer)(nil),           // 7: temporal.api.stream.v1.Producer
-	(*v11.AppendRecord)(nil),       // 8: temporal.api.stream.v1.AppendRecord
-	(*durationpb.Duration)(nil),    // 9: google.protobuf.Duration
+	(*FlushStreamRequest)(nil),     // 4: temporal.api.sdk.v1.FlushStreamRequest
+	(*FlushStreamResponse)(nil),    // 5: temporal.api.sdk.v1.FlushStreamResponse
+	(*ReadRecordsRequest)(nil),     // 6: temporal.api.sdk.v1.ReadRecordsRequest
+	(*DescribeStreamRequest)(nil),  // 7: temporal.api.sdk.v1.DescribeStreamRequest
+	(v1.StreamIdConflictPolicy)(0), // 8: temporal.api.enums.v1.StreamIdConflictPolicy
+	(*v11.Producer)(nil),           // 9: temporal.api.stream.v1.Producer
+	(*v11.AppendRecord)(nil),       // 10: temporal.api.stream.v1.AppendRecord
+	(*durationpb.Duration)(nil),    // 11: google.protobuf.Duration
 }
 var file_temporal_api_sdk_v1_stream_proto_depIdxs = []int32{
-	0, // 0: temporal.api.sdk.v1.CreateStreamRequest.new_stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
-	6, // 1: temporal.api.sdk.v1.CreateStreamRequest.id_conflict_policy:type_name -> temporal.api.enums.v1.StreamIdConflictPolicy
-	0, // 2: temporal.api.sdk.v1.CreateStreamResponse.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
-	0, // 3: temporal.api.sdk.v1.AppendRecordsRequest.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
-	7, // 4: temporal.api.sdk.v1.AppendRecordsRequest.producer:type_name -> temporal.api.stream.v1.Producer
-	8, // 5: temporal.api.sdk.v1.AppendRecordsRequest.records:type_name -> temporal.api.stream.v1.AppendRecord
-	0, // 6: temporal.api.sdk.v1.ReadRecordsRequest.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
-	9, // 7: temporal.api.sdk.v1.ReadRecordsRequest.wait:type_name -> google.protobuf.Duration
-	0, // 8: temporal.api.sdk.v1.DescribeStreamRequest.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
-	9, // [9:9] is the sub-list for method output_type
-	9, // [9:9] is the sub-list for method input_type
-	9, // [9:9] is the sub-list for extension type_name
-	9, // [9:9] is the sub-list for extension extendee
-	0, // [0:9] is the sub-list for field type_name
+	0,  // 0: temporal.api.sdk.v1.CreateStreamRequest.new_stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
+	8,  // 1: temporal.api.sdk.v1.CreateStreamRequest.id_conflict_policy:type_name -> temporal.api.enums.v1.StreamIdConflictPolicy
+	0,  // 2: temporal.api.sdk.v1.CreateStreamResponse.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
+	0,  // 3: temporal.api.sdk.v1.AppendRecordsRequest.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
+	9,  // 4: temporal.api.sdk.v1.AppendRecordsRequest.producer:type_name -> temporal.api.stream.v1.Producer
+	10, // 5: temporal.api.sdk.v1.AppendRecordsRequest.records:type_name -> temporal.api.stream.v1.AppendRecord
+	0,  // 6: temporal.api.sdk.v1.FlushStreamRequest.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
+	9,  // 7: temporal.api.sdk.v1.FlushStreamRequest.producer:type_name -> temporal.api.stream.v1.Producer
+	0,  // 8: temporal.api.sdk.v1.ReadRecordsRequest.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
+	11, // 9: temporal.api.sdk.v1.ReadRecordsRequest.wait:type_name -> google.protobuf.Duration
+	0,  // 10: temporal.api.sdk.v1.DescribeStreamRequest.stream_ref:type_name -> temporal.api.sdk.v1.StreamRef
+	11, // [11:11] is the sub-list for method output_type
+	11, // [11:11] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_temporal_api_sdk_v1_stream_proto_init() }
@@ -477,7 +600,7 @@ func file_temporal_api_sdk_v1_stream_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_temporal_api_sdk_v1_stream_proto_rawDesc), len(file_temporal_api_sdk_v1_stream_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

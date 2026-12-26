@@ -38,6 +38,7 @@ var (
 		"Unsupported":      9,
 		"AlreadyExists":    10,
 		"StoreCorrupt":     11,
+		"OutOfSequence":    12,
 	}
 )
 

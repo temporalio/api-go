@@ -48,6 +48,7 @@ var (
 		"ExternalStorageFailure":                              38,
 		"WorkflowPauseRequestedBeforeTaskStarted":             39,
 		"RequestTooLarge":                                     40,
+		"StreamFailure":                                       41,
 	}
 )
 
