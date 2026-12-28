@@ -43,8 +43,7 @@ type ScheduleActivityTaskCommandAttributes struct {
 	// specified. When not specified, defaults to the workflow execution timeout.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	ScheduleToCloseTimeout *durationpb.Duration `protobuf:"bytes,7,opt,name=schedule_to_close_timeout,json=scheduleToCloseTimeout,proto3" json:"schedule_to_close_timeout,omitempty"`
 	// Limits the time an activity task can stay in a task queue before a worker picks it up. The
 	// "schedule" time is when the most recent retry is scheduled. This timeout should usually not
@@ -55,15 +54,13 @@ type ScheduleActivityTaskCommandAttributes struct {
 	// https://docs.temporal.io/docs/content/what-is-a-schedule-to-start-timeout/
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	ScheduleToStartTimeout *durationpb.Duration `protobuf:"bytes,8,opt,name=schedule_to_start_timeout,json=scheduleToStartTimeout,proto3" json:"schedule_to_start_timeout,omitempty"`
 	// Maximum time an activity is allowed to execute after being picked up by a worker. This
 	// timeout is always retryable. Either this or `schedule_to_close_timeout` must be specified.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	StartToCloseTimeout *durationpb.Duration `protobuf:"bytes,9,opt,name=start_to_close_timeout,json=startToCloseTimeout,proto3" json:"start_to_close_timeout,omitempty"`
 	// Maximum permitted time between successful worker heartbeats.
 	HeartbeatTimeout *durationpb.Duration `protobuf:"bytes,10,opt,name=heartbeat_timeout,json=heartbeatTimeout,proto3" json:"heartbeat_timeout,omitempty"`
@@ -315,8 +312,7 @@ type StartTimerCommandAttributes struct {
 	// How long until the timer fires, producing a `TIMER_FIRED` event.
 	//
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	StartToFireTimeout *durationpb.Duration `protobuf:"bytes,2,opt,name=start_to_fire_timeout,json=startToFireTimeout,proto3" json:"start_to_fire_timeout,omitempty"`
 	// If present, the time the worker armed the timer, measured from the current Workflow Task's
 	// start. A zero duration is valid. If the timer is still pending, the server uses this time plus
@@ -1367,8 +1363,7 @@ type ScheduleNexusOperationCommandAttributes struct {
 	// Indicates how long the caller is willing to wait for operation completion.
 	// Calls are retried internally by the server.
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	ScheduleToCloseTimeout *durationpb.Duration `protobuf:"bytes,5,opt,name=schedule_to_close_timeout,json=scheduleToCloseTimeout,proto3" json:"schedule_to_close_timeout,omitempty"`
 	// Header to attach to the Nexus request.
 	// Users are responsible for encrypting sensitive data in this header as it is stored in workflow history and
@@ -1383,9 +1378,7 @@ type ScheduleNexusOperationCommandAttributes struct {
 	// TIMEOUT_TYPE_SCHEDULE_TO_START.
 	// If not set or zero, no schedule-to-start timeout is enforced.
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
-	//
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	// Requires server version 1.31.0 or later.
 	ScheduleToStartTimeout *durationpb.Duration `protobuf:"bytes,7,opt,name=schedule_to_start_timeout,json=scheduleToStartTimeout,proto3" json:"schedule_to_start_timeout,omitempty"`
 	// Start-to-close timeout for this operation.
@@ -1395,9 +1388,7 @@ type ScheduleNexusOperationCommandAttributes struct {
 	// Only applies to asynchronous operations. Synchronous operations ignore this timeout.
 	// If not set or zero, no start-to-close timeout is enforced.
 	// (-- api-linter: core::0140::prepositions=disabled
-	//
-	//	aip.dev/not-precedent: "to" is used to indicate interval. --)
-	//
+	//     aip.dev/not-precedent: "to" is used to indicate interval. --)
 	// Requires server version 1.31.0 or later.
 	StartToCloseTimeout *durationpb.Duration `protobuf:"bytes,8,opt,name=start_to_close_timeout,json=startToCloseTimeout,proto3" json:"start_to_close_timeout,omitempty"`
 	unknownFields       protoimpl.UnknownFields
@@ -1544,8 +1535,11 @@ type LocalExecutionActivityScheduledCommandAttributes struct {
 	Activity *ScheduleActivityTaskCommandAttributes `protobuf:"bytes,1,opt,name=activity,proto3" json:"activity,omitempty"`
 	// Time the Activity was scheduled locally, measured from the current Workflow Task's start.
 	ScheduleTimeOffset *durationpb.Duration `protobuf:"bytes,2,opt,name=schedule_time_offset,json=scheduleTimeOffset,proto3" json:"schedule_time_offset,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// Set for a pending Activity. The server takes it over when this completion commits.
+	// A terminal outcome for this schedule must not be reported in the same completion.
+	Handoff       *LocalExecutionActivityHandoff `protobuf:"bytes,3,opt,name=handoff,proto3" json:"handoff,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *LocalExecutionActivityScheduledCommandAttributes) Reset() {
@@ -1588,6 +1582,13 @@ func (x *LocalExecutionActivityScheduledCommandAttributes) GetActivity() *Schedu
 func (x *LocalExecutionActivityScheduledCommandAttributes) GetScheduleTimeOffset() *durationpb.Duration {
 	if x != nil {
 		return x.ScheduleTimeOffset
+	}
+	return nil
+}
+
+func (x *LocalExecutionActivityScheduledCommandAttributes) GetHandoff() *LocalExecutionActivityHandoff {
+	if x != nil {
+		return x.Handoff
 	}
 	return nil
 }
@@ -1676,6 +1677,90 @@ func (x *LocalExecutionActivityAttempt) GetPreviousAttemptFailure() *v13.Failure
 	return nil
 }
 
+type LocalExecutionActivityHandoff struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to State:
+	//
+	//	*LocalExecutionActivityHandoff_Running
+	//	*LocalExecutionActivityHandoff_RetryBackoff_
+	State         isLocalExecutionActivityHandoff_State `protobuf_oneof:"state"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LocalExecutionActivityHandoff) Reset() {
+	*x = LocalExecutionActivityHandoff{}
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LocalExecutionActivityHandoff) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LocalExecutionActivityHandoff) ProtoMessage() {}
+
+func (x *LocalExecutionActivityHandoff) ProtoReflect() protoreflect.Message {
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LocalExecutionActivityHandoff.ProtoReflect.Descriptor instead.
+func (*LocalExecutionActivityHandoff) Descriptor() ([]byte, []int) {
+	return file_temporal_api_command_v1_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *LocalExecutionActivityHandoff) GetState() isLocalExecutionActivityHandoff_State {
+	if x != nil {
+		return x.State
+	}
+	return nil
+}
+
+func (x *LocalExecutionActivityHandoff) GetRunning() *LocalExecutionActivityAttempt {
+	if x != nil {
+		if x, ok := x.State.(*LocalExecutionActivityHandoff_Running); ok {
+			return x.Running
+		}
+	}
+	return nil
+}
+
+func (x *LocalExecutionActivityHandoff) GetRetryBackoff() *LocalExecutionActivityHandoff_RetryBackoff {
+	if x != nil {
+		if x, ok := x.State.(*LocalExecutionActivityHandoff_RetryBackoff_); ok {
+			return x.RetryBackoff
+		}
+	}
+	return nil
+}
+
+type isLocalExecutionActivityHandoff_State interface {
+	isLocalExecutionActivityHandoff_State()
+}
+
+type LocalExecutionActivityHandoff_Running struct {
+	// An attempt the worker already started. The server registers it without dispatching again.
+	Running *LocalExecutionActivityAttempt `protobuf:"bytes,1,opt,name=running,proto3,oneof"`
+}
+
+type LocalExecutionActivityHandoff_RetryBackoff_ struct {
+	// The worker has not started another attempt. The server computes when to dispatch it.
+	RetryBackoff *LocalExecutionActivityHandoff_RetryBackoff `protobuf:"bytes,2,opt,name=retry_backoff,json=retryBackoff,proto3,oneof"`
+}
+
+func (*LocalExecutionActivityHandoff_Running) isLocalExecutionActivityHandoff_State() {}
+
+func (*LocalExecutionActivityHandoff_RetryBackoff_) isLocalExecutionActivityHandoff_State() {}
+
 // Reports a successful attempt that finished before the Workflow Task completion was submitted.
 type LocalExecutionActivityCompletedCommandAttributes struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1693,7 +1778,7 @@ type LocalExecutionActivityCompletedCommandAttributes struct {
 
 func (x *LocalExecutionActivityCompletedCommandAttributes) Reset() {
 	*x = LocalExecutionActivityCompletedCommandAttributes{}
-	mi := &file_temporal_api_command_v1_message_proto_msgTypes[20]
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1705,7 +1790,7 @@ func (x *LocalExecutionActivityCompletedCommandAttributes) String() string {
 func (*LocalExecutionActivityCompletedCommandAttributes) ProtoMessage() {}
 
 func (x *LocalExecutionActivityCompletedCommandAttributes) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_command_v1_message_proto_msgTypes[20]
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1718,7 +1803,7 @@ func (x *LocalExecutionActivityCompletedCommandAttributes) ProtoReflect() protor
 
 // Deprecated: Use LocalExecutionActivityCompletedCommandAttributes.ProtoReflect.Descriptor instead.
 func (*LocalExecutionActivityCompletedCommandAttributes) Descriptor() ([]byte, []int) {
-	return file_temporal_api_command_v1_message_proto_rawDescGZIP(), []int{20}
+	return file_temporal_api_command_v1_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *LocalExecutionActivityCompletedCommandAttributes) GetActivityId() string {
@@ -1770,7 +1855,7 @@ type LocalExecutionActivityFailedCommandAttributes struct {
 
 func (x *LocalExecutionActivityFailedCommandAttributes) Reset() {
 	*x = LocalExecutionActivityFailedCommandAttributes{}
-	mi := &file_temporal_api_command_v1_message_proto_msgTypes[21]
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1782,7 +1867,7 @@ func (x *LocalExecutionActivityFailedCommandAttributes) String() string {
 func (*LocalExecutionActivityFailedCommandAttributes) ProtoMessage() {}
 
 func (x *LocalExecutionActivityFailedCommandAttributes) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_command_v1_message_proto_msgTypes[21]
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1795,7 +1880,7 @@ func (x *LocalExecutionActivityFailedCommandAttributes) ProtoReflect() protorefl
 
 // Deprecated: Use LocalExecutionActivityFailedCommandAttributes.ProtoReflect.Descriptor instead.
 func (*LocalExecutionActivityFailedCommandAttributes) Descriptor() ([]byte, []int) {
-	return file_temporal_api_command_v1_message_proto_rawDescGZIP(), []int{21}
+	return file_temporal_api_command_v1_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *LocalExecutionActivityFailedCommandAttributes) GetActivityId() string {
@@ -1846,7 +1931,7 @@ type LocalExecutionTimerFiredCommandAttributes struct {
 
 func (x *LocalExecutionTimerFiredCommandAttributes) Reset() {
 	*x = LocalExecutionTimerFiredCommandAttributes{}
-	mi := &file_temporal_api_command_v1_message_proto_msgTypes[22]
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1858,7 +1943,7 @@ func (x *LocalExecutionTimerFiredCommandAttributes) String() string {
 func (*LocalExecutionTimerFiredCommandAttributes) ProtoMessage() {}
 
 func (x *LocalExecutionTimerFiredCommandAttributes) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_command_v1_message_proto_msgTypes[22]
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1871,7 +1956,7 @@ func (x *LocalExecutionTimerFiredCommandAttributes) ProtoReflect() protoreflect.
 
 // Deprecated: Use LocalExecutionTimerFiredCommandAttributes.ProtoReflect.Descriptor instead.
 func (*LocalExecutionTimerFiredCommandAttributes) Descriptor() ([]byte, []int) {
-	return file_temporal_api_command_v1_message_proto_rawDescGZIP(), []int{22}
+	return file_temporal_api_command_v1_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *LocalExecutionTimerFiredCommandAttributes) GetTimerId() string {
@@ -1896,11 +1981,11 @@ type Command struct {
 	// information is used is dependent upon the interface that reads it.
 	//
 	// Current well-known uses:
-	//   - start_child_workflow_execution_command_attributes - populates
-	//     temporal.api.workflow.v1.WorkflowExecutionInfo.user_metadata where the summary and details
-	//     are used by user interfaces to show fixed as-of-start workflow summary and details.
-	//   - start_timer_command_attributes - populates temporal.api.history.v1.HistoryEvent for timer
-	//     started where the summary is used to identify the timer.
+	//  * start_child_workflow_execution_command_attributes - populates
+	//    temporal.api.workflow.v1.WorkflowExecutionInfo.user_metadata where the summary and details
+	//    are used by user interfaces to show fixed as-of-start workflow summary and details.
+	//  * start_timer_command_attributes - populates temporal.api.history.v1.HistoryEvent for timer
+	//    started where the summary is used to identify the timer.
 	UserMetadata *v16.UserMetadata `protobuf:"bytes,301,opt,name=user_metadata,json=userMetadata,proto3" json:"user_metadata,omitempty"`
 	// Event Group Markers attached to the command by the workflow author.
 	EventGroupMarkers []*v16.EventGroupMarker `protobuf:"bytes,302,rep,name=event_group_markers,json=eventGroupMarkers,proto3" json:"event_group_markers,omitempty"`
@@ -1944,7 +2029,7 @@ type Command struct {
 
 func (x *Command) Reset() {
 	*x = Command{}
-	mi := &file_temporal_api_command_v1_message_proto_msgTypes[23]
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1956,7 +2041,7 @@ func (x *Command) String() string {
 func (*Command) ProtoMessage() {}
 
 func (x *Command) ProtoReflect() protoreflect.Message {
-	mi := &file_temporal_api_command_v1_message_proto_msgTypes[23]
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1969,7 +2054,7 @@ func (x *Command) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Command.ProtoReflect.Descriptor instead.
 func (*Command) Descriptor() ([]byte, []int) {
-	return file_temporal_api_command_v1_message_proto_rawDescGZIP(), []int{23}
+	return file_temporal_api_command_v1_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *Command) GetCommandType() v14.CommandType {
@@ -2342,6 +2427,78 @@ func (*Command_LocalExecutionTimerFiredCommandAttributes) isCommand_Attributes()
 
 func (*Command_RequestCancelLocalExecutionActivityCommandAttributes) isCommand_Attributes() {}
 
+type LocalExecutionActivityHandoff_RetryBackoff struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Number of the last attempt completed on the worker, starting at 1.
+	LastAttempt int32 `protobuf:"varint,1,opt,name=last_attempt,json=lastAttempt,proto3" json:"last_attempt,omitempty"`
+	// Time that attempt failed, measured from the current Workflow Task's start.
+	FailureTimeOffset *durationpb.Duration `protobuf:"bytes,2,opt,name=failure_time_offset,json=failureTimeOffset,proto3" json:"failure_time_offset,omitempty"`
+	// Failure of that attempt, used by the server to apply the retry policy.
+	Failure *v13.Failure `protobuf:"bytes,3,opt,name=failure,proto3" json:"failure,omitempty"`
+	// Latest heartbeat details from local execution, if any.
+	LastHeartbeatDetails *v1.Payloads `protobuf:"bytes,4,opt,name=last_heartbeat_details,json=lastHeartbeatDetails,proto3" json:"last_heartbeat_details,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *LocalExecutionActivityHandoff_RetryBackoff) Reset() {
+	*x = LocalExecutionActivityHandoff_RetryBackoff{}
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LocalExecutionActivityHandoff_RetryBackoff) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LocalExecutionActivityHandoff_RetryBackoff) ProtoMessage() {}
+
+func (x *LocalExecutionActivityHandoff_RetryBackoff) ProtoReflect() protoreflect.Message {
+	mi := &file_temporal_api_command_v1_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LocalExecutionActivityHandoff_RetryBackoff.ProtoReflect.Descriptor instead.
+func (*LocalExecutionActivityHandoff_RetryBackoff) Descriptor() ([]byte, []int) {
+	return file_temporal_api_command_v1_message_proto_rawDescGZIP(), []int{20, 0}
+}
+
+func (x *LocalExecutionActivityHandoff_RetryBackoff) GetLastAttempt() int32 {
+	if x != nil {
+		return x.LastAttempt
+	}
+	return 0
+}
+
+func (x *LocalExecutionActivityHandoff_RetryBackoff) GetFailureTimeOffset() *durationpb.Duration {
+	if x != nil {
+		return x.FailureTimeOffset
+	}
+	return nil
+}
+
+func (x *LocalExecutionActivityHandoff_RetryBackoff) GetFailure() *v13.Failure {
+	if x != nil {
+		return x.Failure
+	}
+	return nil
+}
+
+func (x *LocalExecutionActivityHandoff_RetryBackoff) GetLastHeartbeatDetails() *v1.Payloads {
+	if x != nil {
+		return x.LastHeartbeatDetails
+	}
+	return nil
+}
+
 var File_temporal_api_command_v1_message_proto protoreflect.FileDescriptor
 
 const file_temporal_api_command_v1_message_proto_rawDesc = "" +
@@ -2471,16 +2628,26 @@ const file_temporal_api_command_v1_message_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\\\n" +
 	",RequestCancelNexusOperationCommandAttributes\x12,\n" +
-	"\x12scheduled_event_id\x18\x01 \x01(\x03R\x10scheduledEventId\"\xdb\x01\n" +
+	"\x12scheduled_event_id\x18\x01 \x01(\x03R\x10scheduledEventId\"\xad\x02\n" +
 	"0LocalExecutionActivityScheduledCommandAttributes\x12Z\n" +
 	"\bactivity\x18\x01 \x01(\v2>.temporal.api.command.v1.ScheduleActivityTaskCommandAttributesR\bactivity\x12K\n" +
-	"\x14schedule_time_offset\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x12scheduleTimeOffset\"\x8c\x03\n" +
+	"\x14schedule_time_offset\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x12scheduleTimeOffset\x12P\n" +
+	"\ahandoff\x18\x03 \x01(\v26.temporal.api.command.v1.LocalExecutionActivityHandoffR\ahandoff\"\x8c\x03\n" +
 	"\x1dLocalExecutionActivityAttempt\x12\x18\n" +
 	"\aattempt\x18\x01 \x01(\x05R\aattempt\x12E\n" +
 	"\x11start_time_offset\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x0fstartTimeOffset\x12V\n" +
 	"\x1alast_heartbeat_time_offset\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\x17lastHeartbeatTimeOffset\x12V\n" +
 	"\x16last_heartbeat_details\x18\x04 \x01(\v2 .temporal.api.common.v1.PayloadsR\x14lastHeartbeatDetails\x12Z\n" +
-	"\x18previous_attempt_failure\x18\x05 \x01(\v2 .temporal.api.failure.v1.FailureR\x16previousAttemptFailure\"\xb9\x02\n" +
+	"\x18previous_attempt_failure\x18\x05 \x01(\v2 .temporal.api.failure.v1.FailureR\x16previousAttemptFailure\"\xfb\x03\n" +
+	"\x1dLocalExecutionActivityHandoff\x12R\n" +
+	"\arunning\x18\x01 \x01(\v26.temporal.api.command.v1.LocalExecutionActivityAttemptH\x00R\arunning\x12j\n" +
+	"\rretry_backoff\x18\x02 \x01(\v2C.temporal.api.command.v1.LocalExecutionActivityHandoff.RetryBackoffH\x00R\fretryBackoff\x1a\x90\x02\n" +
+	"\fRetryBackoff\x12!\n" +
+	"\flast_attempt\x18\x01 \x01(\x05R\vlastAttempt\x12I\n" +
+	"\x13failure_time_offset\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x11failureTimeOffset\x12:\n" +
+	"\afailure\x18\x03 \x01(\v2 .temporal.api.failure.v1.FailureR\afailure\x12V\n" +
+	"\x16last_heartbeat_details\x18\x04 \x01(\v2 .temporal.api.common.v1.PayloadsR\x14lastHeartbeatDetailsB\a\n" +
+	"\x05state\"\xb9\x02\n" +
 	"0LocalExecutionActivityCompletedCommandAttributes\x12\x1f\n" +
 	"\vactivity_id\x18\x01 \x01(\tR\n" +
 	"activityId\x12Y\n" +
@@ -2542,7 +2709,7 @@ func file_temporal_api_command_v1_message_proto_rawDescGZIP() []byte {
 	return file_temporal_api_command_v1_message_proto_rawDescData
 }
 
-var file_temporal_api_command_v1_message_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
+var file_temporal_api_command_v1_message_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
 var file_temporal_api_command_v1_message_proto_goTypes = []any{
 	(*ScheduleActivityTaskCommandAttributes)(nil),                   // 0: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes
 	(*RequestCancelActivityTaskCommandAttributes)(nil),              // 1: temporal.api.command.v1.RequestCancelActivityTaskCommandAttributes
@@ -2564,139 +2731,147 @@ var file_temporal_api_command_v1_message_proto_goTypes = []any{
 	(*RequestCancelNexusOperationCommandAttributes)(nil),            // 17: temporal.api.command.v1.RequestCancelNexusOperationCommandAttributes
 	(*LocalExecutionActivityScheduledCommandAttributes)(nil),        // 18: temporal.api.command.v1.LocalExecutionActivityScheduledCommandAttributes
 	(*LocalExecutionActivityAttempt)(nil),                           // 19: temporal.api.command.v1.LocalExecutionActivityAttempt
-	(*LocalExecutionActivityCompletedCommandAttributes)(nil),        // 20: temporal.api.command.v1.LocalExecutionActivityCompletedCommandAttributes
-	(*LocalExecutionActivityFailedCommandAttributes)(nil),           // 21: temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes
-	(*LocalExecutionTimerFiredCommandAttributes)(nil),               // 22: temporal.api.command.v1.LocalExecutionTimerFiredCommandAttributes
-	(*Command)(nil),                          // 23: temporal.api.command.v1.Command
-	nil,                                      // 24: temporal.api.command.v1.RecordMarkerCommandAttributes.DetailsEntry
-	nil,                                      // 25: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.NexusHeaderEntry
-	(*v1.ActivityType)(nil),                  // 26: temporal.api.common.v1.ActivityType
-	(*v11.TaskQueue)(nil),                    // 27: temporal.api.taskqueue.v1.TaskQueue
-	(*v1.Header)(nil),                        // 28: temporal.api.common.v1.Header
-	(*v1.Payloads)(nil),                      // 29: temporal.api.common.v1.Payloads
-	(*durationpb.Duration)(nil),              // 30: google.protobuf.Duration
-	(*v1.RetryPolicy)(nil),                   // 31: temporal.api.common.v1.RetryPolicy
-	(*v1.Priority)(nil),                      // 32: temporal.api.common.v1.Priority
-	(*v12.ActivitySessionOptions)(nil),       // 33: temporal.api.session.v1.ActivitySessionOptions
-	(*v13.Failure)(nil),                      // 34: temporal.api.failure.v1.Failure
-	(*v1.WorkflowExecution)(nil),             // 35: temporal.api.common.v1.WorkflowExecution
-	(*v1.SearchAttributes)(nil),              // 36: temporal.api.common.v1.SearchAttributes
-	(*v1.Memo)(nil),                          // 37: temporal.api.common.v1.Memo
-	(*v1.WorkflowType)(nil),                  // 38: temporal.api.common.v1.WorkflowType
-	(v14.ContinueAsNewInitiator)(0),          // 39: temporal.api.enums.v1.ContinueAsNewInitiator
-	(v14.ContinueAsNewVersioningBehavior)(0), // 40: temporal.api.enums.v1.ContinueAsNewVersioningBehavior
-	(v14.ParentClosePolicy)(0),               // 41: temporal.api.enums.v1.ParentClosePolicy
-	(v14.WorkflowIdReusePolicy)(0),           // 42: temporal.api.enums.v1.WorkflowIdReusePolicy
-	(*v15.VersioningOverride)(nil),           // 43: temporal.api.workflow.v1.VersioningOverride
-	(*v1.Payload)(nil),                       // 44: temporal.api.common.v1.Payload
-	(v14.RetryState)(0),                      // 45: temporal.api.enums.v1.RetryState
-	(v14.CommandType)(0),                     // 46: temporal.api.enums.v1.CommandType
-	(*v16.UserMetadata)(nil),                 // 47: temporal.api.sdk.v1.UserMetadata
-	(*v16.EventGroupMarker)(nil),             // 48: temporal.api.sdk.v1.EventGroupMarker
+	(*LocalExecutionActivityHandoff)(nil),                           // 20: temporal.api.command.v1.LocalExecutionActivityHandoff
+	(*LocalExecutionActivityCompletedCommandAttributes)(nil),        // 21: temporal.api.command.v1.LocalExecutionActivityCompletedCommandAttributes
+	(*LocalExecutionActivityFailedCommandAttributes)(nil),           // 22: temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes
+	(*LocalExecutionTimerFiredCommandAttributes)(nil),               // 23: temporal.api.command.v1.LocalExecutionTimerFiredCommandAttributes
+	(*Command)(nil), // 24: temporal.api.command.v1.Command
+	nil,             // 25: temporal.api.command.v1.RecordMarkerCommandAttributes.DetailsEntry
+	nil,             // 26: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.NexusHeaderEntry
+	(*LocalExecutionActivityHandoff_RetryBackoff)(nil), // 27: temporal.api.command.v1.LocalExecutionActivityHandoff.RetryBackoff
+	(*v1.ActivityType)(nil),                            // 28: temporal.api.common.v1.ActivityType
+	(*v11.TaskQueue)(nil),                              // 29: temporal.api.taskqueue.v1.TaskQueue
+	(*v1.Header)(nil),                                  // 30: temporal.api.common.v1.Header
+	(*v1.Payloads)(nil),                                // 31: temporal.api.common.v1.Payloads
+	(*durationpb.Duration)(nil),                        // 32: google.protobuf.Duration
+	(*v1.RetryPolicy)(nil),                             // 33: temporal.api.common.v1.RetryPolicy
+	(*v1.Priority)(nil),                                // 34: temporal.api.common.v1.Priority
+	(*v12.ActivitySessionOptions)(nil),                 // 35: temporal.api.session.v1.ActivitySessionOptions
+	(*v13.Failure)(nil),                                // 36: temporal.api.failure.v1.Failure
+	(*v1.WorkflowExecution)(nil),                       // 37: temporal.api.common.v1.WorkflowExecution
+	(*v1.SearchAttributes)(nil),                        // 38: temporal.api.common.v1.SearchAttributes
+	(*v1.Memo)(nil),                                    // 39: temporal.api.common.v1.Memo
+	(*v1.WorkflowType)(nil),                            // 40: temporal.api.common.v1.WorkflowType
+	(v14.ContinueAsNewInitiator)(0),                    // 41: temporal.api.enums.v1.ContinueAsNewInitiator
+	(v14.ContinueAsNewVersioningBehavior)(0),           // 42: temporal.api.enums.v1.ContinueAsNewVersioningBehavior
+	(v14.ParentClosePolicy)(0),                         // 43: temporal.api.enums.v1.ParentClosePolicy
+	(v14.WorkflowIdReusePolicy)(0),                     // 44: temporal.api.enums.v1.WorkflowIdReusePolicy
+	(*v15.VersioningOverride)(nil),                     // 45: temporal.api.workflow.v1.VersioningOverride
+	(*v1.Payload)(nil),                                 // 46: temporal.api.common.v1.Payload
+	(v14.RetryState)(0),                                // 47: temporal.api.enums.v1.RetryState
+	(v14.CommandType)(0),                               // 48: temporal.api.enums.v1.CommandType
+	(*v16.UserMetadata)(nil),                           // 49: temporal.api.sdk.v1.UserMetadata
+	(*v16.EventGroupMarker)(nil),                       // 50: temporal.api.sdk.v1.EventGroupMarker
 }
 var file_temporal_api_command_v1_message_proto_depIdxs = []int32{
-	26, // 0: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.activity_type:type_name -> temporal.api.common.v1.ActivityType
-	27, // 1: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.task_queue:type_name -> temporal.api.taskqueue.v1.TaskQueue
-	28, // 2: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.header:type_name -> temporal.api.common.v1.Header
-	29, // 3: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.input:type_name -> temporal.api.common.v1.Payloads
-	30, // 4: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.schedule_to_close_timeout:type_name -> google.protobuf.Duration
-	30, // 5: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.schedule_to_start_timeout:type_name -> google.protobuf.Duration
-	30, // 6: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.start_to_close_timeout:type_name -> google.protobuf.Duration
-	30, // 7: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.heartbeat_timeout:type_name -> google.protobuf.Duration
-	31, // 8: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.retry_policy:type_name -> temporal.api.common.v1.RetryPolicy
-	32, // 9: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.priority:type_name -> temporal.api.common.v1.Priority
-	33, // 10: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.session_options:type_name -> temporal.api.session.v1.ActivitySessionOptions
-	30, // 11: temporal.api.command.v1.StartTimerCommandAttributes.start_to_fire_timeout:type_name -> google.protobuf.Duration
-	30, // 12: temporal.api.command.v1.StartTimerCommandAttributes.local_execution_start_time_offset:type_name -> google.protobuf.Duration
-	29, // 13: temporal.api.command.v1.CompleteWorkflowExecutionCommandAttributes.result:type_name -> temporal.api.common.v1.Payloads
-	34, // 14: temporal.api.command.v1.FailWorkflowExecutionCommandAttributes.failure:type_name -> temporal.api.failure.v1.Failure
-	29, // 15: temporal.api.command.v1.CancelWorkflowExecutionCommandAttributes.details:type_name -> temporal.api.common.v1.Payloads
-	35, // 16: temporal.api.command.v1.SignalExternalWorkflowExecutionCommandAttributes.execution:type_name -> temporal.api.common.v1.WorkflowExecution
-	29, // 17: temporal.api.command.v1.SignalExternalWorkflowExecutionCommandAttributes.input:type_name -> temporal.api.common.v1.Payloads
-	28, // 18: temporal.api.command.v1.SignalExternalWorkflowExecutionCommandAttributes.header:type_name -> temporal.api.common.v1.Header
-	36, // 19: temporal.api.command.v1.UpsertWorkflowSearchAttributesCommandAttributes.search_attributes:type_name -> temporal.api.common.v1.SearchAttributes
-	37, // 20: temporal.api.command.v1.ModifyWorkflowPropertiesCommandAttributes.upserted_memo:type_name -> temporal.api.common.v1.Memo
-	24, // 21: temporal.api.command.v1.RecordMarkerCommandAttributes.details:type_name -> temporal.api.command.v1.RecordMarkerCommandAttributes.DetailsEntry
-	28, // 22: temporal.api.command.v1.RecordMarkerCommandAttributes.header:type_name -> temporal.api.common.v1.Header
-	34, // 23: temporal.api.command.v1.RecordMarkerCommandAttributes.failure:type_name -> temporal.api.failure.v1.Failure
-	38, // 24: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.workflow_type:type_name -> temporal.api.common.v1.WorkflowType
-	27, // 25: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.task_queue:type_name -> temporal.api.taskqueue.v1.TaskQueue
-	29, // 26: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.input:type_name -> temporal.api.common.v1.Payloads
-	30, // 27: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.workflow_run_timeout:type_name -> google.protobuf.Duration
-	30, // 28: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.workflow_task_timeout:type_name -> google.protobuf.Duration
-	30, // 29: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.backoff_start_interval:type_name -> google.protobuf.Duration
-	31, // 30: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.retry_policy:type_name -> temporal.api.common.v1.RetryPolicy
-	39, // 31: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.initiator:type_name -> temporal.api.enums.v1.ContinueAsNewInitiator
-	34, // 32: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.failure:type_name -> temporal.api.failure.v1.Failure
-	29, // 33: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.last_completion_result:type_name -> temporal.api.common.v1.Payloads
-	28, // 34: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.header:type_name -> temporal.api.common.v1.Header
-	37, // 35: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.memo:type_name -> temporal.api.common.v1.Memo
-	36, // 36: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.search_attributes:type_name -> temporal.api.common.v1.SearchAttributes
-	40, // 37: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.initial_versioning_behavior:type_name -> temporal.api.enums.v1.ContinueAsNewVersioningBehavior
-	38, // 38: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.workflow_type:type_name -> temporal.api.common.v1.WorkflowType
-	27, // 39: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.task_queue:type_name -> temporal.api.taskqueue.v1.TaskQueue
-	29, // 40: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.input:type_name -> temporal.api.common.v1.Payloads
-	30, // 41: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.workflow_execution_timeout:type_name -> google.protobuf.Duration
-	30, // 42: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.workflow_run_timeout:type_name -> google.protobuf.Duration
-	30, // 43: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.workflow_task_timeout:type_name -> google.protobuf.Duration
-	41, // 44: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.parent_close_policy:type_name -> temporal.api.enums.v1.ParentClosePolicy
-	42, // 45: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.workflow_id_reuse_policy:type_name -> temporal.api.enums.v1.WorkflowIdReusePolicy
-	31, // 46: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.retry_policy:type_name -> temporal.api.common.v1.RetryPolicy
-	28, // 47: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.header:type_name -> temporal.api.common.v1.Header
-	37, // 48: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.memo:type_name -> temporal.api.common.v1.Memo
-	36, // 49: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.search_attributes:type_name -> temporal.api.common.v1.SearchAttributes
-	32, // 50: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.priority:type_name -> temporal.api.common.v1.Priority
-	43, // 51: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.versioning_override:type_name -> temporal.api.workflow.v1.VersioningOverride
-	44, // 52: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.input:type_name -> temporal.api.common.v1.Payload
-	30, // 53: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.schedule_to_close_timeout:type_name -> google.protobuf.Duration
-	25, // 54: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.nexus_header:type_name -> temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.NexusHeaderEntry
-	30, // 55: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.schedule_to_start_timeout:type_name -> google.protobuf.Duration
-	30, // 56: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.start_to_close_timeout:type_name -> google.protobuf.Duration
-	0,  // 57: temporal.api.command.v1.LocalExecutionActivityScheduledCommandAttributes.activity:type_name -> temporal.api.command.v1.ScheduleActivityTaskCommandAttributes
-	30, // 58: temporal.api.command.v1.LocalExecutionActivityScheduledCommandAttributes.schedule_time_offset:type_name -> google.protobuf.Duration
-	30, // 59: temporal.api.command.v1.LocalExecutionActivityAttempt.start_time_offset:type_name -> google.protobuf.Duration
-	30, // 60: temporal.api.command.v1.LocalExecutionActivityAttempt.last_heartbeat_time_offset:type_name -> google.protobuf.Duration
-	29, // 61: temporal.api.command.v1.LocalExecutionActivityAttempt.last_heartbeat_details:type_name -> temporal.api.common.v1.Payloads
-	34, // 62: temporal.api.command.v1.LocalExecutionActivityAttempt.previous_attempt_failure:type_name -> temporal.api.failure.v1.Failure
-	19, // 63: temporal.api.command.v1.LocalExecutionActivityCompletedCommandAttributes.last_attempt:type_name -> temporal.api.command.v1.LocalExecutionActivityAttempt
-	30, // 64: temporal.api.command.v1.LocalExecutionActivityCompletedCommandAttributes.completion_time_offset:type_name -> google.protobuf.Duration
-	29, // 65: temporal.api.command.v1.LocalExecutionActivityCompletedCommandAttributes.result:type_name -> temporal.api.common.v1.Payloads
-	19, // 66: temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes.last_attempt:type_name -> temporal.api.command.v1.LocalExecutionActivityAttempt
-	30, // 67: temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes.failure_time_offset:type_name -> google.protobuf.Duration
-	34, // 68: temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes.failure:type_name -> temporal.api.failure.v1.Failure
-	45, // 69: temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes.retry_state:type_name -> temporal.api.enums.v1.RetryState
-	30, // 70: temporal.api.command.v1.LocalExecutionTimerFiredCommandAttributes.fire_time_offset:type_name -> google.protobuf.Duration
-	46, // 71: temporal.api.command.v1.Command.command_type:type_name -> temporal.api.enums.v1.CommandType
-	47, // 72: temporal.api.command.v1.Command.user_metadata:type_name -> temporal.api.sdk.v1.UserMetadata
-	48, // 73: temporal.api.command.v1.Command.event_group_markers:type_name -> temporal.api.sdk.v1.EventGroupMarker
-	0,  // 74: temporal.api.command.v1.Command.schedule_activity_task_command_attributes:type_name -> temporal.api.command.v1.ScheduleActivityTaskCommandAttributes
-	3,  // 75: temporal.api.command.v1.Command.start_timer_command_attributes:type_name -> temporal.api.command.v1.StartTimerCommandAttributes
-	4,  // 76: temporal.api.command.v1.Command.complete_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.CompleteWorkflowExecutionCommandAttributes
-	5,  // 77: temporal.api.command.v1.Command.fail_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.FailWorkflowExecutionCommandAttributes
-	1,  // 78: temporal.api.command.v1.Command.request_cancel_activity_task_command_attributes:type_name -> temporal.api.command.v1.RequestCancelActivityTaskCommandAttributes
-	6,  // 79: temporal.api.command.v1.Command.cancel_timer_command_attributes:type_name -> temporal.api.command.v1.CancelTimerCommandAttributes
-	7,  // 80: temporal.api.command.v1.Command.cancel_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.CancelWorkflowExecutionCommandAttributes
-	8,  // 81: temporal.api.command.v1.Command.request_cancel_external_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.RequestCancelExternalWorkflowExecutionCommandAttributes
-	12, // 82: temporal.api.command.v1.Command.record_marker_command_attributes:type_name -> temporal.api.command.v1.RecordMarkerCommandAttributes
-	13, // 83: temporal.api.command.v1.Command.continue_as_new_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes
-	14, // 84: temporal.api.command.v1.Command.start_child_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes
-	9,  // 85: temporal.api.command.v1.Command.signal_external_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.SignalExternalWorkflowExecutionCommandAttributes
-	10, // 86: temporal.api.command.v1.Command.upsert_workflow_search_attributes_command_attributes:type_name -> temporal.api.command.v1.UpsertWorkflowSearchAttributesCommandAttributes
-	15, // 87: temporal.api.command.v1.Command.protocol_message_command_attributes:type_name -> temporal.api.command.v1.ProtocolMessageCommandAttributes
-	11, // 88: temporal.api.command.v1.Command.modify_workflow_properties_command_attributes:type_name -> temporal.api.command.v1.ModifyWorkflowPropertiesCommandAttributes
-	16, // 89: temporal.api.command.v1.Command.schedule_nexus_operation_command_attributes:type_name -> temporal.api.command.v1.ScheduleNexusOperationCommandAttributes
-	17, // 90: temporal.api.command.v1.Command.request_cancel_nexus_operation_command_attributes:type_name -> temporal.api.command.v1.RequestCancelNexusOperationCommandAttributes
-	18, // 91: temporal.api.command.v1.Command.local_execution_activity_scheduled_command_attributes:type_name -> temporal.api.command.v1.LocalExecutionActivityScheduledCommandAttributes
-	20, // 92: temporal.api.command.v1.Command.local_execution_activity_completed_command_attributes:type_name -> temporal.api.command.v1.LocalExecutionActivityCompletedCommandAttributes
-	21, // 93: temporal.api.command.v1.Command.local_execution_activity_failed_command_attributes:type_name -> temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes
-	22, // 94: temporal.api.command.v1.Command.local_execution_timer_fired_command_attributes:type_name -> temporal.api.command.v1.LocalExecutionTimerFiredCommandAttributes
-	2,  // 95: temporal.api.command.v1.Command.request_cancel_local_execution_activity_command_attributes:type_name -> temporal.api.command.v1.RequestCancelLocalExecutionActivityCommandAttributes
-	29, // 96: temporal.api.command.v1.RecordMarkerCommandAttributes.DetailsEntry.value:type_name -> temporal.api.common.v1.Payloads
-	97, // [97:97] is the sub-list for method output_type
-	97, // [97:97] is the sub-list for method input_type
-	97, // [97:97] is the sub-list for extension type_name
-	97, // [97:97] is the sub-list for extension extendee
-	0,  // [0:97] is the sub-list for field type_name
+	28,  // 0: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.activity_type:type_name -> temporal.api.common.v1.ActivityType
+	29,  // 1: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.task_queue:type_name -> temporal.api.taskqueue.v1.TaskQueue
+	30,  // 2: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.header:type_name -> temporal.api.common.v1.Header
+	31,  // 3: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.input:type_name -> temporal.api.common.v1.Payloads
+	32,  // 4: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.schedule_to_close_timeout:type_name -> google.protobuf.Duration
+	32,  // 5: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.schedule_to_start_timeout:type_name -> google.protobuf.Duration
+	32,  // 6: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.start_to_close_timeout:type_name -> google.protobuf.Duration
+	32,  // 7: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.heartbeat_timeout:type_name -> google.protobuf.Duration
+	33,  // 8: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.retry_policy:type_name -> temporal.api.common.v1.RetryPolicy
+	34,  // 9: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.priority:type_name -> temporal.api.common.v1.Priority
+	35,  // 10: temporal.api.command.v1.ScheduleActivityTaskCommandAttributes.session_options:type_name -> temporal.api.session.v1.ActivitySessionOptions
+	32,  // 11: temporal.api.command.v1.StartTimerCommandAttributes.start_to_fire_timeout:type_name -> google.protobuf.Duration
+	32,  // 12: temporal.api.command.v1.StartTimerCommandAttributes.local_execution_start_time_offset:type_name -> google.protobuf.Duration
+	31,  // 13: temporal.api.command.v1.CompleteWorkflowExecutionCommandAttributes.result:type_name -> temporal.api.common.v1.Payloads
+	36,  // 14: temporal.api.command.v1.FailWorkflowExecutionCommandAttributes.failure:type_name -> temporal.api.failure.v1.Failure
+	31,  // 15: temporal.api.command.v1.CancelWorkflowExecutionCommandAttributes.details:type_name -> temporal.api.common.v1.Payloads
+	37,  // 16: temporal.api.command.v1.SignalExternalWorkflowExecutionCommandAttributes.execution:type_name -> temporal.api.common.v1.WorkflowExecution
+	31,  // 17: temporal.api.command.v1.SignalExternalWorkflowExecutionCommandAttributes.input:type_name -> temporal.api.common.v1.Payloads
+	30,  // 18: temporal.api.command.v1.SignalExternalWorkflowExecutionCommandAttributes.header:type_name -> temporal.api.common.v1.Header
+	38,  // 19: temporal.api.command.v1.UpsertWorkflowSearchAttributesCommandAttributes.search_attributes:type_name -> temporal.api.common.v1.SearchAttributes
+	39,  // 20: temporal.api.command.v1.ModifyWorkflowPropertiesCommandAttributes.upserted_memo:type_name -> temporal.api.common.v1.Memo
+	25,  // 21: temporal.api.command.v1.RecordMarkerCommandAttributes.details:type_name -> temporal.api.command.v1.RecordMarkerCommandAttributes.DetailsEntry
+	30,  // 22: temporal.api.command.v1.RecordMarkerCommandAttributes.header:type_name -> temporal.api.common.v1.Header
+	36,  // 23: temporal.api.command.v1.RecordMarkerCommandAttributes.failure:type_name -> temporal.api.failure.v1.Failure
+	40,  // 24: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.workflow_type:type_name -> temporal.api.common.v1.WorkflowType
+	29,  // 25: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.task_queue:type_name -> temporal.api.taskqueue.v1.TaskQueue
+	31,  // 26: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.input:type_name -> temporal.api.common.v1.Payloads
+	32,  // 27: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.workflow_run_timeout:type_name -> google.protobuf.Duration
+	32,  // 28: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.workflow_task_timeout:type_name -> google.protobuf.Duration
+	32,  // 29: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.backoff_start_interval:type_name -> google.protobuf.Duration
+	33,  // 30: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.retry_policy:type_name -> temporal.api.common.v1.RetryPolicy
+	41,  // 31: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.initiator:type_name -> temporal.api.enums.v1.ContinueAsNewInitiator
+	36,  // 32: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.failure:type_name -> temporal.api.failure.v1.Failure
+	31,  // 33: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.last_completion_result:type_name -> temporal.api.common.v1.Payloads
+	30,  // 34: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.header:type_name -> temporal.api.common.v1.Header
+	39,  // 35: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.memo:type_name -> temporal.api.common.v1.Memo
+	38,  // 36: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.search_attributes:type_name -> temporal.api.common.v1.SearchAttributes
+	42,  // 37: temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes.initial_versioning_behavior:type_name -> temporal.api.enums.v1.ContinueAsNewVersioningBehavior
+	40,  // 38: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.workflow_type:type_name -> temporal.api.common.v1.WorkflowType
+	29,  // 39: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.task_queue:type_name -> temporal.api.taskqueue.v1.TaskQueue
+	31,  // 40: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.input:type_name -> temporal.api.common.v1.Payloads
+	32,  // 41: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.workflow_execution_timeout:type_name -> google.protobuf.Duration
+	32,  // 42: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.workflow_run_timeout:type_name -> google.protobuf.Duration
+	32,  // 43: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.workflow_task_timeout:type_name -> google.protobuf.Duration
+	43,  // 44: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.parent_close_policy:type_name -> temporal.api.enums.v1.ParentClosePolicy
+	44,  // 45: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.workflow_id_reuse_policy:type_name -> temporal.api.enums.v1.WorkflowIdReusePolicy
+	33,  // 46: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.retry_policy:type_name -> temporal.api.common.v1.RetryPolicy
+	30,  // 47: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.header:type_name -> temporal.api.common.v1.Header
+	39,  // 48: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.memo:type_name -> temporal.api.common.v1.Memo
+	38,  // 49: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.search_attributes:type_name -> temporal.api.common.v1.SearchAttributes
+	34,  // 50: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.priority:type_name -> temporal.api.common.v1.Priority
+	45,  // 51: temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes.versioning_override:type_name -> temporal.api.workflow.v1.VersioningOverride
+	46,  // 52: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.input:type_name -> temporal.api.common.v1.Payload
+	32,  // 53: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.schedule_to_close_timeout:type_name -> google.protobuf.Duration
+	26,  // 54: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.nexus_header:type_name -> temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.NexusHeaderEntry
+	32,  // 55: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.schedule_to_start_timeout:type_name -> google.protobuf.Duration
+	32,  // 56: temporal.api.command.v1.ScheduleNexusOperationCommandAttributes.start_to_close_timeout:type_name -> google.protobuf.Duration
+	0,   // 57: temporal.api.command.v1.LocalExecutionActivityScheduledCommandAttributes.activity:type_name -> temporal.api.command.v1.ScheduleActivityTaskCommandAttributes
+	32,  // 58: temporal.api.command.v1.LocalExecutionActivityScheduledCommandAttributes.schedule_time_offset:type_name -> google.protobuf.Duration
+	20,  // 59: temporal.api.command.v1.LocalExecutionActivityScheduledCommandAttributes.handoff:type_name -> temporal.api.command.v1.LocalExecutionActivityHandoff
+	32,  // 60: temporal.api.command.v1.LocalExecutionActivityAttempt.start_time_offset:type_name -> google.protobuf.Duration
+	32,  // 61: temporal.api.command.v1.LocalExecutionActivityAttempt.last_heartbeat_time_offset:type_name -> google.protobuf.Duration
+	31,  // 62: temporal.api.command.v1.LocalExecutionActivityAttempt.last_heartbeat_details:type_name -> temporal.api.common.v1.Payloads
+	36,  // 63: temporal.api.command.v1.LocalExecutionActivityAttempt.previous_attempt_failure:type_name -> temporal.api.failure.v1.Failure
+	19,  // 64: temporal.api.command.v1.LocalExecutionActivityHandoff.running:type_name -> temporal.api.command.v1.LocalExecutionActivityAttempt
+	27,  // 65: temporal.api.command.v1.LocalExecutionActivityHandoff.retry_backoff:type_name -> temporal.api.command.v1.LocalExecutionActivityHandoff.RetryBackoff
+	19,  // 66: temporal.api.command.v1.LocalExecutionActivityCompletedCommandAttributes.last_attempt:type_name -> temporal.api.command.v1.LocalExecutionActivityAttempt
+	32,  // 67: temporal.api.command.v1.LocalExecutionActivityCompletedCommandAttributes.completion_time_offset:type_name -> google.protobuf.Duration
+	31,  // 68: temporal.api.command.v1.LocalExecutionActivityCompletedCommandAttributes.result:type_name -> temporal.api.common.v1.Payloads
+	19,  // 69: temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes.last_attempt:type_name -> temporal.api.command.v1.LocalExecutionActivityAttempt
+	32,  // 70: temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes.failure_time_offset:type_name -> google.protobuf.Duration
+	36,  // 71: temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes.failure:type_name -> temporal.api.failure.v1.Failure
+	47,  // 72: temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes.retry_state:type_name -> temporal.api.enums.v1.RetryState
+	32,  // 73: temporal.api.command.v1.LocalExecutionTimerFiredCommandAttributes.fire_time_offset:type_name -> google.protobuf.Duration
+	48,  // 74: temporal.api.command.v1.Command.command_type:type_name -> temporal.api.enums.v1.CommandType
+	49,  // 75: temporal.api.command.v1.Command.user_metadata:type_name -> temporal.api.sdk.v1.UserMetadata
+	50,  // 76: temporal.api.command.v1.Command.event_group_markers:type_name -> temporal.api.sdk.v1.EventGroupMarker
+	0,   // 77: temporal.api.command.v1.Command.schedule_activity_task_command_attributes:type_name -> temporal.api.command.v1.ScheduleActivityTaskCommandAttributes
+	3,   // 78: temporal.api.command.v1.Command.start_timer_command_attributes:type_name -> temporal.api.command.v1.StartTimerCommandAttributes
+	4,   // 79: temporal.api.command.v1.Command.complete_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.CompleteWorkflowExecutionCommandAttributes
+	5,   // 80: temporal.api.command.v1.Command.fail_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.FailWorkflowExecutionCommandAttributes
+	1,   // 81: temporal.api.command.v1.Command.request_cancel_activity_task_command_attributes:type_name -> temporal.api.command.v1.RequestCancelActivityTaskCommandAttributes
+	6,   // 82: temporal.api.command.v1.Command.cancel_timer_command_attributes:type_name -> temporal.api.command.v1.CancelTimerCommandAttributes
+	7,   // 83: temporal.api.command.v1.Command.cancel_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.CancelWorkflowExecutionCommandAttributes
+	8,   // 84: temporal.api.command.v1.Command.request_cancel_external_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.RequestCancelExternalWorkflowExecutionCommandAttributes
+	12,  // 85: temporal.api.command.v1.Command.record_marker_command_attributes:type_name -> temporal.api.command.v1.RecordMarkerCommandAttributes
+	13,  // 86: temporal.api.command.v1.Command.continue_as_new_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.ContinueAsNewWorkflowExecutionCommandAttributes
+	14,  // 87: temporal.api.command.v1.Command.start_child_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.StartChildWorkflowExecutionCommandAttributes
+	9,   // 88: temporal.api.command.v1.Command.signal_external_workflow_execution_command_attributes:type_name -> temporal.api.command.v1.SignalExternalWorkflowExecutionCommandAttributes
+	10,  // 89: temporal.api.command.v1.Command.upsert_workflow_search_attributes_command_attributes:type_name -> temporal.api.command.v1.UpsertWorkflowSearchAttributesCommandAttributes
+	15,  // 90: temporal.api.command.v1.Command.protocol_message_command_attributes:type_name -> temporal.api.command.v1.ProtocolMessageCommandAttributes
+	11,  // 91: temporal.api.command.v1.Command.modify_workflow_properties_command_attributes:type_name -> temporal.api.command.v1.ModifyWorkflowPropertiesCommandAttributes
+	16,  // 92: temporal.api.command.v1.Command.schedule_nexus_operation_command_attributes:type_name -> temporal.api.command.v1.ScheduleNexusOperationCommandAttributes
+	17,  // 93: temporal.api.command.v1.Command.request_cancel_nexus_operation_command_attributes:type_name -> temporal.api.command.v1.RequestCancelNexusOperationCommandAttributes
+	18,  // 94: temporal.api.command.v1.Command.local_execution_activity_scheduled_command_attributes:type_name -> temporal.api.command.v1.LocalExecutionActivityScheduledCommandAttributes
+	21,  // 95: temporal.api.command.v1.Command.local_execution_activity_completed_command_attributes:type_name -> temporal.api.command.v1.LocalExecutionActivityCompletedCommandAttributes
+	22,  // 96: temporal.api.command.v1.Command.local_execution_activity_failed_command_attributes:type_name -> temporal.api.command.v1.LocalExecutionActivityFailedCommandAttributes
+	23,  // 97: temporal.api.command.v1.Command.local_execution_timer_fired_command_attributes:type_name -> temporal.api.command.v1.LocalExecutionTimerFiredCommandAttributes
+	2,   // 98: temporal.api.command.v1.Command.request_cancel_local_execution_activity_command_attributes:type_name -> temporal.api.command.v1.RequestCancelLocalExecutionActivityCommandAttributes
+	31,  // 99: temporal.api.command.v1.RecordMarkerCommandAttributes.DetailsEntry.value:type_name -> temporal.api.common.v1.Payloads
+	32,  // 100: temporal.api.command.v1.LocalExecutionActivityHandoff.RetryBackoff.failure_time_offset:type_name -> google.protobuf.Duration
+	36,  // 101: temporal.api.command.v1.LocalExecutionActivityHandoff.RetryBackoff.failure:type_name -> temporal.api.failure.v1.Failure
+	31,  // 102: temporal.api.command.v1.LocalExecutionActivityHandoff.RetryBackoff.last_heartbeat_details:type_name -> temporal.api.common.v1.Payloads
+	103, // [103:103] is the sub-list for method output_type
+	103, // [103:103] is the sub-list for method input_type
+	103, // [103:103] is the sub-list for extension type_name
+	103, // [103:103] is the sub-list for extension extendee
+	0,   // [0:103] is the sub-list for field type_name
 }
 
 func init() { file_temporal_api_command_v1_message_proto_init() }
@@ -2704,7 +2879,11 @@ func file_temporal_api_command_v1_message_proto_init() {
 	if File_temporal_api_command_v1_message_proto != nil {
 		return
 	}
-	file_temporal_api_command_v1_message_proto_msgTypes[23].OneofWrappers = []any{
+	file_temporal_api_command_v1_message_proto_msgTypes[20].OneofWrappers = []any{
+		(*LocalExecutionActivityHandoff_Running)(nil),
+		(*LocalExecutionActivityHandoff_RetryBackoff_)(nil),
+	}
+	file_temporal_api_command_v1_message_proto_msgTypes[24].OneofWrappers = []any{
 		(*Command_ScheduleActivityTaskCommandAttributes)(nil),
 		(*Command_StartTimerCommandAttributes)(nil),
 		(*Command_CompleteWorkflowExecutionCommandAttributes)(nil),
@@ -2734,7 +2913,7 @@ func file_temporal_api_command_v1_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_temporal_api_command_v1_message_proto_rawDesc), len(file_temporal_api_command_v1_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   26,
+			NumMessages:   28,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
