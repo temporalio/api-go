@@ -726,8 +726,8 @@ func TestVisitedPayloads(t *testing.T) {
 		{"temporal.api.query.v1.WorkflowQueryResult", 6},
 		{"temporal.api.protocol.v1.Message", 1},
 		{"temporal.api.command.v1.LocalExecutionActivityHandoff", 12},
-		{"temporal.api.command.v1.Command", 70},
-		{"temporal.api.workflowservice.v1.RespondWorkflowTaskCompletedRequest", 77},
+		{"temporal.api.command.v1.Command", 64},
+		{"temporal.api.workflowservice.v1.RespondWorkflowTaskCompletedRequest", 71},
 
 		{"temporal.api.workflowservice.v1.CountWorkflowExecutionsResponse", 1},
 		{"temporal.api.update.v1.Response", 6},

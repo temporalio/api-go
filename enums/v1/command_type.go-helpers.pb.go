@@ -26,10 +26,11 @@ var (
 		"ScheduleNexusOperation":                 17,
 		"RequestCancelNexusOperation":            18,
 		"LocalExecutionActivityScheduled":        19,
-		"LocalExecutionActivityCompleted":        20,
-		"LocalExecutionActivityFailed":           21,
+		"LocalExecutionActivityResolved":         20,
+		"LocalExecutionTimerStarted":             21,
 		"LocalExecutionTimerFired":               22,
 		"RequestCancelLocalExecutionActivity":    23,
+		"LocalExecutionTimerCanceled":            24,
 	}
 )
 

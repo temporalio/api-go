@@ -813,8 +813,7 @@ func visitPayloads(
 				o.GetContinueAsNewWorkflowExecutionCommandAttributes(),
 				o.GetEventGroupMarkers(),
 				o.GetFailWorkflowExecutionCommandAttributes(),
-				o.GetLocalExecutionActivityCompletedCommandAttributes(),
-				o.GetLocalExecutionActivityFailedCommandAttributes(),
+				o.GetLocalExecutionActivityResolvedCommandAttributes(),
 				o.GetLocalExecutionActivityScheduledCommandAttributes(),
 				o.GetModifyWorkflowPropertiesCommandAttributes(),
 				o.GetRecordMarkerCommandAttributes(),
@@ -940,60 +939,6 @@ func visitPayloads(
 
 			ctx.Context = prevCtx
 
-		case *command.LocalExecutionActivityCompletedCommandAttributes:
-
-			if o == nil {
-				continue
-			}
-
-			prevCtx := ctx.Context
-			if options.ContextHook != nil {
-				var hookErr error
-				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
-					return hookErr
-				}
-			}
-
-			if err := visitPayloads(
-				ctx,
-				options,
-				o,
-				concState,
-				o.GetLastAttempt(),
-				o.GetResult(),
-			); err != nil {
-				return err
-			}
-
-			ctx.Context = prevCtx
-
-		case *command.LocalExecutionActivityFailedCommandAttributes:
-
-			if o == nil {
-				continue
-			}
-
-			prevCtx := ctx.Context
-			if options.ContextHook != nil {
-				var hookErr error
-				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
-					return hookErr
-				}
-			}
-
-			if err := visitPayloads(
-				ctx,
-				options,
-				o,
-				concState,
-				o.GetFailure(),
-				o.GetLastAttempt(),
-			); err != nil {
-				return err
-			}
-
-			ctx.Context = prevCtx
-
 		case *command.LocalExecutionActivityHandoff:
 
 			if o == nil {
@@ -1042,6 +987,86 @@ func visitPayloads(
 				concState,
 				o.GetFailure(),
 				o.GetLastHeartbeatDetails(),
+			); err != nil {
+				return err
+			}
+
+			ctx.Context = prevCtx
+
+		case *command.LocalExecutionActivityResolvedCommandAttributes:
+
+			if o == nil {
+				continue
+			}
+
+			prevCtx := ctx.Context
+			if options.ContextHook != nil {
+				var hookErr error
+				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
+					return hookErr
+				}
+			}
+
+			if err := visitPayloads(
+				ctx,
+				options,
+				o,
+				concState,
+				o.GetCompleted(),
+				o.GetFailed(),
+				o.GetLastAttempt(),
+			); err != nil {
+				return err
+			}
+
+			ctx.Context = prevCtx
+
+		case *command.LocalExecutionActivityResolvedCommandAttributes_Completed:
+
+			if o == nil {
+				continue
+			}
+
+			prevCtx := ctx.Context
+			if options.ContextHook != nil {
+				var hookErr error
+				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
+					return hookErr
+				}
+			}
+
+			if err := visitPayloads(
+				ctx,
+				options,
+				o,
+				concState,
+				o.GetResult(),
+			); err != nil {
+				return err
+			}
+
+			ctx.Context = prevCtx
+
+		case *command.LocalExecutionActivityResolvedCommandAttributes_Failed:
+
+			if o == nil {
+				continue
+			}
+
+			prevCtx := ctx.Context
+			if options.ContextHook != nil {
+				var hookErr error
+				if ctx.Context, hookErr = options.ContextHook(prevCtx, o); hookErr != nil {
+					return hookErr
+				}
+			}
+
+			if err := visitPayloads(
+				ctx,
+				options,
+				o,
+				concState,
+				o.GetFailure(),
 			); err != nil {
 				return err
 			}
@@ -6568,8 +6593,7 @@ func visitFailures(ctx *VisitFailuresContext, options *VisitFailuresOptions, obj
 				options,
 				o.GetContinueAsNewWorkflowExecutionCommandAttributes(),
 				o.GetFailWorkflowExecutionCommandAttributes(),
-				o.GetLocalExecutionActivityCompletedCommandAttributes(),
-				o.GetLocalExecutionActivityFailedCommandAttributes(),
+				o.GetLocalExecutionActivityResolvedCommandAttributes(),
 				o.GetLocalExecutionActivityScheduledCommandAttributes(),
 				o.GetRecordMarkerCommandAttributes(),
 			); err != nil {
@@ -6615,33 +6639,6 @@ func visitFailures(ctx *VisitFailuresContext, options *VisitFailuresOptions, obj
 				return err
 			}
 
-		case *command.LocalExecutionActivityCompletedCommandAttributes:
-			if o == nil {
-				continue
-			}
-			ctx.Parent = o
-			if err := visitFailures(
-				ctx,
-				options,
-				o.GetLastAttempt(),
-			); err != nil {
-				return err
-			}
-
-		case *command.LocalExecutionActivityFailedCommandAttributes:
-			if o == nil {
-				continue
-			}
-			ctx.Parent = o
-			if err := visitFailures(
-				ctx,
-				options,
-				o.GetFailure(),
-				o.GetLastAttempt(),
-			); err != nil {
-				return err
-			}
-
 		case *command.LocalExecutionActivityHandoff:
 			if o == nil {
 				continue
@@ -6657,6 +6654,33 @@ func visitFailures(ctx *VisitFailuresContext, options *VisitFailuresOptions, obj
 			}
 
 		case *command.LocalExecutionActivityHandoff_RetryBackoff:
+			if o == nil {
+				continue
+			}
+			ctx.Parent = o
+			if err := visitFailures(
+				ctx,
+				options,
+				o.GetFailure(),
+			); err != nil {
+				return err
+			}
+
+		case *command.LocalExecutionActivityResolvedCommandAttributes:
+			if o == nil {
+				continue
+			}
+			ctx.Parent = o
+			if err := visitFailures(
+				ctx,
+				options,
+				o.GetFailed(),
+				o.GetLastAttempt(),
+			); err != nil {
+				return err
+			}
+
+		case *command.LocalExecutionActivityResolvedCommandAttributes_Failed:
 			if o == nil {
 				continue
 			}
