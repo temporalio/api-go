@@ -1977,8 +1977,8 @@ type RespondWorkflowTaskCompletedRequest struct {
 	WorkerVersionStamp *v14.WorkerVersionStamp `protobuf:"bytes,10,opt,name=worker_version_stamp,json=workerVersionStamp,proto3" json:"worker_version_stamp,omitempty"`
 	// Protocol messages piggybacking on a WFT as a transport
 	Messages []*v113.Message `protobuf:"bytes,11,rep,name=messages,proto3" json:"messages,omitempty"`
-	// Data recorded for the SDK in history. The server interprets local_execution_activations to
-	// associate the events it writes with the activation that observed them.
+	// Data the SDK wishes to record for itself, but server need not interpret, and does not
+	// directly impact workflow state.
 	SdkMetadata *v16.WorkflowTaskCompletedMetadata `protobuf:"bytes,12,opt,name=sdk_metadata,json=sdkMetadata,proto3" json:"sdk_metadata,omitempty"`
 	// Local usage data collected for metering
 	MeteringMetadata *v14.MeteringMetadata `protobuf:"bytes,13,opt,name=metering_metadata,json=meteringMetadata,proto3" json:"metering_metadata,omitempty"`
@@ -19733,8 +19733,6 @@ type RespondWorkflowTaskCompletedResponse_AdoptedActivityTask struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID from the LocalExecutionActivityScheduled command.
 	ActivityId string `protobuf:"bytes,1,opt,name=activity_id,json=activityId,proto3" json:"activity_id,omitempty"`
-	// Attempt number from the running Activity handoff.
-	Attempt int32 `protobuf:"varint,2,opt,name=attempt,proto3" json:"attempt,omitempty"`
 	// Token for the normal Activity heartbeat and completion RPCs for this attempt.
 	TaskToken     []byte `protobuf:"bytes,3,opt,name=task_token,json=taskToken,proto3" json:"task_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -19776,13 +19774,6 @@ func (x *RespondWorkflowTaskCompletedResponse_AdoptedActivityTask) GetActivityId
 		return x.ActivityId
 	}
 	return ""
-}
-
-func (x *RespondWorkflowTaskCompletedResponse_AdoptedActivityTask) GetAttempt() int32 {
-	if x != nil {
-		return x.Attempt
-	}
-	return 0
 }
 
 func (x *RespondWorkflowTaskCompletedResponse_AdoptedActivityTask) GetTaskToken() []byte {
@@ -21386,16 +21377,15 @@ const file_temporal_api_workflowservice_v1_request_response_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12@\n" +
 	"\x05value\x18\x02 \x01(\v2*.temporal.api.query.v1.WorkflowQueryResultR\x05value:\x028\x01\x1ao\n" +
 	"\fCapabilities\x12_\n" +
-	"-discard_speculative_workflow_task_with_events\x18\x01 \x01(\bR(discardSpeculativeWorkflowTaskWithEvents\"\xaa\x04\n" +
+	"-discard_speculative_workflow_task_with_events\x18\x01 \x01(\bR(discardSpeculativeWorkflowTaskWithEvents\"\x90\x04\n" +
 	"$RespondWorkflowTaskCompletedResponse\x12c\n" +
 	"\rworkflow_task\x18\x01 \x01(\v2>.temporal.api.workflowservice.v1.PollWorkflowTaskQueueResponseR\fworkflowTask\x12e\n" +
 	"\x0eactivity_tasks\x18\x02 \x03(\v2>.temporal.api.workflowservice.v1.PollActivityTaskQueueResponseR\ractivityTasks\x123\n" +
 	"\x16reset_history_event_id\x18\x03 \x01(\x03R\x13resetHistoryEventId\x12\x8f\x01\n" +
-	"\x16adopted_activity_tasks\x18\x04 \x03(\v2Y.temporal.api.workflowservice.v1.RespondWorkflowTaskCompletedResponse.AdoptedActivityTaskR\x14adoptedActivityTasks\x1ao\n" +
+	"\x16adopted_activity_tasks\x18\x04 \x03(\v2Y.temporal.api.workflowservice.v1.RespondWorkflowTaskCompletedResponse.AdoptedActivityTaskR\x14adoptedActivityTasks\x1aU\n" +
 	"\x13AdoptedActivityTask\x12\x1f\n" +
 	"\vactivity_id\x18\x01 \x01(\tR\n" +
-	"activityId\x12\x18\n" +
-	"\aattempt\x18\x02 \x01(\x05R\aattempt\x12\x1d\n" +
+	"activityId\x12\x1d\n" +
 	"\n" +
 	"task_token\x18\x03 \x01(\fR\ttaskToken\"\x91\x05\n" +
 	" RespondWorkflowTaskFailedRequest\x12\x1d\n" +

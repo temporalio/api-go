@@ -2046,13 +2046,10 @@ type Command struct {
 	UserMetadata *v16.UserMetadata `protobuf:"bytes,301,opt,name=user_metadata,json=userMetadata,proto3" json:"user_metadata,omitempty"`
 	// Event Group Markers attached to the command by the workflow author.
 	EventGroupMarkers []*v16.EventGroupMarker `protobuf:"bytes,302,rep,name=event_group_markers,json=eventGroupMarkers,proto3" json:"event_group_markers,omitempty"`
-	// For a locally executed Activity or timer outcome delivered to workflow code within this
-	// Workflow Task, the 1-based index into
-	// WorkflowTaskCompletedMetadata.local_execution_activations. Outcomes delivered together
-	// share an index and must be reported in delivery order. A cancellation command can use this
-	// index if it directly produces a terminal outcome, rather than only requesting cancellation.
-	// Zero means the command does not supply an outcome to a local execution activation.
-	LocalExecutionActivationIndex int32 `protobuf:"varint,303,opt,name=local_execution_activation_index,json=localExecutionActivationIndex,proto3" json:"local_execution_activation_index,omitempty"`
+	// For a Local Execution Activity resolution or timer firing delivered to workflow code
+	// within this Workflow Task, the zero-based index into
+	// WorkflowTaskCompletedMetadata.local_execution_activations. Unset for all other commands.
+	ActivationIndex *int32 `protobuf:"varint,303,opt,name=activation_index,json=activationIndex,proto3,oneof" json:"activation_index,omitempty"`
 	// The command details. The type must match that in `command_type`.
 	//
 	// Types that are valid to be assigned to Attributes:
@@ -2136,9 +2133,9 @@ func (x *Command) GetEventGroupMarkers() []*v16.EventGroupMarker {
 	return nil
 }
 
-func (x *Command) GetLocalExecutionActivationIndex() int32 {
-	if x != nil {
-		return x.LocalExecutionActivationIndex
+func (x *Command) GetActivationIndex() int32 {
+	if x != nil && x.ActivationIndex != nil {
+		return *x.ActivationIndex
 	}
 	return 0
 }
@@ -2843,12 +2840,12 @@ const file_temporal_api_command_v1_message_proto_rawDesc = "" +
 	"\btimer_id\x18\x01 \x01(\tR\atimerId\"\x8b\x01\n" +
 	")LocalExecutionTimerFiredCommandAttributes\x12\x19\n" +
 	"\btimer_id\x18\x01 \x01(\tR\atimerId\x12C\n" +
-	"\x10fire_time_offset\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x0efireTimeOffset\"\xa6!\n" +
+	"\x10fire_time_offset\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x0efireTimeOffset\"\xa2!\n" +
 	"\aCommand\x12E\n" +
 	"\fcommand_type\x18\x01 \x01(\x0e2\".temporal.api.enums.v1.CommandTypeR\vcommandType\x12G\n" +
 	"\ruser_metadata\x18\xad\x02 \x01(\v2!.temporal.api.sdk.v1.UserMetadataR\fuserMetadata\x12V\n" +
-	"\x13event_group_markers\x18\xae\x02 \x03(\v2%.temporal.api.sdk.v1.EventGroupMarkerR\x11eventGroupMarkers\x12H\n" +
-	" local_execution_activation_index\x18\xaf\x02 \x01(\x05R\x1dlocalExecutionActivationIndex\x12\x9a\x01\n" +
+	"\x13event_group_markers\x18\xae\x02 \x03(\v2%.temporal.api.sdk.v1.EventGroupMarkerR\x11eventGroupMarkers\x12/\n" +
+	"\x10activation_index\x18\xaf\x02 \x01(\x05H\x01R\x0factivationIndex\x88\x01\x01\x12\x9a\x01\n" +
 	")schedule_activity_task_command_attributes\x18\x02 \x01(\v2>.temporal.api.command.v1.ScheduleActivityTaskCommandAttributesH\x00R%scheduleActivityTaskCommandAttributes\x12{\n" +
 	"\x1estart_timer_command_attributes\x18\x03 \x01(\v24.temporal.api.command.v1.StartTimerCommandAttributesH\x00R\x1bstartTimerCommandAttributes\x12\xa9\x01\n" +
 	".complete_workflow_execution_command_attributes\x18\x04 \x01(\v2C.temporal.api.command.v1.CompleteWorkflowExecutionCommandAttributesH\x00R*completeWorkflowExecutionCommandAttributes\x12\x9d\x01\n" +
@@ -2874,7 +2871,8 @@ const file_temporal_api_command_v1_message_proto_rawDesc = "" +
 	":request_cancel_local_execution_activity_command_attributes\x18\x18 \x01(\v2M.temporal.api.command.v1.RequestCancelLocalExecutionActivityCommandAttributesH\x00R4requestCancelLocalExecutionActivityCommandAttributes\x12\xb0\x01\n" +
 	"1local_execution_timer_canceled_command_attributes\x18\x19 \x01(\v2E.temporal.api.command.v1.LocalExecutionTimerCanceledCommandAttributesH\x00R,localExecutionTimerCanceledCommandAttributesB\f\n" +
 	"\n" +
-	"attributesB\x8e\x01\n" +
+	"attributesB\x13\n" +
+	"\x11_activation_indexB\x8e\x01\n" +
 	"\x1aio.temporal.api.command.v1B\fMessageProtoP\x01Z%go.temporal.io/api/command/v1;command\xaa\x02\x19Temporalio.Api.Command.V1\xea\x02\x1cTemporalio::Api::Command::V1b\x06proto3"
 
 var (

@@ -5927,6 +5927,12 @@ type HistoryEvent struct {
 	Principal *v1.Principal `protobuf:"bytes,303,opt,name=principal,proto3" json:"principal,omitempty"`
 	// Event group markers attached to this event.
 	EventGroupMarkers []*v18.EventGroupMarker `protobuf:"bytes,304,rep,name=event_group_markers,json=eventGroupMarkers,proto3" json:"event_group_markers,omitempty"`
+	// Copied from the command that reported this locally executed Activity or timer outcome.
+	// It is not set on other events produced by that command.
+	// Replay delivers outcomes with the same index together, in history order, using the timestamp
+	// recorded at this zero-based index in the preceding WorkflowTaskCompleted event.
+	// Unset if the outcome was not delivered during that Workflow Task.
+	ActivationIndex *int32 `protobuf:"varint,305,opt,name=activation_index,json=activationIndex,proto3,oneof" json:"activation_index,omitempty"`
 	// The event details. The type must match that in `event_type`.
 	//
 	// Types that are valid to be assigned to Attributes:
@@ -6094,6 +6100,13 @@ func (x *HistoryEvent) GetEventGroupMarkers() []*v18.EventGroupMarker {
 		return x.EventGroupMarkers
 	}
 	return nil
+}
+
+func (x *HistoryEvent) GetActivationIndex() int32 {
+	if x != nil && x.ActivationIndex != nil {
+		return *x.ActivationIndex
+	}
+	return 0
 }
 
 func (x *HistoryEvent) GetAttributes() isHistoryEvent_Attributes {
@@ -7617,7 +7630,7 @@ const file_temporal_api_history_v1_message_proto_rawDesc = "" +
 	"\x12requested_event_id\x18\x01 \x01(\x03R\x10requestedEventId\x12F\n" +
 	" workflow_task_completed_event_id\x18\x02 \x01(\x03R\x1cworkflowTaskCompletedEventId\x12:\n" +
 	"\afailure\x18\x03 \x01(\v2 .temporal.api.failure.v1.FailureR\afailure\x12,\n" +
-	"\x12scheduled_event_id\x18\x04 \x01(\x03R\x10scheduledEventId\"\xafU\n" +
+	"\x12scheduled_event_id\x18\x04 \x01(\x03R\x10scheduledEventId\"\xf5U\n" +
 	"\fHistoryEvent\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\x03R\aeventId\x129\n" +
 	"\n" +
@@ -7630,7 +7643,8 @@ const file_temporal_api_history_v1_message_proto_rawDesc = "" +
 	"\ruser_metadata\x18\xad\x02 \x01(\v2!.temporal.api.sdk.v1.UserMetadataR\fuserMetadata\x123\n" +
 	"\x05links\x18\xae\x02 \x03(\v2\x1c.temporal.api.common.v1.LinkR\x05links\x12@\n" +
 	"\tprincipal\x18\xaf\x02 \x01(\v2!.temporal.api.common.v1.PrincipalR\tprincipal\x12V\n" +
-	"\x13event_group_markers\x18\xb0\x02 \x03(\v2%.temporal.api.sdk.v1.EventGroupMarkerR\x11eventGroupMarkers\x12\xa0\x01\n" +
+	"\x13event_group_markers\x18\xb0\x02 \x03(\v2%.temporal.api.sdk.v1.EventGroupMarkerR\x11eventGroupMarkers\x12/\n" +
+	"\x10activation_index\x18\xb1\x02 \x01(\x05H\x01R\x0factivationIndex\x88\x01\x01\x12\xa0\x01\n" +
 	"+workflow_execution_started_event_attributes\x18\x06 \x01(\v2@.temporal.api.history.v1.WorkflowExecutionStartedEventAttributesH\x00R'workflowExecutionStartedEventAttributes\x12\xa6\x01\n" +
 	"-workflow_execution_completed_event_attributes\x18\a \x01(\v2B.temporal.api.history.v1.WorkflowExecutionCompletedEventAttributesH\x00R)workflowExecutionCompletedEventAttributes\x12\x9d\x01\n" +
 	"*workflow_execution_failed_event_attributes\x18\b \x01(\v2?.temporal.api.history.v1.WorkflowExecutionFailedEventAttributesH\x00R&workflowExecutionFailedEventAttributes\x12\xa4\x01\n" +
@@ -7693,7 +7707,8 @@ const file_temporal_api_history_v1_message_proto_rawDesc = "" +
 	",workflow_execution_unpaused_event_attributes\x18@ \x01(\v2A.temporal.api.history.v1.WorkflowExecutionUnpausedEventAttributesH\x00R(workflowExecutionUnpausedEventAttributes\x12\xd5\x01\n" +
 	">workflow_execution_time_skipping_transitioned_event_attributes\x18A \x01(\v2Q.temporal.api.history.v1.WorkflowExecutionTimeSkippingTransitionedEventAttributesH\x00R8workflowExecutionTimeSkippingTransitionedEventAttributesB\f\n" +
 	"\n" +
-	"attributes\"H\n" +
+	"attributesB\x13\n" +
+	"\x11_activation_index\"H\n" +
 	"\aHistory\x12=\n" +
 	"\x06events\x18\x01 \x03(\v2%.temporal.api.history.v1.HistoryEventR\x06eventsB\x8e\x01\n" +
 	"\x1aio.temporal.api.history.v1B\fMessageProtoP\x01Z%go.temporal.io/api/history/v1;history\xaa\x02\x19Temporalio.Api.History.V1\xea\x02\x1cTemporalio::Api::History::V1b\x06proto3"

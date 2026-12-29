@@ -66,9 +66,9 @@ type WorkflowTaskCompletedMetadata struct {
 	// usually the same as client-version gRPC header. This should only be set if its value changed
 	// since the last time recorded on the workflow (or be set on the first task).
 	SdkVersion string `protobuf:"bytes,4,opt,name=sdk_version,json=sdkVersion,proto3" json:"sdk_version,omitempty"`
-	// In delivery order, the activations that resumed workflow code with outcomes from locally
-	// executed Activities or timers inside this Workflow Task. The server writes the event IDs for
-	// each activation by resolving the local_execution_activation_index on the outcome commands.
+	// In delivery order, the activations that delivered locally executed Activity or timer
+	// outcomes inside this Workflow Task. Outcome commands are reported in delivery order and
+	// carry a zero-based index into this list. Their outcome events carry the same index.
 	LocalExecutionActivations []*WorkflowTaskCompletedMetadata_LocalExecutionActivation `protobuf:"bytes,5,rep,name=local_execution_activations,json=localExecutionActivations,proto3" json:"local_execution_activations,omitempty"`
 	unknownFields             protoimpl.UnknownFields
 	sizeCache                 protoimpl.SizeCache
@@ -142,10 +142,7 @@ func (x *WorkflowTaskCompletedMetadata) GetLocalExecutionActivations() []*Workfl
 type WorkflowTaskCompletedMetadata_LocalExecutionActivation struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Workflow time observed by workflow code during this activation, supplied by the SDK.
-	WorkflowTime *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=workflow_time,json=workflowTime,proto3" json:"workflow_time,omitempty"`
-	// Outcome events delivered together, in delivery order. Populated by the server in history;
-	// the SDK leaves this unset in the completion request.
-	EventIds      []int64 `protobuf:"varint,2,rep,packed,name=event_ids,json=eventIds,proto3" json:"event_ids,omitempty"`
+	WorkflowTime  *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=workflow_time,json=workflowTime,proto3" json:"workflow_time,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -187,28 +184,20 @@ func (x *WorkflowTaskCompletedMetadata_LocalExecutionActivation) GetWorkflowTime
 	return nil
 }
 
-func (x *WorkflowTaskCompletedMetadata_LocalExecutionActivation) GetEventIds() []int64 {
-	if x != nil {
-		return x.EventIds
-	}
-	return nil
-}
-
 var File_temporal_api_sdk_v1_task_complete_metadata_proto protoreflect.FileDescriptor
 
 const file_temporal_api_sdk_v1_task_complete_metadata_proto_rawDesc = "" +
 	"\n" +
-	"0temporal/api/sdk/v1/task_complete_metadata.proto\x12\x13temporal.api.sdk.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb3\x03\n" +
+	"0temporal/api/sdk/v1/task_complete_metadata.proto\x12\x13temporal.api.sdk.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\x96\x03\n" +
 	"\x1dWorkflowTaskCompletedMetadata\x12&\n" +
 	"\x0fcore_used_flags\x18\x01 \x03(\rR\rcoreUsedFlags\x12&\n" +
 	"\x0flang_used_flags\x18\x02 \x03(\rR\rlangUsedFlags\x12\x19\n" +
 	"\bsdk_name\x18\x03 \x01(\tR\asdkName\x12\x1f\n" +
 	"\vsdk_version\x18\x04 \x01(\tR\n" +
 	"sdkVersion\x12\x8b\x01\n" +
-	"\x1blocal_execution_activations\x18\x05 \x03(\v2K.temporal.api.sdk.v1.WorkflowTaskCompletedMetadata.LocalExecutionActivationR\x19localExecutionActivations\x1ax\n" +
+	"\x1blocal_execution_activations\x18\x05 \x03(\v2K.temporal.api.sdk.v1.WorkflowTaskCompletedMetadata.LocalExecutionActivationR\x19localExecutionActivations\x1a[\n" +
 	"\x18LocalExecutionActivation\x12?\n" +
-	"\rworkflow_time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\fworkflowTime\x12\x1b\n" +
-	"\tevent_ids\x18\x02 \x03(\x03R\beventIdsB\x87\x01\n" +
+	"\rworkflow_time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\fworkflowTimeB\x87\x01\n" +
 	"\x16io.temporal.api.sdk.v1B\x19TaskCompleteMetadataProtoP\x01Z\x1dgo.temporal.io/api/sdk/v1;sdk\xaa\x02\x15Temporalio.Api.Sdk.V1\xea\x02\x18Temporalio::Api::Sdk::V1b\x06proto3"
 
 var (
